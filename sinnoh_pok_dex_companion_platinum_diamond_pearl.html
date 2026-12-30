@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sinnoh Dex" />
+  <meta id="themeColorMeta" name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAA/1BMVEW+wchLUF3c8fwcXH8LESAzQVXi6PAFChn1+fxS/v8wrOMzte8pNUcUN1A91//d5O0NHC8MFyc4xf/V2+JC6f8ZR2UnhbYKEB4QK0IjKjkeZIoaIzNq//8PIjUupdpUWmYQIzYhcZgrlsoke6jP1NsvuveVm6W35frEydFCR1RMw/iEipVrcXyboautsrspjcGOkpocXYGkqbIdtPdbYWxma3cgbZR60fmQ2foSLkYqMD5szfmzuMEkL0F2eoMXQl8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAyvmAuAAAAQHRSTlP///9I/v////8YKSf/biH/tNEk/x5ZM/+E/0L/E6Ir/508Ljf//////////////zD/Rv////8+//9+//////9gHkKXDgAACt1JREFUeNrtnGl7okgXhpl5kZJVQBEUt5iYGLNvne50uuf//6upHUwycIrF9r0u6sN067Rw8/BU1antaPr/YdE66A66g+6gO+gOuoPuoDvoDrqD7qA76A66g+6gO2ho8X1/5fKS4A/BcUMHvhutx+aHsrj7n7vyjxI6WLmnHkYMQ+tDCcMR/n4dJf5xQQfJFIN5tuC0PV6yJwgx+Nj1jwWaEo9srip1hDfmxWIfObvXEHdtaD8yOXFI/Rth/2Z1L8AV0XVP7wi54J6ugj8LPZ+apm3ZFMaO3P9sKfzEPaUPR/+p9SP4c9AYGetnE43HbmnT5hMbeZZN/n09bK0mMtbOm62hRsX2x+0LfUzL/QPQQTSjyJ88ij6VeL8O2Ax7djo/NHQyMvGLxshR8IFXf1sul+c3pJzfXC+XPfZ97nF/WBTbm0XBIaGDKa1+ozwyAes9n98OB/29Ygy3N9d/pXnFCTZ+Yvyf1eGgk9GIKvUQ5Iid5fmZQSCNwV4xDPLt8P26p2d6B65pUmtHh4KOmEyZJzHMy7vBeI0vCkHH4Nurt8wnQUQ8sjDH/iGg/bG5wDKbbobcuxpi4q+BM3KsuPG41KVLVjYR2xsl7UOvRh4R6NSXyJe35cSCG8v9IrED+srsmds2tDsj95FWFMgGtGBugi0rB1XgpF1od0as4SXSGGrIEltYG3utArWmyExcGHJroPTeUEXm2Lc94ZEpMbYitabKvDC/BVzm5bAKMsXu96+ER+jLU6PWVHUWl0fxeVVk7pE3lFUTNWpNjVlWQTTZ9o06ZdA3njl14oVq1Jqizrx5QkujusxS7HNeH/2RmtZg6Dm23oLrHKOr2syk9N8njHqVu3iD0HtioPO+0UQZ9M849d5rbAx67Nm2lzEPjKapSaRr+o1CR/iaYdg0c56a3SFoEDohOox85ucGmfPUJ/hdjqbNQQfU0EnjOu9R52/SBPQUj/153UZXzTIT6i1r+eakHxgFDUETc3hj2T43XQa4vZaVEWQQDWoOn/WDhtEG9TUSTRTIIBqo5eBNKIq3TZuD9zI9Su3jQUFoBw1AE6t5p61UwqycpYgbxAJ0jOXQU/zOZnNm6H47yNggN8wgWGjbDGpDz0nteGAx/9AwWqNeIl7nAVJrAKH5s6P7tsxBDcIGBd88gNRaudD80VHPaLEM+ldo/341oHNC37YpNC6sY5wCpC6B9jOhL/vGwaR2a0H/g6vhgYQ2BlzqkR2u60AHpoi82hY6k5o0ILOkBjS9wOowQkupw7AsAtHKwjv2qlCvbaEzqYkli4M9rSRUElGHYkSam5xWKFvaVtPKn1SGpv0TCe+QrtIZDug0Ol8HGKh3i2PPKvaHVuwOi8XR6AUu9MDoG2ePV0tcrm80Q8VW/Uck4+qgInTOHe99OPLwqieXuPS3621fwVkT5o+SsLoIeiXd4ShMdr3oubWsGP/1EjyBJkYD67C4Ky+Cxq+JheToGSpW/2aSX31jUbh+DbT2gPsDDzsK+5ci6FNPdOHg4P/6EzKVu3cGvMCQDgZIOFw0cVMAHXjc0kg/A+q8RDnSHD+awKgH/b8gptZKgiVfJSiVzAQ41XPmxtQq/QsxtVsJmlh6oYMtLcfUmHXy+5FA3t5fCmzYOD5naj4sVYUmv7wDW1oO8zDffbbI/H4pvn0GtSFsAEP0soIq0Hei4cHBEjyIx/HgcG9t/DcXGxZyDRyUb2yVoXFvyuvhEPJiX5BQ9EN55P/jbQDuyf2q0PSHK2jX0h+ygSmOuz+Ve059A3hhrGIEVmFN1ACNx9IYlhaDVXs0GX6G5i0huhwArsPm9U69ytCsHsagOeM45nWWlYvdZrP7zj8M+FuAXYi1XItK0Lgy8KnSGAEKbzg45uvT5ufr7mnHP/LGEIEvRKCjCtCuhIYX9Jszb6jIFxtOvUWKF3ILo4+GoR+ZN564MQabn2wooCNl6IKbNwqNgxTKuNuIKvi6+Zv+eXnE0ClD5fpSzS/on8/HrDQbHG5eP0Ivjx96J1qN/vfN4NihSXxBUbm+Gf7kmKF5fLfjAv/cMPqzCq1HpSYvqQItIo/d5vXi4vuOM4voQwV6wZYfKnTjCj0i7/M0Tv1z8/S02QmXMHfEaj1ixdjD9uhYXHcAJf0Q5P19cTHYD/Nihes8jBY1ozy9ByjOfkeeL1sRmECuMwEMEv8bOljwH2KFIHfjdY335LkyFE0H4DJOL5XD8Xml4ZaMaR0VqdH9PrM2URG6p9cauWBf8SExAkEzjeig4Wxv2MKZQSbDjx7zKUiv0sCWtJVsNJ72egoGIfNgW9o1Gmf3whpAj/WcWPQRd5WmEFZicgooElYJZXM1l8/LZZpt8wa+rd4vtDchpz4tJianoCpl1GKQIkdqUGbmMTkhV2ECUrY7MfSWztfdNYI+NaweFkLLySmoqalScR1mB+3NMVeATtS6Fyn2ntr40wT+64mwdEHkUQydW2ZyFKgd6ugYFxpKTBR+y9xRZunihSK5zIQUxCLcv1J2gVSJWHRQSYmli6HlMpOKP6TgjqP8oxTtLapVgs78gdQBKhTWHdKm1q2+zJz5Iz0INBX6R5k7SqDd7PeHkJq18neeXTJk0sr2qNjmP4eS2oHuUtFKdwOJHcjOgYSOSjchlEGvsqqYHkZoWg2jehuvcH8aWoeRWgpdNGgBQScHk1oKbXtlO3tLNxNmUsfOkQhdDp1ke3r1Npkncl9vqdCADbKW3LOqGIFUiDr0k5FdLjQAOplZ8vCT07I56G7cb3p9aBzdiqdvzyAsUgroTmS/CWiy65sPJNpqQRx51gWy5xt0kCF3LfSrveiOmgOyux4ETd6aPObitGZodmACkmsAdM5lnjtQ1EJlTOWRIgt2Ug52DCrKnXRpnDrNTrkAD28BD5zREyjTVqg5czJbgI/JAaHZcUS3BeoUfbpBU9BUCGvWPLVgNkP5KpuDJqsg9oJvxm6OmjOT2M6GL0vBDwafZE1IU22InPojZxHB5z6VjmAT6tBb8S0paXPMwTdyZTiz0mF3qrXIEVHfImKu0if5elSY1dIKEOpFQ9TSGqQOqjErJnA4odkWeK8Vo7Q69kTPHc9XZFZNlXFCsqiIFA660izu15PvNF+IIrNyUpITlrJlpdfAzqawcRWkqWQU89Yop3/5kLIlVsbOzbrTVDKWeq4d9UQ7Lqk4uaQ1scq8uZND5ilrwP1gHWjdt2kWJtMNMmxYlXRya3Q8OVBoVsgxViUPE8l3RSSykvzKSloyie5M9Cydke6f0FRdpl0l51+1NF0s5VVoTuc5bKzh5Gtwh6xn5LfbY2ewC1TLLlYxIRoWm+Y0y2PzYwBpur+BY5J+OCBAkPmrqpZarHrqucSiOdEwdpJXK85tj5Ef95YW59Hocza1A0EzvSi2HX0yZszLpx+5Y/Grk+oZLOukUxTYITCJJk3LGbL0ldN5jRvXS1xJsEOet3IdFaWJDXySq5VmriTJDOe1bls3RWjgrmeezBC6JglCPzqVJgn1RK7W0BxF85o3rZ+MdS8XK0m9ao3XDyLBcLQe09y9PLkszcZaP+FwI2lvWdZbkeI29GhyXlZCmfmWfNlQ3tumEgwHSbTOJbjdLzZ5A/aD21SG4SZTOZM0sZYQmOUXZpJ7d5HbZBrqppNmB6TaUSuTQs09bzxtdpeevIPuoDvoDrqD7qA76A66g+6gO+gOuoPuoDvoDvqIyr954NES6HnVywAAAABJRU5ErkJggg==" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23e2e8f0'/%3E%3Cpath d='M13 32h38a19 19 0 0 1-38 0z' fill='%23334155'/%3E%3Crect x='13' y='29' width='38' height='6' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f8fafc'/%3E%3C/svg%3E" />
+  <title>Sinnoh Pokédex Companion — Platinum, Diamond &amp; Pearl</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sprite-pixel {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .card-hover {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-enter {
+      animation: fadeIn 0.16s ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    html, body {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    button, select, input, textarea, .dex-card {
+      touch-action: manipulation;
+    }
+    .ios-header {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    .ios-main {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    @media (min-width: 640px) {
+      .ios-main {
+        padding-bottom: 4rem;
+      }
+    }
+    .ios-tabbar {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    .ios-sheet-pad {
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 639px) {
+      .sheet-enter {
+        animation: sheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+    }
+    @media (min-width: 640px) {
+      .sheet-enter {
+        animation: fadeIn 0.16s ease-out forwards;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Header -->
+  <header class="ios-header sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="brandBadge" class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-800 to-slate-600 dark:from-slate-200 dark:to-slate-400 flex items-center justify-center shrink-0 shadow-sm">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" class="stroke-white dark:stroke-slate-900" stroke-width="2" />
+              <path d="M3 12h18" class="stroke-white dark:stroke-slate-900" stroke-width="2" />
+              <circle cx="12" cy="12" r="3" class="fill-white dark:fill-slate-900 stroke-slate-800 dark:stroke-slate-200" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="headerTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">Platinum Pokédex</h1>
+            <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Sinnoh Regional Companion · 210 Entries</p>
+          </div>
+        </div>
+
+        <!-- Progress & Actions -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div class="hidden lg:flex flex-col items-end w-44">
+            <div class="w-full flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300 mb-1">
+              <span id="headerCaughtLabel">0 caught</span>
+              <span id="headerSeenLabel" class="text-slate-400 dark:text-slate-500">0/210 seen</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden relative">
+              <div id="headerSeenBar" class="h-full bg-sky-400/70 transition-all duration-300 absolute left-0 top-0" style="width: 0%"></div>
+              <div id="headerCaughtBar" class="h-full bg-slate-900 dark:bg-sky-400 transition-all duration-300 absolute left-0 top-0" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Game Version Switcher -->
+          <div class="hidden sm:inline-flex p-0.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" role="group" aria-label="Game version">
+            <button type="button" data-game="platinum" class="game-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Platinum</button>
+            <button type="button" data-game="diamond" class="game-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Diamond</button>
+            <button type="button" data-game="pearl" class="game-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Pearl</button>
+          </div>
+
+          <button id="dataModalBtn" type="button" title="Export, Import & Reset" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors">
+            <i data-lucide="database" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">Data</span>
+          </button>
+
+          <button id="themeToggleBtn" type="button" title="Toggle theme" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors">
+            <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Version Switcher -->
+      <div class="sm:hidden mt-2.5 grid grid-cols-3 gap-1 p-0.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <button type="button" data-game="platinum" class="game-btn py-1.5 rounded-lg text-xs font-semibold transition-all">Platinum</button>
+        <button type="button" data-game="diamond" class="game-btn py-1.5 rounded-lg text-xs font-semibold transition-all">Diamond</button>
+        <button type="button" data-game="pearl" class="game-btn py-1.5 rounded-lg text-xs font-semibold transition-all">Pearl</button>
+      </div>
+
+      <!-- Mobile / Tablet Progress Bar -->
+      <div class="lg:hidden mt-2.5 flex items-center gap-2.5">
+        <div class="flex-1 h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden relative">
+          <div id="mobileSeenBar" class="h-full bg-sky-400/70 transition-all duration-300 absolute left-0 top-0" style="width: 0%"></div>
+          <div id="mobileCaughtBar" class="h-full bg-slate-900 dark:bg-sky-400 transition-all duration-300 absolute left-0 top-0" style="width: 0%"></div>
+        </div>
+        <span id="mobileProgressText" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">0 caught · 0/210 seen</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="ios-main max-w-7xl mx-auto sm:px-6 pt-4 sm:pt-5">
+    <!-- Primary Organization Switcher -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div class="hidden sm:inline-flex p-1 rounded-xl bg-slate-200/75 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 self-start">
+        <button id="tabDexBtn" type="button" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          <span>Pokédex Order</span>
+        </button>
+        <button id="tabEncounterBtn" type="button" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="map" class="w-3.5 h-3.5"></i>
+          <span>In-Game Order</span>
+        </button>
+      </div>
+
+      <!-- Contextual Sub-controls (Sort or Sub-tabs) -->
+      <div id="dexSubControls" class="flex flex-wrap items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
+          <span>Sort</span>
+          <select id="dexSortSelect" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-base sm:text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/40">
+            <option value="sdex">Sinnoh #</option>
+            <option value="ndex">National #</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </label>
+        <button id="hideExclToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+          <span>Hide Exclusives</span>
+        </button>
+      </div>
+
+      <div id="encounterSubControls" class="hidden inline-flex p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
+        <button id="subTabRouteBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <span>Route Order</span>
+          <span id="routeCountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">195</span>
+        </button>
+        <button id="subTabExclBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <span>Version Exclusives</span>
+          <span id="exclCountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">15</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-3.5 mb-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-2.5">
+        <!-- Search -->
+        <div class="relative flex-1 min-w-0">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="searchInput" type="search" placeholder="Search name, #001, location, or method..." class="w-full pl-9 pr-8 py-2.5 sm:py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Clear search">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Type Filter -->
+          <select id="typeFilterSelect" aria-label="Filter by type" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-base sm:text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/40">
+            <option value="all">All Types (Gen 4)</option>
+          </select>
+
+          <!-- Status Pills -->
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5" role="group" aria-label="Filter by status">
+            <button type="button" data-status-filter="all" class="status-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">All</button>
+            <button type="button" data-status-filter="unseen" class="status-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">Unseen</button>
+            <button type="button" data-status-filter="seen" class="status-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">Seen</button>
+            <button type="button" data-status-filter="caught" class="status-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">Caught</button>
+            <button type="button" data-status-filter="shiny" class="status-pill px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">★ Shiny</button>
+          </div>
+
+          <!-- View Toggle -->
+          <div class="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 ml-auto lg:ml-0">
+            <button id="viewGridBtn" type="button" title="Grid view" class="p-1.5 rounded-md transition-colors">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            </button>
+            <button id="viewListBtn" type="button" title="List view" class="p-1.5 rounded-md transition-colors">
+              <i data-lucide="list" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Meta -->
+      <div class="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+        <span id="resultsCountLabel">Showing 210 Pokémon</span>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-500"></span>Seen (blue dot) · <span class="text-emerald-500 font-bold">✓</span> Caught</span>
+          <button id="resetFiltersBtn" type="button" class="hidden text-sky-600 dark:text-sky-400 font-medium hover:underline">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div id="dexContainer"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+        <i data-lucide="search-x" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-sm font-semibold text-slate-900 dark:text-white mb-1">No matching Pokémon</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Try clearing your search or adjusting your type and status filters.</p>
+      <button id="emptyResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity">Reset all filters</button>
+    </div>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="detailModalCard" class="sheet-enter ios-sheet-pad w-full max-w-md max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-t-[28px] sm:rounded-3xl border-t sm:border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1 bg-slate-100/90 dark:bg-slate-800/70"><span class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span></div>
+      <div class="relative p-5 pt-3 sm:pt-5 pb-4 bg-gradient-to-b from-slate-100/90 to-white dark:from-slate-800/70 dark:to-slate-900">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span id="modalSdex">#001</span>
+              <span class="text-slate-300 dark:text-slate-600">•</span>
+              <span id="modalNdex">Nat #387</span>
+            </div>
+            <h2 id="modalTitle" class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">Turtwig</h2>
+          </div>
+          <button id="closeModalBtn" type="button" class="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors" aria-label="Close">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Sprite Showcase -->
+        <div class="mt-3 flex flex-col items-center">
+          <div class="relative w-32 h-32 rounded-2xl bg-white/80 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-center shadow-inner">
+            <img id="modalSprite" src="" alt="" class="w-24 h-24 object-contain sprite-pixel" />
+            <button id="modalPreviewShinyBtn" type="button" title="Preview shiny sprite" class="absolute top-2 right-2 p-1.5 rounded-lg text-xs font-semibold transition-colors bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-amber-500">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="modalTypes" class="flex items-center gap-1.5 mt-3"></div>
+        </div>
+      </div>
+
+      <div class="px-5 pb-5 space-y-4">
+        <!-- Availability + Encounter Info -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Earliest Location</span>
+            <span id="modalAvailBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full"></span>
+          </div>
+          <div>
+            <p id="modalLocation" class="text-sm font-semibold text-slate-900 dark:text-white"></p>
+            <p id="modalMethod" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+          </div>
+          <div id="modalNoteWrap" class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <span id="modalNote"></span>
+          </div>
+        </div>
+
+        <!-- Munchlax Honey Tree Calculator (shown only on #112 Munchlax) -->
+        <div id="munchlaxCalcBox" class="hidden rounded-2xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-900/60 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+              <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+              <span>Munchlax Honey Tree Calculator</span>
+            </span>
+          </div>
+          <p class="text-[11px] text-amber-900/80 dark:text-amber-200/80 leading-relaxed">
+            Enter your Trainer ID (0–65535) to find your <strong>2 guaranteed</strong> Munchlax trees. Add your optional Secret ID to reveal all 4.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="block">
+              <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Trainer ID</span>
+              <input id="calcTidInput" type="number" inputmode="numeric" min="0" max="65535" placeholder="e.g. 12345" class="mt-0.5 w-full rounded-lg bg-white dark:bg-slate-900 border border-amber-300/80 dark:border-amber-800/70 px-2.5 py-2 sm:py-1.5 text-base sm:text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+            </label>
+            <label class="block">
+              <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Secret ID (opt.)</span>
+              <input id="calcSidInput" type="number" inputmode="numeric" min="0" max="65535" placeholder="Optional" class="mt-0.5 w-full rounded-lg bg-white dark:bg-slate-900 border border-amber-300/80 dark:border-amber-800/70 px-2.5 py-2 sm:py-1.5 text-base sm:text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+            </label>
+          </div>
+          <div id="munchlaxResults" class="space-y-1.5 pt-1 text-xs"></div>
+        </div>
+
+        <!-- Status Buttons -->
+        <div>
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Progress Status</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-modal-status="unseen" class="modal-status-btn py-2 rounded-xl text-xs font-semibold border transition-all">Unseen</button>
+            <button type="button" data-modal-status="seen" class="modal-status-btn py-2 rounded-xl text-xs font-semibold border transition-all">Seen</button>
+            <button type="button" data-modal-status="caught" class="modal-status-btn py-2 rounded-xl text-xs font-semibold border transition-all">Caught</button>
+          </div>
+          <button id="modalShinyToggleBtn" type="button" class="mt-2 w-full py-2 rounded-xl text-xs font-semibold border transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="star" class="w-3.5 h-3.5"></i>
+            <span>Mark as Shiny</span>
+          </button>
+        </div>
+
+        <!-- Prev / Next -->
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <button id="modalPrevBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span id="modalPrevLabel">Prev</span>
+          </button>
+          <span class="text-[10px] text-slate-400 hidden sm:inline">← / → keys to navigate</span>
+          <button id="modalNextBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <span id="modalNextLabel">Next</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Modal (Export / Import / Reset) -->
+  <div id="dataModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal-enter w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="dataModalTitle" class="text-base font-bold text-slate-900 dark:text-white">Manage Progress Data</h2>
+        <button id="closeDataModalBtn" type="button" class="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        Progress is saved separately for Platinum, Diamond, and Pearl in your browser. Your optional Trainer ID also resolves Platinum's TID-dependent fossil line and Munchlax trees.
+      </p>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button id="exportJsonBtn" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Download JSON</span>
+        </button>
+        <button id="copyJsonBtn" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy JSON</span>
+        </button>
+      </div>
+
+      <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Import Backup JSON</label>
+        <textarea id="importJsonInput" rows="3" placeholder="Paste exported JSON here..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5 text-base sm:text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/40"></textarea>
+        <button id="importJsonBtn" type="button" class="w-full py-2 rounded-xl text-xs font-semibold bg-sky-600 text-white hover:bg-sky-700 transition-colors">Import Progress</button>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+        <button id="resetProgressBtn" type="button" class="w-full py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">Reset Current Game Progress</button>
+        <div id="resetConfirmBox" class="hidden mt-2 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-800 dark:text-rose-200">
+          <p id="resetConfirmText" class="font-medium mb-2">Clear all Seen, Caught, and Shiny marks for this game?</p>
+          <div class="flex gap-2">
+            <button id="confirmResetYesBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700">Yes, reset</button>
+            <button id="confirmResetNoBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Bottom Tab Bar (Mobile) -->
+  <nav aria-label="Primary navigation" class="ios-tabbar sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80">
+    <div class="grid grid-cols-4 pt-1.5">
+      <button type="button" id="mobTabDex" class="mob-tab flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition-colors">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span>Pokédex</span>
+      </button>
+      <button type="button" id="mobTabRoute" class="mob-tab flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition-colors">
+        <i data-lucide="map" class="w-5 h-5"></i>
+        <span>In-Game</span>
+      </button>
+      <button type="button" id="mobTabExcl" class="mob-tab flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition-colors relative">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span>Exclusives</span>
+        <span id="mobExclDot" class="absolute top-0.5 right-1/4 text-[9px] font-bold px-1 rounded-full bg-amber-500/90 text-slate-950 leading-tight"></span>
+      </button>
+      <button type="button" id="mobTabData" class="mob-tab flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold text-slate-500 dark:text-slate-400 transition-colors">
+        <i data-lucide="database" class="w-5 h-5"></i>
+        <span>Data</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-24 sm:bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toastInner" class="px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+  </div>
+
+  <script>
+    // Gen 4 Type Colors (No Fairy type in Gen 4)
+    const TYPE_COLORS = {
+      Normal:   'bg-stone-200/90 text-stone-800 dark:bg-stone-700 dark:text-stone-100',
+      Fire:     'bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-200',
+      Water:    'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200',
+      Electric: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
+      Grass:    'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200',
+      Ice:      'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/50 dark:text-cyan-200',
+      Fighting: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
+      Poison:   'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200',
+      Ground:   'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/50 dark:text-yellow-200',
+      Flying:   'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200',
+      Psychic:  'bg-pink-100 text-pink-800 dark:bg-pink-900/50 dark:text-pink-200',
+      Bug:      'bg-lime-100 text-lime-800 dark:bg-lime-900/50 dark:text-lime-200',
+      Rock:     'bg-amber-200/70 text-amber-900 dark:bg-amber-900/60 dark:text-amber-100',
+      Ghost:    'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200',
+      Dragon:   'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200',
+      Dark:     'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100',
+      Steel:    'bg-slate-200/80 text-slate-700 dark:bg-slate-700/80 dark:text-slate-200',
+    };
+    const GEN4_TYPES = Object.keys(TYPE_COLORS);
+
+    // Exact Gen 4 Honey Tree indices (0–20)
+    const HONEY_TREES = [
+      'Route 205 (Floaroma side)',    // 0
+      'Route 205 (Eterna side)',      // 1
+      'Route 206',                    // 2
+      'Route 207',                    // 3
+      'Route 208',                    // 4
+      'Route 209',                    // 5
+      'Route 210 (Solaceon side)',    // 6
+      'Route 210 (Celestic side)',    // 7
+      'Route 211',                    // 8
+      'Route 212 (Hearthome side)',   // 9
+      'Route 212 (Pastoria side)',    // 10
+      'Route 213',                    // 11
+      'Route 214',                    // 12
+      'Route 215',                    // 13
+      'Route 218',                    // 14
+      'Route 221',                    // 15
+      'Route 222',                    // 16
+      'Valley Windworks',             // 17
+      'Eterna Forest',                // 18
+      'Fuego Ironworks',              // 19
+      'Floaroma Meadow',              // 20
+    ];
+
+    const GAME_META = {
+      platinum: { name: 'Platinum', maxDex: 210, subtitle: 'Sinnoh Regional Companion · 210 Entries', spritePath: 'platinum' },
+      diamond:  { name: 'Diamond',  maxDex: 151, subtitle: 'Sinnoh Regional Companion · 151 Entries', spritePath: 'diamond-pearl' },
+      pearl:    { name: 'Pearl',    maxDex: 151, subtitle: 'Sinnoh Regional Companion · 151 Entries', spritePath: 'diamond-pearl' },
+    };
+
+    // Starter & fossil families for choice-based exclusive detection
+    const STARTER_LINES = {
+      turtwig:  [1, 2, 3],
+      chimchar: [4, 5, 6],
+      piplup:   [7, 8, 9],
+    };
+    const FOSSIL_LINES = {
+      cranidos: [36, 37],
+      shieldon: [38, 39],
+    };
+
+    // Chronological story stages in Sinnoh
+    const STAGES = [
+      { id: 1, title: 'Starter & Route 201', sub: 'Twinleaf Town · Lake Verity' },
+      { id: 2, title: 'Route 202', sub: 'Before Jubilife City' },
+      { id: 3, title: 'Route 203 & Jubilife City', sub: 'Old Rod available' },
+      { id: 4, title: 'Oreburgh Gate, City & Mine', sub: 'Badge 1 · Coal Badge & Fossil Revive' },
+      { id: 5, title: 'Route 204 & Floaroma Town', sub: 'Honey Trees unlocked' },
+      { id: 6, title: 'Valley Windworks & Route 205', sub: 'West of Eterna Forest' },
+      { id: 7, title: 'Eterna Forest & Old Chateau', sub: 'Badge 2 · Forest Badge' },
+      { id: 8, title: 'Route 206 & Wayward Cave', sub: 'Under Cycling Road' },
+      { id: 9, title: 'Route 207 & Mt. Coronet', sub: 'South passage' },
+      { id: 10, title: 'Route 208 & Hearthome City', sub: 'Amity Square · Bebe (Pt)' },
+      { id: 11, title: 'Route 209, Solaceon & Lost Tower', sub: 'Solaceon Ruins' },
+      { id: 12, title: 'Route 210 (South) & Route 215', sub: 'En route to Veilstone' },
+      { id: 13, title: 'Veilstone City', sub: 'Cobble Badge' },
+      { id: 14, title: 'Route 214 & Valor Lakefront', sub: 'Ruin Maniac Cave' },
+      { id: 15, title: 'Route 213 & Pastoria City', sub: 'Fen Badge' },
+      { id: 16, title: 'Great Marsh', sub: 'Pastoria Safari Zone' },
+      { id: 17, title: 'Route 212 & Trophy Garden', sub: 'South of Hearthome' },
+      { id: 18, title: 'Route 210 (North) & Celestic Town', sub: 'Defog · Surf unlocked' },
+      { id: 19, title: 'Fuego Ironworks & Route 218', sub: 'Surfing west' },
+      { id: 20, title: 'Canalave City & Iron Island', sub: 'Mine Badge' },
+      { id: 21, title: 'Routes 216, 217 & Lake Acuity', sub: 'Icicle Badge' },
+      { id: 22, title: 'Spear Pillar, Distortion World & Lakes', sub: 'Story climax legendaries' },
+      { id: 23, title: 'Route 222 & Sunyshore City', sub: 'Beacon Badge' },
+      { id: 24, title: 'Victory Road & Fishing (Good/Super Rod)', sub: 'Before Pokémon League' },
+      { id: 25, title: 'Evolutions, Breeding & Trade Evos', sub: 'Obtained from earlier lines' },
+      { id: 26, title: 'Post-Game · Spear Pillar', sub: 'Requires Adamant / Lustrous Orb' },
+    ];
+
+    // Complete 210 Platinum Sinnoh Pokédex (exact Gen 4 types & verified locations)
+    // For Diamond/Pearl mode, entries #001–#151 are shown and availability flips dynamically!
+    const POKEDEX = [
+      { s:1, n:387, name:'Turtwig', t:['Grass'], st:1, loc:'Route 201', m:'Starter', note:'Choose as starter from Prof. Rowan’s briefcase.', base:'pt' },
+      { s:2, n:388, name:'Grotle', t:['Grass'], st:25, loc:'Evolve Turtwig', m:'Evolve', note:'Evolves from Turtwig at Lv. 18.', base:'pt' },
+      { s:3, n:389, name:'Torterra', t:['Grass','Ground'], st:25, loc:'Evolve Grotle', m:'Evolve', note:'Evolves from Grotle at Lv. 32.', base:'pt' },
+      { s:4, n:390, name:'Chimchar', t:['Fire'], st:1, loc:'Route 201', m:'Starter', note:'Choose as starter from Prof. Rowan’s briefcase.', base:'pt' },
+      { s:5, n:391, name:'Monferno', t:['Fire','Fighting'], st:25, loc:'Evolve Chimchar', m:'Evolve', note:'Evolves from Chimchar at Lv. 14.', base:'pt' },
+      { s:6, n:392, name:'Infernape', t:['Fire','Fighting'], st:25, loc:'Evolve Monferno', m:'Evolve', note:'Evolves from Monferno at Lv. 36.', base:'pt' },
+      { s:7, n:393, name:'Piplup', t:['Water'], st:1, loc:'Route 201', m:'Starter', note:'Choose as starter from Prof. Rowan’s briefcase.', base:'pt' },
+      { s:8, n:394, name:'Prinplup', t:['Water'], st:25, loc:'Evolve Piplup', m:'Evolve', note:'Evolves from Piplup at Lv. 16.', base:'pt' },
+      { s:9, n:395, name:'Empoleon', t:['Water','Steel'], st:25, loc:'Evolve Prinplup', m:'Evolve', note:'Evolves from Prinplup at Lv. 36.', base:'pt' },
+      { s:10, n:396, name:'Starly', t:['Normal','Flying'], st:1, loc:'Route 201', m:'Wild Grass', note:'Available immediately after getting Poké Balls.', base:'pt' },
+      { s:11, n:397, name:'Staravia', t:['Normal','Flying'], st:11, loc:'Route 209', m:'Wild Grass', note:'Also evolves from Starly at Lv. 14.', base:'pt' },
+      { s:12, n:398, name:'Staraptor', t:['Normal','Flying'], st:25, loc:'Evolve Staravia', m:'Evolve', note:'Evolves from Staravia at Lv. 34.', base:'pt' },
+      { s:13, n:399, name:'Bidoof', t:['Normal'], st:1, loc:'Route 201', m:'Wild Grass', note:'Common encounter all day.', base:'pt' },
+      { s:14, n:400, name:'Bibarel', t:['Normal','Water'], st:10, loc:'Route 208', m:'Wild Grass', note:'Also evolves from Bidoof at Lv. 15.', base:'pt' },
+      { s:15, n:401, name:'Kricketot', t:['Bug'], st:2, loc:'Route 202', m:'Wild Grass', note:'Morning and Night only on Route 202.', base:'pt' },
+      { s:16, n:402, name:'Kricketune', t:['Bug'], st:8, loc:'Route 206', m:'Wild Grass', note:'Also evolves from Kricketot at Lv. 10.', base:'pt' },
+      { s:17, n:403, name:'Shinx', t:['Electric'], st:2, loc:'Route 202', m:'Wild Grass', note:'Common encounter on Routes 202, 203, 204.', base:'pt' },
+      { s:18, n:404, name:'Luxio', t:['Electric'], st:19, loc:'Fuego Ironworks', m:'Wild Grass', note:'Also evolves from Shinx at Lv. 15.', base:'pt' },
+      { s:19, n:405, name:'Luxray', t:['Electric'], st:25, loc:'Evolve Luxio', m:'Evolve', note:'Evolves from Luxio at Lv. 30.', base:'pt' },
+      { s:20, n:63, name:'Abra', t:['Psychic'], st:3, loc:'Route 203', m:'Wild Grass', note:'Uses Teleport on turn 1; throw a Ball immediately.', base:'pt' },
+      { s:21, n:64, name:'Kadabra', t:['Psychic'], st:12, loc:'Route 215', m:'Wild Grass', note:'Also evolves from Abra at Lv. 16.', base:'pt' },
+      { s:22, n:65, name:'Alakazam', t:['Psychic'], st:25, loc:'Trade Kadabra', m:'Trade Evo', note:'Evolves when trading Kadabra.', base:'pt' },
+      { s:23, n:129, name:'Magikarp', t:['Water'], st:3, loc:'Route 203 / Twinleaf', m:'Old Rod', note:'Get Old Rod from fisherman in Jubilife City west gate.', base:'pt' },
+      { s:24, n:130, name:'Gyarados', t:['Water','Flying'], st:24, loc:'Mt. Coronet / Twinleaf', m:'Super Rod', note:'Or evolve Magikarp at Lv. 20.', base:'pt' },
+      { s:25, n:406, name:'Budew', t:['Grass','Poison'], st:5, loc:'Route 204', m:'Wild Grass', note:'Morning and Day in grass.', base:'pt' },
+      { s:26, n:315, name:'Roselia', t:['Grass','Poison'], st:10, loc:'Route 208', m:'Wild Grass', note:'Also evolves from Budew via high friendship (Day).', base:'pt' },
+      { s:27, n:407, name:'Roserade', t:['Grass','Poison'], st:25, loc:'Evolve Roselia', m:'Evolve', note:'Use Shiny Stone on Roselia.', base:'pt' },
+      { s:28, n:41, name:'Zubat', t:['Poison','Flying'], st:4, loc:'Oreburgh Gate', m:'Cave', note:'Also on Route 203 at Night.', base:'pt' },
+      { s:29, n:42, name:'Golbat', t:['Poison','Flying'], st:4, loc:'Oreburgh Gate (B1F)', m:'Cave (Rock Smash)', note:'Oreburgh Gate B1F requires HM06 Rock Smash + Coal Badge (1F Hiker gives HM06). Also evolves from Zubat at Lv. 22.', base:'pt' },
+      { s:30, n:169, name:'Crobat', t:['Poison','Flying'], st:25, loc:'Evolve Golbat', m:'Evolve', note:'Level up Golbat with high friendship.', base:'pt' },
+      { s:31, n:74, name:'Geodude', t:['Rock','Ground'], st:4, loc:'Oreburgh Gate', m:'Cave', note:'Common inside Oreburgh Gate and Oreburgh Mine.', base:'pt' },
+      { s:32, n:75, name:'Graveler', t:['Rock','Ground'], st:14, loc:'Route 214', m:'Wild Grass', note:'Also Mt. Coronet / evolves from Geodude at Lv. 25.', base:'pt' },
+      { s:33, n:76, name:'Golem', t:['Rock','Ground'], st:25, loc:'Trade Graveler', m:'Trade Evo', note:'Evolves when trading Graveler.', base:'pt' },
+      { s:34, n:95, name:'Onix', t:['Rock','Ground'], st:4, loc:'Oreburgh Mine', m:'Cave', note:'Found inside Oreburgh Mine.', base:'pt' },
+      { s:35, n:208, name:'Steelix', t:['Steel','Ground'], st:20, loc:'Iron Island', m:'Cave', note:'Or trade Onix holding Metal Coat.', base:'pt' },
+      { s:36, n:408, name:'Cranidos', t:['Rock'], st:4, loc:'Oreburgh Mining Museum', m:'Fossil (Skull)', note:'Diamond exclusive fossil. In Platinum, only appears in Underground if your Trainer ID is odd.', base:'cranidos' },
+      { s:37, n:409, name:'Rampardos', t:['Rock'], st:25, loc:'Evolve Cranidos', m:'Evolve', note:'Evolves from Cranidos at Lv. 30.', base:'cranidos' },
+      { s:38, n:410, name:'Shieldon', t:['Rock','Steel'], st:4, loc:'Oreburgh Mining Museum', m:'Fossil (Armor)', note:'Pearl exclusive fossil. In Platinum, only appears in Underground if your Trainer ID is even.', base:'shieldon' },
+      { s:39, n:411, name:'Bastiodon', t:['Rock','Steel'], st:25, loc:'Evolve Shieldon', m:'Evolve', note:'Evolves from Shieldon at Lv. 30.', base:'shieldon' },
+      { s:40, n:66, name:'Machop', t:['Fighting'], st:9, loc:'Route 207', m:'Wild Grass', note:'North of Oreburgh City.', base:'pt' },
+      { s:41, n:67, name:'Machoke', t:['Fighting'], st:18, loc:'Route 210 (North)', m:'Wild Grass', note:'Or evolve Machop at Lv. 28.', base:'pt' },
+      { s:42, n:68, name:'Machamp', t:['Fighting'], st:25, loc:'Trade Machoke', m:'Trade Evo', note:'Evolves when trading Machoke.', base:'pt' },
+      { s:43, n:54, name:'Psyduck', t:['Water'], st:4, loc:'Oreburgh Gate', m:'Cave', note:'Found inside Oreburgh Gate and Ravaged Path (Pt).', base:'pt' },
+      { s:44, n:55, name:'Golduck', t:['Water'], st:24, loc:'Surfing (Many Areas)', m:'Surf', note:'Or evolve Psyduck at Lv. 33.', base:'pt' },
+      { s:45, n:412, name:'Burmy', t:['Bug'], st:5, loc:'Floaroma Meadow', m:'Honey Tree', note:'Slather Honey on yellow trees; wait 6 hours.', base:'pt' },
+      { s:46, n:413, name:'Wormadam', t:['Bug','Grass'], st:25, loc:'Evolve Burmy (♀)', m:'Evolve', note:'Female Burmy evolves at Lv. 20 (cloak depends on last battle terrain).', base:'pt' },
+      { s:47, n:414, name:'Mothim', t:['Bug','Flying'], st:25, loc:'Evolve Burmy (♂)', m:'Evolve', note:'Male Burmy evolves at Lv. 20.', base:'pt' },
+      { s:48, n:265, name:'Wurmple', t:['Bug'], st:5, loc:'Route 204', m:'Wild Grass', note:'Common in Route 204 & Eterna Forest.', base:'pt' },
+      { s:49, n:266, name:'Silcoon', t:['Bug'], st:7, loc:'Eterna Forest', m:'Wild Grass', note:'Or evolve Wurmple at Lv. 7 (personality-based).', base:'pt' },
+      { s:50, n:267, name:'Beautifly', t:['Bug','Flying'], st:7, loc:'Eterna Forest', m:'Wild Grass', note:'Or evolve Silcoon at Lv. 10.', base:'pt' },
+      { s:51, n:268, name:'Cascoon', t:['Bug'], st:7, loc:'Eterna Forest', m:'Wild Grass', note:'Or evolve Wurmple at Lv. 7 (personality-based).', base:'pt' },
+      { s:52, n:269, name:'Dustox', t:['Bug','Poison'], st:7, loc:'Eterna Forest', m:'Wild Grass', note:'Or evolve Cascoon at Lv. 10.', base:'pt' },
+      { s:53, n:415, name:'Combee', t:['Bug','Flying'], st:5, loc:'Floaroma Meadow', m:'Honey Tree', note:'Common on Honey Trees; only females (12.5%) evolve.', base:'pt' },
+      { s:54, n:416, name:'Vespiquen', t:['Bug','Flying'], st:25, loc:'Evolve Combee (♀)', m:'Evolve', note:'Female Combee evolves at Lv. 21.', base:'pt' },
+      { s:55, n:417, name:'Pachirisu', t:['Electric'], st:6, loc:'Valley Windworks', m:'Wild Grass', note:'Also on Route 205.', base:'pt' },
+      { s:56, n:418, name:'Buizel', t:['Water'], st:6, loc:'Valley Windworks', m:'Wild Grass', note:'Also on Route 205.', base:'pt' },
+      { s:57, n:419, name:'Floatzel', t:['Water'], st:15, loc:'Route 213', m:'Wild Grass', note:'Or evolve Buizel at Lv. 26.', base:'pt' },
+      { s:58, n:420, name:'Cherubi', t:['Grass'], st:5, loc:'Floaroma Meadow', m:'Honey Tree', note:'Slather Honey on yellow trees.', base:'pt' },
+      { s:59, n:421, name:'Cherrim', t:['Grass'], st:25, loc:'Evolve Cherubi', m:'Evolve', note:'Evolves from Cherubi at Lv. 25.', base:'pt' },
+      { s:60, n:422, name:'Shellos', t:['Water'], st:6, loc:'Valley Windworks', m:'Wild Grass', note:'West Sea (pink) west of Mt. Coronet; East Sea (blue) east.', base:'pt' },
+      { s:61, n:423, name:'Gastrodon', t:['Water','Ground'], st:15, loc:'Route 213', m:'Wild Grass', note:'Or evolve Shellos at Lv. 30.', base:'pt' },
+      { s:62, n:214, name:'Heracross', t:['Bug','Fighting'], st:5, loc:'Floaroma Meadow', m:'Honey Tree', note:'Rare encounter on Honey Trees.', base:'pt' },
+      { s:63, n:190, name:'Aipom', t:['Normal'], st:5, loc:'Floaroma Meadow', m:'Honey Tree', note:'Uncommon encounter on Honey Trees.', base:'pt' },
+      { s:64, n:424, name:'Ambipom', t:['Normal'], st:25, loc:'Evolve Aipom', m:'Evolve', note:'Level up Aipom while knowing Double Hit (Lv. 32).', base:'pt' },
+      { s:65, n:425, name:'Drifloon', t:['Ghost','Flying'], st:6, loc:'Valley Windworks', m:'Static (Fridays)', note:'Appears outside Valley Windworks every Friday after clearing Mars.', base:'pt' },
+      { s:66, n:426, name:'Drifblim', t:['Ghost','Flying'], st:25, loc:'Evolve Drifloon', m:'Evolve', note:'Evolves from Drifloon at Lv. 28.', base:'pt' },
+      { s:67, n:427, name:'Buneary', t:['Normal'], st:7, loc:'Eterna Forest', m:'Wild Grass', note:'Available while walking with Cheryl.', base:'pt' },
+      { s:68, n:428, name:'Lopunny', t:['Normal'], st:25, loc:'Evolve Buneary', m:'Evolve', note:'Level up Buneary with high friendship.', base:'pt' },
+      { s:69, n:92, name:'Gastly', t:['Ghost','Poison'], st:7, loc:'Old Chateau', m:'Indoor', note:'Also in Eterna Forest at Night.', base:'pt' },
+      { s:70, n:93, name:'Haunter', t:['Ghost','Poison'], st:7, loc:'Old Chateau', m:'Indoor', note:'Uncommon in Old Chateau; or evolve Gastly at Lv. 25.', base:'pt' },
+      { s:71, n:94, name:'Gengar', t:['Ghost','Poison'], st:25, loc:'Trade Haunter', m:'Trade Evo', note:'Evolves via trade (or Old Chateau eyes room with GBA game inserted).', base:'pt' },
+      { s:72, n:200, name:'Misdreavus', t:['Ghost'], st:7, loc:'Eterna Forest (Night)', m:'Wild Grass', note:'Pearl exclusive. Missing in Diamond & Platinum.', base:'pearl_only' },
+      { s:73, n:429, name:'Mismagius', t:['Ghost'], st:25, loc:'Evolve Misdreavus', m:'Evolve', note:'Pearl exclusive. Use Dusk Stone on Misdreavus.', base:'pearl_only' },
+      { s:74, n:198, name:'Murkrow', t:['Dark','Flying'], st:7, loc:'Eterna Forest (Night)', m:'Wild Grass', note:'Diamond exclusive. Missing in Pearl & Platinum.', base:'diamond_only' },
+      { s:75, n:430, name:'Honchkrow', t:['Dark','Flying'], st:25, loc:'Evolve Murkrow', m:'Evolve', note:'Diamond exclusive. Use Dusk Stone on Murkrow.', base:'diamond_only' },
+      { s:76, n:431, name:'Glameow', t:['Normal'], st:19, loc:'Route 218', m:'Wild Grass', note:'Pearl exclusive. Missing in Diamond & Platinum.', base:'pearl_only' },
+      { s:77, n:432, name:'Purugly', t:['Normal'], st:23, loc:'Route 222', m:'Wild Grass', note:'Pearl exclusive. Evolves from Glameow at Lv. 38.', base:'pearl_only' },
+      { s:78, n:118, name:'Goldeen', t:['Water'], st:24, loc:'Route 203 / Many Ponds', m:'Good Rod', note:'Requires Good Rod from fisherman on Route 209.', base:'pt' },
+      { s:79, n:119, name:'Seaking', t:['Water'], st:24, loc:'Route 203 / Many Ponds', m:'Super Rod', note:'Or evolve Goldeen at Lv. 33.', base:'pt' },
+      { s:80, n:339, name:'Barboach', t:['Water','Ground'], st:24, loc:'Oreburgh Gate / Mt. Coronet', m:'Good Rod', note:'Also found in Great Marsh.', base:'pt' },
+      { s:81, n:340, name:'Whiscash', t:['Water','Ground'], st:24, loc:'Oreburgh Gate / Mt. Coronet', m:'Super Rod', note:'Or evolve Barboach at Lv. 30.', base:'pt' },
+      { s:82, n:433, name:'Chingling', t:['Psychic'], st:9, loc:'Mt. Coronet', m:'Cave', note:'Also Route 211 (west/east).', base:'pt' },
+      { s:83, n:358, name:'Chimecho', t:['Psychic'], st:9, loc:'Mt. Coronet (Upper)', m:'Cave', note:'Or evolve Chingling via high friendship at Night.', base:'pt' },
+      { s:84, n:434, name:'Stunky', t:['Poison','Dark'], st:8, loc:'Route 206', m:'Wild Grass', note:'Diamond exclusive. Missing in Pearl & Platinum.', base:'diamond_only' },
+      { s:85, n:435, name:'Skuntank', t:['Poison','Dark'], st:23, loc:'Route 221', m:'Wild Grass', note:'Diamond exclusive. Evolves from Stunky at Lv. 34.', base:'diamond_only' },
+      { s:86, n:307, name:'Meditite', t:['Fighting','Psychic'], st:9, loc:'Mt. Coronet', m:'Cave', note:'Also Route 208 (higher grass) & Route 210.', base:'pt' },
+      { s:87, n:308, name:'Medicham', t:['Fighting','Psychic'], st:21, loc:'Route 216 / 217', m:'Wild Grass', note:'Or evolve Meditite at Lv. 37.', base:'pt' },
+      { s:88, n:436, name:'Bronzor', t:['Steel','Psychic'], st:8, loc:'Wayward Cave', m:'Cave', note:'Also in Mt. Coronet.', base:'pt' },
+      { s:89, n:437, name:'Bronzong', t:['Steel','Psychic'], st:22, loc:'Mt. Coronet (Upper)', m:'Cave', note:'Or evolve Bronzor at Lv. 33.', base:'pt' },
+      { s:90, n:77, name:'Ponyta', t:['Fire'], st:8, loc:'Route 206', m:'Wild Grass', note:'Under Cycling Road. Great early Fire type.', base:'pt' },
+      { s:91, n:78, name:'Rapidash', t:['Fire'], st:25, loc:'Evolve Ponyta', m:'Evolve', note:'Evolves from Ponyta at Lv. 40.', base:'pt' },
+      { s:92, n:438, name:'Bonsly', t:['Rock'], st:11, loc:'Route 209', m:'Wild Grass', note:'Rare in Route 209 (Platinum) / Trophy Garden (DP).', base:'pt' },
+      { s:93, n:185, name:'Sudowoodo', t:['Rock'], st:25, loc:'Evolve Bonsly', m:'Evolve', note:'Level up Bonsly knowing Mimic (Lv. 17).', base:'pt' },
+      { s:94, n:439, name:'Mime Jr.', t:['Psychic'], st:11, loc:'Route 209', m:'Wild Grass', note:'Found in grass on Route 209 & 210.', base:'pt' },
+      { s:95, n:122, name:'Mr. Mime', t:['Psychic'], st:25, loc:'Evolve Mime Jr.', m:'Evolve', note:'Level up Mime Jr. knowing Mimic (Lv. 18).', base:'pt' },
+      { s:96, n:440, name:'Happiny', t:['Normal'], st:10, loc:'Hearthome City', m:'Gift Egg', note:'Hiker near southeast gate gives you a Happiny Egg.', base:'pt' },
+      { s:97, n:113, name:'Chansey', t:['Normal'], st:11, loc:'Route 209', m:'Wild Grass', note:'Or evolve Happiny holding Oval Stone (Day).', base:'pt' },
+      { s:98, n:242, name:'Blissey', t:['Normal'], st:25, loc:'Evolve Chansey', m:'Evolve', note:'Level up Chansey with high friendship.', base:'pt' },
+      { s:99, n:173, name:'Cleffa', t:['Normal'], st:9, loc:'Mt. Coronet', m:'Cave', note:'Pure Normal type in Gen 4 (no Fairy yet).', base:'pt' },
+      { s:100, n:35, name:'Clefairy', t:['Normal'], st:9, loc:'Mt. Coronet', m:'Cave', note:'Pure Normal type in Gen 4.', base:'pt' },
+      { s:101, n:36, name:'Clefable', t:['Normal'], st:25, loc:'Evolve Clefairy', m:'Evolve', note:'Use Moon Stone on Clefairy.', base:'pt' },
+      { s:102, n:441, name:'Chatot', t:['Normal','Flying'], st:15, loc:'Route 213', m:'Wild Grass', note:'Morning/Day on Route 213 & Route 222.', base:'pt' },
+      { s:103, n:172, name:'Pichu', t:['Electric'], st:17, loc:'Trophy Garden', m:'Wild Grass', note:'Behind Pokémon Mansion on Route 212.', base:'pt' },
+      { s:104, n:25, name:'Pikachu', t:['Electric'], st:17, loc:'Trophy Garden', m:'Wild Grass', note:'Or evolve Pichu with high friendship.', base:'pt' },
+      { s:105, n:26, name:'Raichu', t:['Electric'], st:25, loc:'Evolve Pikachu', m:'Evolve', note:'Use Thunder Stone on Pikachu.', base:'pt' },
+      { s:106, n:163, name:'Hoothoot', t:['Normal','Flying'], st:16, loc:'Great Marsh', m:'Safari (Night)', note:'Also Route 210 (North) at Night.', base:'pt' },
+      { s:107, n:164, name:'Noctowl', t:['Normal','Flying'], st:16, loc:'Great Marsh', m:'Safari (Night)', note:'Or evolve Hoothoot at Lv. 20.', base:'pt' },
+      { s:108, n:442, name:'Spiritomb', t:['Ghost','Dark'], st:11, loc:'Route 209 (Hallowed Tower)', m:'Special Puzzle', note:'Place Odd Keystone in tower & talk to 32 players in the Underground.', base:'pt' },
+      { s:109, n:443, name:'Gible', t:['Dragon','Ground'], st:8, loc:'Wayward Cave (Secret)', m:'Cave', note:'Enter hidden cave directly under Cycling Road (needs Strength in DP; open after Badge 2 in Pt).', base:'pt' },
+      { s:110, n:444, name:'Gabite', t:['Dragon','Ground'], st:24, loc:'Victory Road', m:'Cave', note:'Or evolve Gible at Lv. 24.', base:'pt' },
+      { s:111, n:445, name:'Garchomp', t:['Dragon','Ground'], st:25, loc:'Evolve Gabite', m:'Evolve', note:'Evolves from Gabite at Lv. 48.', base:'pt' },
+      { s:112, n:446, name:'Munchlax', t:['Normal'], st:5, loc:'4 Special Honey Trees', m:'Honey Tree (1%)', note:'Only appears on 4 specific trees determined by Trainer ID & Secret ID. Use the calculator below!', base:'pt' },
+      { s:113, n:143, name:'Snorlax', t:['Normal'], st:25, loc:'Evolve Munchlax', m:'Evolve', note:'Level up Munchlax with high friendship.', base:'pt' },
+      { s:114, n:201, name:'Unown', t:['Psychic'], st:11, loc:'Solaceon Ruins', m:'Cave', note:'No trainer uses Unown—catch or see one here for the Sinnoh Dex!', base:'pt' },
+      { s:115, n:447, name:'Riolu', t:['Fighting'], st:20, loc:'Iron Island', m:'Gift Egg', note:'Team up with Riley at the bottom of Iron Island to receive the Egg.', base:'pt' },
+      { s:116, n:448, name:'Lucario', t:['Fighting','Steel'], st:25, loc:'Evolve Riolu', m:'Evolve', note:'Level up Riolu with high friendship during Day.', base:'pt' },
+      { s:117, n:194, name:'Wooper', t:['Water','Ground'], st:16, loc:'Great Marsh', m:'Safari', note:'Also Route 212 (South) while Surfing.', base:'pt' },
+      { s:118, n:195, name:'Quagsire', t:['Water','Ground'], st:16, loc:'Great Marsh', m:'Safari', note:'Or evolve Wooper at Lv. 20.', base:'pt' },
+      { s:119, n:278, name:'Wingull', t:['Water','Flying'], st:15, loc:'Route 213', m:'Surf / Grass', note:'Common along coastal routes.', base:'pt' },
+      { s:120, n:279, name:'Pelipper', t:['Water','Flying'], st:19, loc:'Route 218', m:'Surf', note:'Or evolve Wingull at Lv. 25.', base:'pt' },
+      { s:121, n:203, name:'Girafarig', t:['Normal','Psychic'], st:14, loc:'Valor Lakefront', m:'Wild Grass', note:'Found in grass just south of Route 214.', base:'pt' },
+      { s:122, n:449, name:'Hippopotas', t:['Ground'], st:14, loc:'Ruin Maniac Cave', m:'Cave', note:'Off Route 214; spawn rate increases as you catch more Unown forms.', base:'pt' },
+      { s:123, n:450, name:'Hippowdon', t:['Ground'], st:25, loc:'Evolve Hippopotas', m:'Evolve', note:'Evolves from Hippopotas at Lv. 34.', base:'pt' },
+      { s:124, n:298, name:'Azurill', t:['Normal'], st:16, loc:'Great Marsh', m:'Safari', note:'Pure Normal type in Gen 4.', base:'pt' },
+      { s:125, n:183, name:'Marill', t:['Water'], st:16, loc:'Great Marsh', m:'Safari', note:'Also Route 215. Pure Water in Gen 4.', base:'pt' },
+      { s:126, n:184, name:'Azumarill', t:['Water'], st:25, loc:'Evolve Marill', m:'Evolve', note:'Evolves from Marill at Lv. 18.', base:'pt' },
+      { s:127, n:451, name:'Skorupi', t:['Poison','Bug'], st:16, loc:'Great Marsh', m:'Safari', note:'Check binoculars on 2F to see which area has it today.', base:'pt' },
+      { s:128, n:452, name:'Drapion', t:['Poison','Dark'], st:16, loc:'Great Marsh', m:'Safari', note:'Or evolve Skorupi at Lv. 40.', base:'pt' },
+      { s:129, n:453, name:'Croagunk', t:['Poison','Fighting'], st:16, loc:'Great Marsh', m:'Safari', note:'Daily rotation; check binoculars upstairs.', base:'pt' },
+      { s:130, n:454, name:'Toxicroak', t:['Poison','Fighting'], st:16, loc:'Great Marsh', m:'Safari', note:'Or evolve Croagunk at Lv. 37.', base:'pt' },
+      { s:131, n:455, name:'Carnivine', t:['Grass'], st:16, loc:'Great Marsh', m:'Safari', note:'Daily rotation; check binoculars upstairs.', base:'pt' },
+      { s:132, n:223, name:'Remoraid', t:['Water'], st:15, loc:'Route 213', m:'Good Rod', note:'Also Route 222 with Good Rod.', base:'pt' },
+      { s:133, n:224, name:'Octillery', t:['Water'], st:24, loc:'Route 213 / 222', m:'Super Rod', note:'Or evolve Remoraid at Lv. 25.', base:'pt' },
+      { s:134, n:456, name:'Finneon', t:['Water'], st:19, loc:'Route 218 / Fuego', m:'Good Rod', note:'Fish on Route 205 (South), 218, or 219.', base:'pt' },
+      { s:135, n:457, name:'Lumineon', t:['Water'], st:24, loc:'Route 218 / 219', m:'Super Rod', note:'Or evolve Finneon at Lv. 31.', base:'pt' },
+      { s:136, n:72, name:'Tentacool', t:['Water','Poison'], st:19, loc:'Route 218', m:'Surf', note:'Common while Surfing anywhere in open sea.', base:'pt' },
+      { s:137, n:73, name:'Tentacruel', t:['Water','Poison'], st:19, loc:'Route 218 / 220', m:'Surf', note:'Or evolve Tentacool at Lv. 30.', base:'pt' },
+      { s:138, n:349, name:'Feebas', t:['Water'], st:22, loc:'Mt. Coronet (B1F Lake)', m:'Fishing (4 Tiles)', note:'Only appears on 4 daily rotating water tiles in the foggy B1F room.', base:'pt' },
+      { s:139, n:350, name:'Milotic', t:['Water'], st:25, loc:'Evolve Feebas', m:'Evolve', note:'Level up Feebas with max Beauty (Dry Poffins).', base:'pt' },
+      { s:140, n:458, name:'Mantyke', t:['Water','Flying'], st:23, loc:'Route 223', m:'Surf', note:'Surf south of Sunyshore City toward Victory Road.', base:'pt' },
+      { s:141, n:226, name:'Mantine', t:['Water','Flying'], st:25, loc:'Evolve Mantyke', m:'Evolve', note:'Level up Mantyke with a Remoraid in your party.', base:'pt' },
+      { s:142, n:459, name:'Snover', t:['Grass','Ice'], st:21, loc:'Route 216 / 217', m:'Wild Grass', note:'Also Lake Acuity & Mt. Coronet exterior.', base:'pt' },
+      { s:143, n:460, name:'Abomasnow', t:['Grass','Ice'], st:22, loc:'Mt. Coronet (Snow)', m:'Wild Grass', note:'Or evolve Snover at Lv. 40.', base:'pt' },
+      { s:144, n:215, name:'Sneasel', t:['Dark','Ice'], st:21, loc:'Route 216 / 217', m:'Wild Grass', note:'Common in snowy grass on Route 216, 217 & Lake Acuity.', base:'pt' },
+      { s:145, n:461, name:'Weavile', t:['Dark','Ice'], st:25, loc:'Evolve Sneasel', m:'Evolve', note:'Level up Sneasel holding Razor Claw at Night.', base:'pt' },
+      { s:146, n:480, name:'Uxie', t:['Psychic'], st:22, loc:'Lake Acuity', m:'Static Legendary', note:'Lv. 50 inside Acuity Cavern.', base:'pt' },
+      { s:147, n:481, name:'Mesprit', t:['Psychic'], st:22, loc:'Lake Verity → Roaming', m:'Roaming Legendary', note:'Interact at Verity Cavern; roams Sinnoh at Lv. 50 (track on Pokétch).', base:'pt' },
+      { s:148, n:482, name:'Azelf', t:['Psychic'], st:22, loc:'Lake Valor', m:'Static Legendary', note:'Lv. 50 inside Valor Cavern.', base:'pt' },
+      { s:149, n:483, name:'Dialga', t:['Steel','Dragon'], st:22, loc:'Spear Pillar', m:'Static Legendary', note:'Main story Lv. 47 in Diamond. In Platinum: post-game Lv. 70 with Adamant Orb (Celestic book marks Seen).', base:'dialga' },
+      { s:150, n:484, name:'Palkia', t:['Water','Dragon'], st:22, loc:'Spear Pillar', m:'Static Legendary', note:'Main story Lv. 47 in Pearl. In Platinum: post-game Lv. 70 with Lustrous Orb (Celestic book marks Seen).', base:'palkia' },
+      { s:151, n:490, name:'Manaphy', t:['Water'], st:0, loc:'Pokémon Mansion Book', m:'Event / Book', note:'Event-only via Pokémon Ranger Egg. Read the book on Mr. Backlot’s desk (Route 212) to mark Seen.', base:'event' },
+      { s:152, n:479, name:'Rotom', t:['Electric','Ghost'], st:7, loc:'Old Chateau (2F TV)', m:'Static (Night)', note:'Examine the TV in 2F room at Night (after 8:00 PM) at Lv. 20. No trainer uses Rotom.', base:'pt' },
+      { s:153, n:207, name:'Gligar', t:['Ground','Flying'], st:8, loc:'Route 206', m:'Wild Grass', note:'Platinum addition! Found under Cycling Road (15–20%).', base:'pt' },
+      { s:154, n:472, name:'Gliscor', t:['Ground','Flying'], st:25, loc:'Evolve Gligar', m:'Evolve', note:'Level up Gligar holding Razor Fang at Night (hidden item on Route 214).', base:'pt' },
+      { s:155, n:299, name:'Nosepass', t:['Rock'], st:9, loc:'Mt. Coronet', m:'Cave', note:'Platinum addition inside Mt. Coronet.', base:'pt' },
+      { s:156, n:476, name:'Probopass', t:['Rock','Steel'], st:25, loc:'Evolve Nosepass', m:'Evolve', note:'Level up Nosepass anywhere inside Mt. Coronet.', base:'pt' },
+      { s:157, n:280, name:'Ralts', t:['Psychic'], st:10, loc:'Route 208 / 209', m:'Wild Grass', note:'Platinum addition. Pure Psychic in Gen 4.', base:'pt' },
+      { s:158, n:281, name:'Kirlia', t:['Psychic'], st:11, loc:'Route 209 / 212', m:'Wild Grass', note:'Or evolve Ralts at Lv. 20.', base:'pt' },
+      { s:159, n:282, name:'Gardevoir', t:['Psychic'], st:25, loc:'Evolve Kirlia', m:'Evolve', note:'Evolves from Kirlia at Lv. 30. Pure Psychic in Gen 4.', base:'pt' },
+      { s:160, n:475, name:'Gallade', t:['Psychic','Fighting'], st:25, loc:'Evolve Kirlia (♂)', m:'Evolve', note:'Use Dawn Stone on a male Kirlia (Dawn Stone on Route 212 South).', base:'pt' },
+      { s:161, n:108, name:'Lickitung', t:['Normal'], st:12, loc:'Route 215', m:'Wild Grass', note:'Platinum addition on rainy Route 215.', base:'pt' },
+      { s:162, n:463, name:'Lickilicky', t:['Normal'], st:25, loc:'Evolve Lickitung', m:'Evolve', note:'Level up Lickitung knowing Rollout (Lv. 33).', base:'pt' },
+      { s:163, n:133, name:'Eevee', t:['Normal'], st:10, loc:'Hearthome City', m:'Gift', note:'Talk to Bebe in the house next to the Pokémon Center (Lv. 20).', base:'pt' },
+      { s:164, n:134, name:'Vaporeon', t:['Water'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Use Water Stone on Eevee.', base:'pt' },
+      { s:165, n:135, name:'Jolteon', t:['Electric'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Use Thunder Stone on Eevee.', base:'pt' },
+      { s:166, n:136, name:'Flareon', t:['Fire'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Use Fire Stone on Eevee.', base:'pt' },
+      { s:167, n:196, name:'Espeon', t:['Psychic'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Level up Eevee with high friendship during Day.', base:'pt' },
+      { s:168, n:197, name:'Umbreon', t:['Dark'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Level up Eevee with high friendship during Night.', base:'pt' },
+      { s:169, n:470, name:'Leafeon', t:['Grass'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Level up Eevee near the Moss Rock in Eterna Forest.', base:'pt' },
+      { s:170, n:471, name:'Glaceon', t:['Ice'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Level up Eevee near the Ice Rock on Route 217.', base:'pt' },
+      { s:171, n:333, name:'Swablu', t:['Normal','Flying'], st:18, loc:'Route 210 (North)', m:'Wild Grass', note:'Platinum addition in the foggy upper section.', base:'pt' },
+      { s:172, n:334, name:'Altaria', t:['Dragon','Flying'], st:25, loc:'Evolve Swablu', m:'Evolve', note:'Evolves from Swablu at Lv. 35.', base:'pt' },
+      { s:173, n:175, name:'Togepi', t:['Normal'], st:7, loc:'Eterna City', m:'Gift Egg', note:'Cynthia gives you the Togepi Egg after Team Galactic Eterna Building.', base:'pt' },
+      { s:174, n:176, name:'Togetic', t:['Normal','Flying'], st:25, loc:'Evolve Togepi', m:'Evolve', note:'Level up Togepi with high friendship.', base:'pt' },
+      { s:175, n:468, name:'Togekiss', t:['Normal','Flying'], st:25, loc:'Evolve Togetic', m:'Evolve', note:'Use Shiny Stone on Togetic.', base:'pt' },
+      { s:176, n:228, name:'Houndour', t:['Dark','Fire'], st:14, loc:'Route 214', m:'Wild Grass', note:'Platinum addition! Great Fire/Dark option south of Veilstone.', base:'pt' },
+      { s:177, n:229, name:'Houndoom', t:['Dark','Fire'], st:25, loc:'Evolve Houndour', m:'Evolve', note:'Evolves from Houndour at Lv. 24.', base:'pt' },
+      { s:178, n:81, name:'Magnemite', t:['Electric','Steel'], st:19, loc:'Fuego Ironworks', m:'Wild Grass', note:'Platinum addition outside Fuego Ironworks.', base:'pt' },
+      { s:179, n:82, name:'Magneton', t:['Electric','Steel'], st:23, loc:'Route 222', m:'Wild Grass', note:'Or evolve Magnemite at Lv. 30.', base:'pt' },
+      { s:180, n:462, name:'Magnezone', t:['Electric','Steel'], st:25, loc:'Evolve Magneton', m:'Evolve', note:'Level up Magneton anywhere inside Mt. Coronet.', base:'pt' },
+      { s:181, n:114, name:'Tangela', t:['Grass'], st:16, loc:'Great Marsh', m:'Safari', note:'Platinum addition in Great Marsh grass.', base:'pt' },
+      { s:182, n:465, name:'Tangrowth', t:['Grass'], st:25, loc:'Evolve Tangela', m:'Evolve', note:'Level up Tangela knowing AncientPower (Lv. 33).', base:'pt' },
+      { s:183, n:193, name:'Yanma', t:['Bug','Flying'], st:16, loc:'Great Marsh', m:'Safari', note:'Platinum addition in Great Marsh grass.', base:'pt' },
+      { s:184, n:469, name:'Yanmega', t:['Bug','Flying'], st:25, loc:'Evolve Yanma', m:'Evolve', note:'Level up Yanma knowing AncientPower (Lv. 33).', base:'pt' },
+      { s:185, n:357, name:'Tropius', t:['Grass','Flying'], st:16, loc:'Great Marsh', m:'Safari', note:'Platinum addition (Day/Morning in Great Marsh).', base:'pt' },
+      { s:186, n:111, name:'Rhyhorn', t:['Ground','Rock'], st:14, loc:'Route 214', m:'Wild Grass', note:'Platinum addition south of Veilstone.', base:'pt' },
+      { s:187, n:112, name:'Rhydon', t:['Ground','Rock'], st:24, loc:'Victory Road', m:'Cave', note:'Or evolve Rhyhorn at Lv. 42.', base:'pt' },
+      { s:188, n:464, name:'Rhyperior', t:['Ground','Rock'], st:25, loc:'Trade Rhydon', m:'Trade Evo', note:'Trade Rhydon holding Protector (found on Route 228).', base:'pt' },
+      { s:189, n:355, name:'Duskull', t:['Ghost'], st:11, loc:'Route 209 / Lost Tower', m:'Wild Grass', note:'Night only on Route 209; any time inside Lost Tower.', base:'pt' },
+      { s:190, n:356, name:'Dusclops', t:['Ghost'], st:25, loc:'Evolve Duskull', m:'Evolve', note:'Evolves from Duskull at Lv. 37.', base:'pt' },
+      { s:191, n:477, name:'Dusknoir', t:['Ghost'], st:25, loc:'Trade Dusclops', m:'Trade Evo', note:'Trade Dusclops holding Reaper Cloth.', base:'pt' },
+      { s:192, n:137, name:'Porygon', t:['Normal'], st:13, loc:'Veilstone City', m:'Gift', note:'Talk to the man in the house just west of the Poké Mart (Lv. 25).', base:'pt' },
+      { s:193, n:233, name:'Porygon2', t:['Normal'], st:25, loc:'Trade Porygon', m:'Trade Evo', note:'Trade Porygon holding Up-Grade.', base:'pt' },
+      { s:194, n:474, name:'Porygon-Z', t:['Normal'], st:25, loc:'Trade Porygon2', m:'Trade Evo', note:'Trade Porygon2 holding Dubious Disc (Galactic HQ).', base:'pt' },
+      { s:195, n:123, name:'Scyther', t:['Bug','Flying'], st:12, loc:'Route 210 (South)', m:'Wild Grass', note:'Platinum addition in grass north of Solaceon.', base:'pt' },
+      { s:196, n:212, name:'Scizor', t:['Bug','Steel'], st:25, loc:'Trade Scyther', m:'Trade Evo', note:'Trade Scyther holding Metal Coat (Iron Island).', base:'pt' },
+      { s:197, n:239, name:'Elekid', t:['Electric'], st:25, loc:'Breed Electabuzz', m:'Breed', note:'Platinum Sinnoh Dex entry; breed Electabuzz (or FireRed dual-slot).', base:'pt' },
+      { s:198, n:125, name:'Electabuzz', t:['Electric'], st:23, loc:'Route 222', m:'Wild Grass', note:'Platinum addition on the way to Sunyshore City.', base:'pt' },
+      { s:199, n:466, name:'Electivire', t:['Electric'], st:25, loc:'Trade Electabuzz', m:'Trade Evo', note:'Trade Electabuzz holding Electirizer (Valley Windworks with Surf).', base:'pt' },
+      { s:200, n:240, name:'Magby', t:['Fire'], st:25, loc:'Breed Magmar', m:'Breed', note:'Platinum Sinnoh Dex entry; breed Magmar (or LeafGreen dual-slot).', base:'pt' },
+      { s:201, n:126, name:'Magmar', t:['Fire'], st:19, loc:'Fuego Ironworks', m:'Wild Grass', note:'Platinum addition outside Fuego Ironworks.', base:'pt' },
+      { s:202, n:467, name:'Magmortar', t:['Fire'], st:25, loc:'Trade Magmar', m:'Trade Evo', note:'Trade Magmar holding Magmarizer (Route 214 with Surf).', base:'pt' },
+      { s:203, n:220, name:'Swinub', t:['Ice','Ground'], st:21, loc:'Route 217 / Lake Acuity', m:'Wild Grass', note:'Platinum addition in snowy northern routes.', base:'pt' },
+      { s:204, n:221, name:'Piloswine', t:['Ice','Ground'], st:21, loc:'Route 217', m:'Wild Grass', note:'Or evolve Swinub at Lv. 33.', base:'pt' },
+      { s:205, n:473, name:'Mamoswine', t:['Ice','Ground'], st:25, loc:'Evolve Piloswine', m:'Evolve', note:'Level up Piloswine knowing AncientPower (Move Relearner in Pastoria).', base:'pt' },
+      { s:206, n:361, name:'Snorunt', t:['Ice'], st:21, loc:'Route 216 / 217', m:'Wild Grass', note:'Platinum addition in snowy grass & Acuity Lakefront.', base:'pt' },
+      { s:207, n:362, name:'Glalie', t:['Ice'], st:25, loc:'Evolve Snorunt', m:'Evolve', note:'Evolves from Snorunt at Lv. 42.', base:'pt' },
+      { s:208, n:478, name:'Froslass', t:['Ice','Ghost'], st:25, loc:'Evolve Snorunt (♀)', m:'Evolve', note:'Use Dawn Stone on a female Snorunt.', base:'pt' },
+      { s:209, n:359, name:'Absol', t:['Dark'], st:22, loc:'Mt. Coronet (Summit)', m:'Wild Grass', note:'Platinum addition in snowy exterior of Mt. Coronet.', base:'pt' },
+      { s:210, n:487, name:'Giratina', t:['Ghost','Dragon'], st:22, loc:'Distortion World', m:'Static Legendary', note:'Lv. 47 in Origin Forme during the story climax.', base:'pt' },
+    ];
+
+    // Bonus National Dex Sinnoh Legendaries & Mythicals (not required for Sinnoh Dex 210 / 151)
+    const BONUS_NAT_DEX = [
+      { key:'b485', n:485, name:'Heatran', t:['Fire','Steel'], loc:'Stark Mountain', m:'Post-Game Static', note:'Lv. 50 in Platinum (Lv. 70 in DP) after completing the Stark Mountain quest with Buck.' },
+      { key:'b486', n:486, name:'Regigigas', t:['Normal'], loc:'Snowpoint Temple', m:'Post-Game Static', note:'Lv. 1 in Platinum (Lv. 70 in DP). Requires Regirock, Regice & Registeel in your party.' },
+      { key:'b487', n:487, name:'Giratina', t:['Ghost','Dragon'], loc:'Turnback Cave', m:'Post-Game Static', note:'Diamond/Pearl post-game (Lv. 70). In Platinum, Giratina is Sinnoh #210 in Distortion World.', dpOnly:true },
+      { key:'b488', n:488, name:'Cresselia', t:['Psychic'], loc:'Fullmoon Island → Roaming', m:'Post-Game Roaming', note:'Interact on Fullmoon Island (via Canalave boat); roams Sinnoh at Lv. 50.' },
+      { key:'b489', n:489, name:'Phione', t:['Water'], loc:'Breed Manaphy', m:'Breeding (Event)', note:'Breed Manaphy with Ditto at the Solaceon Day Care.' },
+      { key:'b491', n:491, name:'Darkrai', t:['Dark'], loc:'Newmoon Island', m:'Event (Member Card)', note:'Lv. 50 via Harbor Inn in Canalave City with the Member Card event item.' },
+      { key:'b492', n:492, name:'Shaymin', t:['Grass'], loc:'Flower Paradise', m:'Event (Oak’s Letter)', note:'Lv. 30 via Route 224 & Seabreak Path with Oak’s Letter event item.' },
+      { key:'b493', n:493, name:'Arceus', t:['Normal'], loc:'Hall of Origin', m:'Event (Azure Flute)', note:'Lv. 80 above Spear Pillar (Azure Flute was never officially distributed in Gen 4).' },
+    ];
+
+    const STORAGE_KEY = 'sinnoh_dex_companion_v2';
+    const LEGACY_KEY = 'platinum_dex_progress_v1';
+
+    let state = {
+      game: 'platinum', // 'platinum' | 'diamond' | 'pearl'
+      theme: 'dark',    // defaults to dark mode!
+      tid: '',
+      sid: '',
+      progressByGame: {
+        platinum: { status: {}, shiny: {} },
+        diamond:  { status: {}, shiny: {} },
+        pearl:    { status: {}, shiny: {} },
+      },
+      mainTab: 'dex',           // 'dex' | 'encounter'
+      encounterSubTab: 'route', // 'route' | 'exclusives'
+      dexSort: 'sdex',          // 'sdex' | 'ndex' | 'name'
+      hideExclusivesInDex: false,
+      search: '',
+      typeFilter: 'all',
+      statusFilter: 'all',
+      viewMode: 'grid',         // 'grid' | 'list'
+      selectedSdex: null,
+      previewShiny: false,
+      currentListOrder: [],
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.game && GAME_META[parsed.game]) state.game = parsed.game;
+            if (parsed.theme === 'light' || parsed.theme === 'dark') state.theme = parsed.theme;
+            if (typeof parsed.tid === 'string') state.tid = parsed.tid;
+            if (typeof parsed.sid === 'string') state.sid = parsed.sid;
+            if (parsed.progressByGame && typeof parsed.progressByGame === 'object') {
+              for (const g of ['platinum', 'diamond', 'pearl']) {
+                const pg = parsed.progressByGame[g];
+                if (pg && typeof pg === 'object') {
+                  state.progressByGame[g] = {
+                    status: (pg.status && typeof pg.status === 'object') ? pg.status : {},
+                    shiny: (pg.shiny && typeof pg.shiny === 'object') ? pg.shiny : {},
+                  };
+                }
+              }
+            }
+          }
+          return;
+        }
+        // Migrate legacy v1 Platinum progress
+        const legacy = localStorage.getItem(LEGACY_KEY);
+        if (legacy) {
+          const p = JSON.parse(legacy);
+          if (p && typeof p === 'object') {
+            state.progressByGame.platinum = {
+              status: (p.status && typeof p.status === 'object') ? p.status : {},
+              shiny: (p.shiny && typeof p.shiny === 'object') ? p.shiny : {},
+            };
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          game: state.game,
+          theme: state.theme,
+          tid: state.tid,
+          sid: state.sid,
+          progressByGame: state.progressByGame,
+        }));
+      } catch (e) {}
+    }
+
+    function getActiveDex() {
+      const max = GAME_META[state.game].maxDex;
+      return POKEDEX.filter(p => p.s <= max);
+    }
+
+    function getCurProgress() {
+      return state.progressByGame[state.game];
+    }
+
+    function getStatus(sdex) {
+      return getCurProgress().status[sdex] || 'unseen';
+    }
+
+    function isShinyMarked(sdex) {
+      return Boolean(getCurProgress().shiny[sdex]);
+    }
+
+    function setStatus(sdex, val) {
+      const prog = getCurProgress();
+      if (val === 'unseen') {
+        delete prog.status[sdex];
+      } else {
+        prog.status[sdex] = val;
+      }
+      saveState();
+      updateProgressUI();
+    }
+
+    function toggleShiny(sdex) {
+      const prog = getCurProgress();
+      if (prog.shiny[sdex]) {
+        delete prog.shiny[sdex];
+      } else {
+        prog.shiny[sdex] = true;
+        if (getStatus(sdex) === 'unseen') {
+          prog.status[sdex] = 'caught';
+        }
+      }
+      saveState();
+      updateProgressUI();
+    }
+
+    // Determine which starter line (if any) is marked caught
+    function getChosenStarterKey() {
+      const caughtKeys = [];
+      for (const [key, ids] of Object.entries(STARTER_LINES)) {
+        if (ids.some(id => getStatus(id) === 'caught')) caughtKeys.push(key);
+      }
+      return caughtKeys.length === 1 ? caughtKeys[0] : null;
+    }
+
+    // Determine Platinum fossil choice (caught line OR Trainer ID parity)
+    function getChosenPlatinumFossilKey() {
+      const cCaught = FOSSIL_LINES.cranidos.some(id => getStatus(id) === 'caught');
+      const sCaught = FOSSIL_LINES.shieldon.some(id => getStatus(id) === 'caught');
+      if (cCaught && !sCaught) return 'cranidos';
+      if (sCaught && !cCaught) return 'shieldon';
+      if (state.tid !== '') {
+        const tidNum = parseInt(state.tid, 10);
+        if (!Number.isNaN(tidNum) && tidNum >= 0 && tidNum <= 65535) {
+          return tidNum % 2 === 1 ? 'cranidos' : 'shieldon';
+        }
+      }
+      return null;
+    }
+
+    // Compute dynamic availability category for current game + player choices
+    // Returns: 'avail' | 'starter_choice' | 'diamond' | 'pearl' | 'tid' | 'event'
+    function getAvailStatus(p) {
+      const g = state.game;
+
+      // Choice-based starter exclusives (when exactly 1 starter line is marked caught)
+      const chosenStarter = getChosenStarterKey();
+      if (chosenStarter) {
+        for (const [key, ids] of Object.entries(STARTER_LINES)) {
+          if (key !== chosenStarter && ids.includes(p.s)) {
+            return 'starter_choice';
+          }
+        }
+      }
+
+      if (p.base === 'event') return 'event';
+
+      if (g === 'platinum') {
+        if (p.base === 'diamond_only') return 'diamond';
+        if (p.base === 'pearl_only') return 'pearl';
+        if (p.base === 'dialga' || p.base === 'palkia') return 'avail';
+        if (p.base === 'cranidos' || p.base === 'shieldon') {
+          const chosen = getChosenPlatinumFossilKey();
+          if (chosen === null) return 'tid';
+          return p.base === chosen ? 'avail' : 'tid';
+        }
+        return 'avail';
+      }
+
+      if (g === 'diamond') {
+        if (p.base === 'pearl_only' || p.base === 'shieldon' || p.base === 'palkia') return 'pearl';
+        return 'avail';
+      }
+
+      // Pearl
+      if (p.base === 'diamond_only' || p.base === 'cranidos' || p.base === 'dialga') return 'diamond';
+      return 'avail';
+    }
+
+    function getAvailMeta(availStatus) {
+      const gName = GAME_META[state.game].name;
+      switch (availStatus) {
+        case 'diamond':        return { label: 'Diamond Excl.', cls: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200' };
+        case 'pearl':          return { label: 'Pearl Excl.', cls: 'bg-pink-100 text-pink-800 dark:bg-pink-900/50 dark:text-pink-200' };
+        case 'tid':            return { label: 'TID Dependent', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' };
+        case 'event':          return { label: 'Event / Special', cls: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200' };
+        case 'starter_choice': return { label: 'Other Starter', cls: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200' };
+        default:               return { label: gName, cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' };
+      }
+    }
+
+    function getExclGroupsForGame() {
+      const g = state.game;
+      const groups = [
+        { key: 'starter_choice', title: 'Unchosen Starter Lines', badge: 'Choice Exclusive', desc: 'You marked one starter line as Caught, so the other two starter lines are separated here. Trade from another save to obtain them.', cls: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200' },
+      ];
+      if (g === 'platinum') {
+        groups.push(
+          { key: 'diamond', title: 'Diamond Exclusives (Missing in Platinum)', badge: 'Diamond', desc: 'Cannot be caught in Platinum. Trade from Diamond (or HeartGold/SoulSilver for Murkrow).', cls: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200' },
+          { key: 'pearl', title: 'Pearl Exclusives (Missing in Platinum)', badge: 'Pearl', desc: 'Cannot be caught in Platinum. Trade from Pearl (or HeartGold/SoulSilver for Misdreavus).', cls: 'bg-pink-100 text-pink-800 dark:bg-pink-900/50 dark:text-pink-200' },
+          { key: 'tid', title: 'TID-Dependent Fossils (1 Line Per Save)', badge: 'TID Dependent', desc: 'Odd Trainer ID = Skull Fossil (Cranidos); Even Trainer ID = Armor Fossil (Shieldon). Enter your TID inside the Munchlax calculator or catch one line to automatically sort the other here.', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' },
+          { key: 'event', title: 'Event-Only Pokémon', badge: 'Event', desc: 'Manaphy is event-only via Pokémon Ranger. Read the book on Mr. Backlot’s desk (Route 212) to mark Seen for the National Dex.', cls: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200' }
+        );
+      } else if (g === 'diamond') {
+        groups.push(
+          { key: 'pearl', title: 'Pearl Exclusives (Missing in Diamond)', badge: 'Pearl', desc: 'Cannot be caught in Pokémon Diamond. Trade from Pearl (or Platinum where obtainable) to complete your Dex.', cls: 'bg-pink-100 text-pink-800 dark:bg-pink-900/50 dark:text-pink-200' },
+          { key: 'event', title: 'Event-Only Pokémon', badge: 'Event / Special', desc: 'Manaphy is event-only via Pokémon Ranger. Read the book on Mr. Backlot’s desk (Route 212) to mark Seen.', cls: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200' }
+        );
+      } else {
+        groups.push(
+          { key: 'diamond', title: 'Diamond Exclusives (Missing in Pearl)', badge: 'Diamond', desc: 'Cannot be caught in Pokémon Pearl. Trade from Diamond (or Platinum where obtainable) to complete your Dex.', cls: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200' },
+          { key: 'event', title: 'Event-Only Pokémon', badge: 'Event / Special', desc: 'Manaphy is event-only via Pokémon Ranger. Read the book on Mr. Backlot’s desk (Route 212) to mark Seen.', cls: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200' }
+        );
+      }
+      return groups;
+    }
+
+    function getSpriteUrl(ndex, isShiny) {
+      const folder = GAME_META[state.game].spritePath;
+      return isShiny
+        ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/${folder}/shiny/${ndex}.png`
+        : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/${folder}/${ndex}.png`;
+    }
+
+    const FALLBACK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%231e293b' stroke='%2364748b' stroke-width='3'/%3E%3Cpath d='M8 32h48' stroke='%2364748b' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230f172a' stroke='%2364748b' stroke-width='3'/%3E%3C/svg%3E";
+    window.__imgFallback = function(el) { el.onerror = null; el.src = FALLBACK_SVG; };
+
+    function pad3(n) {
+      return String(n).padStart(3, '0');
+    }
+
+    function computeMunchlaxTrees(tidRaw, sidRaw) {
+      const tid = parseInt(tidRaw, 10);
+      if (Number.isNaN(tid) || tid < 0 || tid > 65535) return null;
+
+      const hasSid = sidRaw !== '' && !Number.isNaN(parseInt(sidRaw, 10)) && parseInt(sidRaw, 10) >= 0 && parseInt(sidRaw, 10) <= 65535;
+      const tid1 = tid % 256;
+      const tid2 = Math.floor(tid / 256);
+
+      if (!hasSid) {
+        let C = tid1 % 21;
+        let D = tid2 % 21;
+        if (D === C) D = (D + 1) % 21;
+        return { tidOnly: true, tidIndices: [C, D], sidIndices: [], fossil: tid % 2 === 1 ? 'Cranidos (Skull Fossil)' : 'Shieldon (Armor Fossil)' };
+      }
+
+      const sid = parseInt(sidRaw, 10);
+      const sid1 = sid % 256;
+      const sid2 = Math.floor(sid / 256);
+
+      let A = sid1 % 21;
+      let B = sid2 % 21;
+      let C = tid1 % 21;
+      let D = tid2 % 21;
+
+      if (B === A) { B++; if (B === 21) B = 0; }
+      if (C === A) { C++; if (C === 21) C = 0; }
+      if (C === B) { C++; if (C === 21) C = 0; }
+      if (D === A) { D++; if (D === 21) D = 0; }
+      if (D === B) { D++; if (D === 21) D = 0; }
+      if (D === C) { D++; if (D === 21) D = 0; }
+
+      return { tidOnly: false, tidIndices: [C, D], sidIndices: [A, B], fossil: tid % 2 === 1 ? 'Cranidos (Skull Fossil)' : 'Shieldon (Armor Fossil)' };
+    }
+
+    function renderMunchlaxCalc() {
+      const box = document.getElementById('munchlaxResults');
+      const res = computeMunchlaxTrees(state.tid, state.sid);
+      if (!res) {
+        box.innerHTML = `<p class="text-[11px] text-slate-500 dark:text-slate-400">Enter a valid Trainer ID (0–65535) to calculate your Munchlax trees.</p>`;
+        return;
+      }
+      const uniqueTid = [...new Set(res.tidIndices)];
+      const tidRows = uniqueTid.map(idx => `
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-amber-200/70 dark:border-amber-800/60">
+          <span class="font-semibold text-slate-900 dark:text-white">${HONEY_TREES[idx]}</span>
+          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">TID Tree #${idx}</span>
+        </div>
+      `).join('');
+
+      const sidRows = res.sidIndices.map(idx => `
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-sky-200/70 dark:border-sky-800/60">
+          <span class="font-semibold text-slate-900 dark:text-white">${HONEY_TREES[idx]}</span>
+          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">SID Tree #${idx}</span>
+        </div>
+      `).join('');
+
+      const fossilNote = state.game === 'platinum'
+        ? `<p class="text-[10px] text-slate-500 dark:text-slate-400 pt-1">Platinum fossil for TID ${state.tid}: <strong class="text-slate-700 dark:text-slate-200">${res.fossil}</strong></p>`
+        : '';
+
+      box.innerHTML = `
+        <div class="space-y-1.5">
+          ${tidRows}
+          ${sidRows}
+          ${res.tidOnly ? `<p class="text-[10px] text-slate-500 dark:text-slate-400 pt-0.5">Add your Secret ID to calculate the other 2 Munchlax trees.</p>` : ''}
+          ${fossilNote}
+        </div>
+      `;
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      const tc = document.getElementById('themeColorMeta');
+      if (tc) tc.setAttribute('content', state.theme === 'dark' ? '#0f172a' : '#f8fafc');
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.setAttribute('data-lucide', state.theme === 'dark' ? 'sun' : 'moon');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function updateProgressUI() {
+      const dex = getActiveDex();
+      const total = dex.length;
+      let caught = 0;
+      let seen = 0;
+      for (const p of dex) {
+        const st = getStatus(p.s);
+        if (st === 'caught') { caught++; seen++; }
+        else if (st === 'seen') { seen++; }
+      }
+      const caughtPct = total > 0 ? Math.round((caught / total) * 100) : 0;
+      const seenPct = total > 0 ? Math.round((seen / total) * 100) : 0;
+
+      document.getElementById('headerTitle').textContent = `${GAME_META[state.game].name} Pokédex`;
+      document.getElementById('headerSubtitle').textContent = GAME_META[state.game].subtitle;
+
+      document.getElementById('headerCaughtLabel').textContent = `${caught} caught`;
+      document.getElementById('headerSeenLabel').textContent = `${seen}/${total} seen`;
+      document.getElementById('headerSeenBar').style.width = `${seenPct}%`;
+      document.getElementById('headerCaughtBar').style.width = `${caughtPct}%`;
+
+      document.getElementById('mobileSeenBar').style.width = `${seenPct}%`;
+      document.getElementById('mobileCaughtBar').style.width = `${caughtPct}%`;
+      document.getElementById('mobileProgressText').textContent = `${caught} caught · ${seen}/${total} seen`;
+    }
+
+    function matchesFilters(p) {
+      if (state.typeFilter !== 'all' && !p.t.includes(state.typeFilter)) return false;
+
+      const st = getStatus(p.s);
+      if (state.statusFilter === 'unseen' && st !== 'unseen') return false;
+      if (state.statusFilter === 'seen' && st !== 'seen') return false;
+      if (state.statusFilter === 'caught' && st !== 'caught') return false;
+      if (state.statusFilter === 'shiny' && !isShinyMarked(p.s)) return false;
+
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        const sMatch = p.name.toLowerCase().includes(q)
+          || pad3(p.s).includes(q)
+          || String(p.s) === q
+          || ('#' + pad3(p.s)).includes(q)
+          || pad3(p.n).includes(q)
+          || p.loc.toLowerCase().includes(q)
+          || p.m.toLowerCase().includes(q)
+          || p.t.some(tp => tp.toLowerCase().includes(q));
+        if (!sMatch) return false;
+      }
+      return true;
+    }
+
+    function renderCard(p, showLocation) {
+      const st = getStatus(p.s);
+      const isShiny = isShinyMarked(p.s);
+      const availStatus = getAvailStatus(p);
+      const avail = getAvailMeta(availStatus);
+      const borderCls = st === 'caught'
+        ? 'border-emerald-300/90 dark:border-emerald-800/80 ring-1 ring-emerald-500/10'
+        : st === 'seen'
+        ? 'border-sky-300/90 dark:border-sky-800/80'
+        : 'border-slate-200/90 dark:border-slate-800';
+
+      const statusBtnCls = st === 'caught'
+        ? 'bg-emerald-500 text-white border-emerald-500'
+        : st === 'seen'
+        ? 'bg-sky-500 text-white border-sky-500'
+        : 'bg-white dark:bg-slate-900 text-slate-300 dark:text-slate-600 border-slate-300 dark:border-slate-700 hover:border-slate-400';
+
+      const statusIcon = st === 'caught'
+        ? `<svg viewBox="0 0 16 16" class="w-3 h-3" fill="none"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        : st === 'seen'
+        ? `<svg viewBox="0 0 16 16" class="w-3 h-3" fill="none"><circle cx="8" cy="8" r="2.6" fill="currentColor"/></svg>`
+        : ``;
+
+      const typeBadges = p.t.map(tp => `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${TYPE_COLORS[tp]}">${tp}</span>`).join('');
+      const exclBadge = availStatus !== 'avail'
+        ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-semibold ${avail.cls}">${avail.label}</span>`
+        : '';
+
+      if (state.viewMode === 'list') {
+        return `
+          <div data-sdex="${p.s}" class="dex-card flex items-center gap-3 px-3.5 py-2.5 bg-white dark:bg-slate-900 rounded-xl border ${borderCls} hover:shadow-md cursor-pointer transition-all">
+            <button type="button" data-cycle="${p.s}" title="Status: ${st} (click to cycle)" class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${statusBtnCls}">
+              ${statusIcon}
+            </button>
+            <img src="${getSpriteUrl(p.n, isShiny)}" alt="${p.name}" loading="lazy" onerror="window.__imgFallback(this)" class="w-11 h-11 object-contain sprite-pixel shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 tabular-nums">#${pad3(p.s)}</span>
+                <span class="text-sm font-semibold text-slate-900 dark:text-white">${p.name}</span>
+                ${exclBadge}
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${p.loc} · ${p.m}</p>
+            </div>
+            <div class="hidden sm:flex items-center gap-1 shrink-0">${typeBadges}</div>
+            <button type="button" data-shiny="${p.s}" title="Toggle shiny" class="p-1.5 rounded-lg transition-colors shrink-0 ${isShiny ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400'}">
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="${isShiny ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div data-sdex="${p.s}" class="dex-card card-hover group relative flex flex-col p-3 bg-white dark:bg-slate-900 rounded-2xl border ${borderCls} shadow-sm hover:shadow-md cursor-pointer">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 tabular-nums">#${pad3(p.s)}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-shiny="${p.s}" title="Toggle shiny" class="p-1 rounded-md transition-colors ${isShiny ? 'text-amber-500' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400'}">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="${isShiny ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" data-cycle="${p.s}" title="Status: ${st} (click to cycle)" class="w-5 h-5 rounded-full border flex items-center justify-center transition-colors ${statusBtnCls}">
+                ${statusIcon}
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center h-20 my-0.5 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 group-hover:bg-slate-100/80 dark:group-hover:bg-slate-800/40 transition-colors">
+            <img src="${getSpriteUrl(p.n, isShiny)}" alt="${p.name}" loading="lazy" onerror="window.__imgFallback(this)" class="w-16 h-16 object-contain sprite-pixel" />
+          </div>
+
+          <div class="mt-2 min-w-0">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${p.name}</h3>
+            <div class="flex flex-wrap items-center gap-1 mt-1">
+              ${typeBadges}
+            </div>
+            ${showLocation ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-1.5" title="${p.loc} (${p.m})">${p.loc}</p>` : ''}
+            ${exclBadge ? `<div class="mt-1.5">${exclBadge}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGridOrList(items, showLocation) {
+      if (state.viewMode === 'list') {
+        return `<div class="space-y-2">${items.map(p => renderCard(p, showLocation)).join('')}</div>`;
+      }
+      return `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">${items.map(p => renderCard(p, showLocation)).join('')}</div>`;
+    }
+
+    function updateActiveControls() {
+      const dex = getActiveDex();
+
+      // Game buttons
+      document.querySelectorAll('.game-btn').forEach(btn => {
+        const g = btn.dataset.game;
+        const active = g === state.game;
+        if (active && g === 'diamond') {
+          btn.className = 'game-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm';
+        } else if (active && g === 'pearl') {
+          btn.className = 'game-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-pink-600 text-white shadow-sm';
+        } else if (active) {
+          btn.className = 'game-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm';
+        } else {
+          btn.className = 'game-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        }
+      });
+
+      // Main tabs
+      const activeMain = 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm';
+      const inactiveMain = 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
+      document.getElementById('tabDexBtn').className = `px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${state.mainTab === 'dex' ? activeMain : inactiveMain}`;
+      document.getElementById('tabEncounterBtn').className = `px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${state.mainTab === 'encounter' ? activeMain : inactiveMain}`;
+
+      document.getElementById('dexSubControls').classList.toggle('hidden', state.mainTab !== 'dex');
+      document.getElementById('encounterSubControls').classList.toggle('hidden', state.mainTab !== 'encounter');
+
+      // Encounter sub-tabs
+      const activeSub = 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm';
+      const inactiveSub = 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800';
+      document.getElementById('subTabRouteBtn').className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${state.encounterSubTab === 'route' ? activeSub : inactiveSub}`;
+      document.getElementById('subTabExclBtn').className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${state.encounterSubTab === 'exclusives' ? activeSub : inactiveSub}`;
+
+      // Hide exclusives button
+      const hideBtn = document.getElementById('hideExclToggleBtn');
+      if (state.hideExclusivesInDex) {
+        hideBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-500 bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 transition-colors';
+      } else {
+        hideBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors';
+      }
+
+      // Status pills
+      document.querySelectorAll('.status-pill').forEach(btn => {
+        const active = btn.dataset.statusFilter === state.statusFilter;
+        btn.className = active
+          ? 'status-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition-colors whitespace-nowrap'
+          : 'status-pill px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap';
+      });
+
+      // View mode
+      const activeView = 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm';
+      const inactiveView = 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200';
+      document.getElementById('viewGridBtn').className = `p-1.5 rounded-md transition-colors ${state.viewMode === 'grid' ? activeView : inactiveView}`;
+      document.getElementById('viewListBtn').className = `p-1.5 rounded-md transition-colors ${state.viewMode === 'list' ? activeView : inactiveView}`;
+
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+
+      const hasFilters = state.search.trim() !== '' || state.typeFilter !== 'all' || state.statusFilter !== 'all';
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilters);
+
+      // Update dynamic sub-tab counts
+      const routeTotal = dex.filter(p => getAvailStatus(p) === 'avail').length;
+      const exclTotal = dex.length - routeTotal;
+      document.getElementById('routeCountBadge').textContent = routeTotal;
+      document.getElementById('exclCountBadge').textContent = exclTotal;
+      const mobExclDot = document.getElementById('mobExclDot');
+      if (mobExclDot) mobExclDot.textContent = exclTotal;
+      const mobActive = 'flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold text-sky-600 dark:text-sky-400 transition-colors';
+      const mobInactive = 'flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold text-slate-500 dark:text-slate-400 transition-colors';
+      document.getElementById('mobTabDex').className = state.mainTab === 'dex' ? mobActive : mobInactive;
+      document.getElementById('mobTabRoute').className = (state.mainTab === 'encounter' && state.encounterSubTab === 'route') ? mobActive : mobInactive;
+      document.getElementById('mobTabExcl').className = (state.mainTab === 'encounter' && state.encounterSubTab === 'exclusives') ? mobActive + ' relative' : mobInactive + ' relative';
+    }
+
+    function render() {
+      updateActiveControls();
+      const dex = getActiveDex();
+      const gName = GAME_META[state.game].name;
+      const container = document.getElementById('dexContainer');
+      const emptyState = document.getElementById('emptyState');
+
+      let html = '';
+      let orderedSdex = [];
+
+      if (state.mainTab === 'dex') {
+        let list = dex.filter(p => {
+          if (state.hideExclusivesInDex && getAvailStatus(p) !== 'avail') return false;
+          return matchesFilters(p);
+        });
+
+        if (state.dexSort === 'sdex') list.sort((a, b) => a.s - b.s);
+        else if (state.dexSort === 'ndex') list.sort((a, b) => a.n - b.n || a.s - b.s);
+        else if (state.dexSort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+
+        orderedSdex = list.map(p => p.s);
+        html = list.length ? renderGridOrList(list, false) : '';
+        document.getElementById('resultsCountLabel').textContent = `Showing ${list.length} ${gName} Pokémon${state.hideExclusivesInDex ? ' (obtainable only)' : ''}`;
+      } else if (state.encounterSubTab === 'route') {
+        const routeList = dex.filter(p => getAvailStatus(p) === 'avail' && matchesFilters(p));
+        let sections = [];
+        for (const stage of STAGES) {
+          const getEffectiveStage = (p) => (state.game === 'platinum' && (p.base === 'dialga' || p.base === 'palkia')) ? 26 : p.st;
+          const group = routeList.filter(p => getEffectiveStage(p) === stage.id).sort((a, b) => a.s - b.s);
+          if (!group.length) continue;
+          orderedSdex.push(...group.map(p => p.s));
+          const caughtInStage = group.filter(p => getStatus(p.s) === 'caught').length;
+          sections.push(`
+            <section class="mb-7">
+              <div class="flex items-baseline justify-between gap-2 pb-2 mb-3 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="text-[11px] font-bold text-sky-600 dark:text-sky-400 tabular-nums">${String(stage.id).padStart(2, '0')}</span>
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${stage.title}</h2>
+                  <span class="text-xs text-slate-400 dark:text-slate-500">${stage.sub}</span>
+                </div>
+                <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">${caughtInStage}/${group.length} caught</span>
+              </div>
+              ${renderGridOrList(group, true)}
+            </section>
+          `);
+        }
+        // Append Bonus National Dex Post-Game & Mythicals section (separate from Sinnoh 210/151 count)
+        const bonusList = BONUS_NAT_DEX.filter(b => {
+          if (b.dpOnly && state.game === 'platinum') return false;
+          if (state.typeFilter !== 'all' && !b.t.includes(state.typeFilter)) return false;
+          if (state.search.trim()) {
+            const q = state.search.trim().toLowerCase();
+            return b.name.toLowerCase().includes(q) || pad3(b.n).includes(q) || b.loc.toLowerCase().includes(q) || b.m.toLowerCase().includes(q) || b.t.some(tp => tp.toLowerCase().includes(q));
+          }
+          return true;
+        });
+        if (bonusList.length && state.statusFilter === 'all') {
+          const bonusCards = bonusList.map(b => {
+            const types = b.t.map(tp => `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${TYPE_COLORS[tp]}">${tp}</span>`).join('');
+            return `
+              <div class="p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="text-[10px] font-semibold text-violet-600 dark:text-violet-400 tabular-nums">Nat #${pad3(b.n)}</span>
+                  <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${b.m}</span>
+                </div>
+                <div class="flex items-center justify-center h-20 my-0.5 rounded-xl bg-slate-50/80 dark:bg-slate-950/60">
+                  <img src="${getSpriteUrl(b.n, false)}" alt="${b.name}" loading="lazy" onerror="window.__imgFallback(this)" class="w-16 h-16 object-contain sprite-pixel" />
+                </div>
+                <div class="mt-2 min-w-0">
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${b.name}</h3>
+                  <div class="flex flex-wrap items-center gap-1 mt-1">${types}</div>
+                  <p class="text-[11px] font-medium text-slate-600 dark:text-slate-300 mt-1.5 truncate" title="${b.loc}">${b.loc}</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 leading-snug">${b.note}</p>
+                </div>
+              </div>
+            `;
+          }).join('');
+          sections.push(`
+            <section class="mt-9 mb-4 pt-5 border-t border-dashed border-slate-300 dark:border-slate-700/80">
+              <div class="mb-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300">Bonus · National Dex</span>
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Post-Game Legendaries &amp; Mythicals</h2>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Not part of the Sinnoh Pokédex (${GAME_META[state.game].maxDex} entries) and not required to unlock the National Dex.</p>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">${bonusCards}</div>
+            </section>
+          `);
+        }
+        html = sections.join('');
+        document.getElementById('resultsCountLabel').textContent = `Showing ${orderedSdex.length} ${gName}-obtainable Pokémon in route order`;
+      } else {
+        const exclList = dex.filter(p => getAvailStatus(p) !== 'avail' && matchesFilters(p));
+        const groups = getExclGroupsForGame();
+        let sections = [];
+        for (const grp of groups) {
+          const group = exclList.filter(p => getAvailStatus(p) === grp.key).sort((a, b) => a.s - b.s);
+          if (!group.length) continue;
+          orderedSdex.push(...group.map(p => p.s));
+          sections.push(`
+            <section class="mb-7">
+              <div class="mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${grp.title}</h2>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${grp.cls}">${group.length}</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${grp.desc}</p>
+              </div>
+              ${renderGridOrList(group, true)}
+            </section>
+          `);
+        }
+        html = sections.join('');
+        document.getElementById('resultsCountLabel').textContent = `Showing ${orderedSdex.length} version/choice-exclusive & special entries`;
+      }
+
+      state.currentListOrder = orderedSdex;
+
+      if (orderedSdex.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        container.innerHTML = html;
+      }
+    }
+
+    function openDetailModal(sdex) {
+      const p = getActiveDex().find(x => x.s === sdex);
+      if (!p) return;
+      state.selectedSdex = sdex;
+      state.previewShiny = isShinyMarked(sdex);
+      renderModalContent();
+      document.getElementById('detailModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderModalContent() {
+      const p = getActiveDex().find(x => x.s === state.selectedSdex);
+      if (!p) return;
+      const st = getStatus(p.s);
+      const isShiny = isShinyMarked(p.s);
+      const availStatus = getAvailStatus(p);
+      const avail = getAvailMeta(availStatus);
+
+      document.getElementById('modalSdex').textContent = `#${pad3(p.s)}`;
+      document.getElementById('modalNdex').textContent = `Nat #${pad3(p.n)}`;
+      document.getElementById('modalTitle').textContent = p.name;
+
+      const spriteEl = document.getElementById('modalSprite');
+      spriteEl.src = getSpriteUrl(p.n, state.previewShiny);
+      spriteEl.alt = p.name;
+      spriteEl.onerror = () => { spriteEl.onerror = null; spriteEl.src = FALLBACK_SVG; };
+
+      const prevShinyBtn = document.getElementById('modalPreviewShinyBtn');
+      prevShinyBtn.className = state.previewShiny
+        ? 'absolute top-2 right-2 p-1.5 rounded-lg text-xs font-semibold transition-colors bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300'
+        : 'absolute top-2 right-2 p-1.5 rounded-lg text-xs font-semibold transition-colors bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-amber-500';
+
+      document.getElementById('modalTypes').innerHTML = p.t.map(tp =>
+        `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${TYPE_COLORS[tp]}">${tp}</span>`
+      ).join('');
+
+      const availBadge = document.getElementById('modalAvailBadge');
+      availBadge.textContent = avail.label;
+      availBadge.className = `text-[10px] font-semibold px-2 py-0.5 rounded-full ${avail.cls}`;
+
+      document.getElementById('modalLocation').textContent = p.loc;
+      document.getElementById('modalMethod').textContent = `Method: ${p.m}`;
+      document.getElementById('modalNote').textContent = p.note || '';
+      document.getElementById('modalNoteWrap').classList.toggle('hidden', !p.note);
+
+      // Show Munchlax Honey Tree Calculator only for #112 Munchlax
+      const calcBox = document.getElementById('munchlaxCalcBox');
+      if (p.s === 112) {
+        calcBox.classList.remove('hidden');
+        document.getElementById('calcTidInput').value = state.tid;
+        document.getElementById('calcSidInput').value = state.sid;
+        renderMunchlaxCalc();
+      } else {
+        calcBox.classList.add('hidden');
+      }
+
+      // Status buttons
+      document.querySelectorAll('.modal-status-btn').forEach(btn => {
+        const val = btn.dataset.modalStatus;
+        const active = st === val;
+        if (active && val === 'caught') {
+          btn.className = 'modal-status-btn py-2 rounded-xl text-xs font-semibold border transition-all bg-emerald-600 text-white border-emerald-600 shadow-sm';
+        } else if (active && val === 'seen') {
+          btn.className = 'modal-status-btn py-2 rounded-xl text-xs font-semibold border transition-all bg-sky-600 text-white border-sky-600 shadow-sm';
+        } else if (active) {
+          btn.className = 'modal-status-btn py-2 rounded-xl text-xs font-semibold border transition-all bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-slate-900 dark:border-white';
+        } else {
+          btn.className = 'modal-status-btn py-2 rounded-xl text-xs font-semibold border transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800';
+        }
+      });
+
+      const shinyBtn = document.getElementById('modalShinyToggleBtn');
+      shinyBtn.className = isShiny
+        ? 'mt-2 w-full py-2 rounded-xl text-xs font-semibold border transition-all flex items-center justify-center gap-1.5 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 border-amber-300 dark:border-amber-700'
+        : 'mt-2 w-full py-2 rounded-xl text-xs font-semibold border transition-all flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800';
+      shinyBtn.querySelector('span').textContent = isShiny ? 'Shiny Marked ★' : 'Mark as Shiny';
+
+      // Prev / Next
+      const order = state.currentListOrder.length ? state.currentListOrder : getActiveDex().map(x => x.s);
+      const idx = order.indexOf(p.s);
+      const prevBtn = document.getElementById('modalPrevBtn');
+      const nextBtn = document.getElementById('modalNextBtn');
+      if (idx > 0) {
+        const prevP = POKEDEX.find(x => x.s === order[idx - 1]);
+        prevBtn.disabled = false;
+        prevBtn.classList.remove('opacity-40', 'pointer-events-none');
+        document.getElementById('modalPrevLabel').textContent = prevP ? prevP.name : 'Prev';
+      } else {
+        prevBtn.disabled = true;
+        prevBtn.classList.add('opacity-40', 'pointer-events-none');
+        document.getElementById('modalPrevLabel').textContent = 'Prev';
+      }
+      if (idx !== -1 && idx < order.length - 1) {
+        const nextP = POKEDEX.find(x => x.s === order[idx + 1]);
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('opacity-40', 'pointer-events-none');
+        document.getElementById('modalNextLabel').textContent = nextP ? nextP.name : 'Next';
+      } else {
+        nextBtn.disabled = true;
+        nextBtn.classList.add('opacity-40', 'pointer-events-none');
+        document.getElementById('modalNextLabel').textContent = 'Next';
+      }
+    }
+
+    function navigateModal(dir) {
+      if (state.selectedSdex == null) return;
+      const order = state.currentListOrder.length ? state.currentListOrder : getActiveDex().map(x => x.s);
+      const idx = order.indexOf(state.selectedSdex);
+      const nextIdx = idx + dir;
+      if (nextIdx >= 0 && nextIdx < order.length) {
+        openDetailModal(order[nextIdx]);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastInner').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function init() {
+      loadState();
+      applyTheme();
+
+      // Populate type dropdown
+      const typeSelect = document.getElementById('typeFilterSelect');
+      GEN4_TYPES.forEach(tp => {
+        const opt = document.createElement('option');
+        opt.value = tp;
+        opt.textContent = tp;
+        typeSelect.appendChild(opt);
+      });
+
+      // Game switcher
+      document.querySelectorAll('.game-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = btn.dataset.game;
+          if (g === state.game) return;
+          state.game = g;
+          saveState();
+          updateProgressUI();
+          render();
+          showToast(`Switched to Pokémon ${GAME_META[g].name}`);
+        });
+      });
+
+      // Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      // Mobile iOS bottom tabs
+      document.getElementById('mobTabDex').addEventListener('click', () => {
+        state.mainTab = 'dex';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('mobTabRoute').addEventListener('click', () => {
+        state.mainTab = 'encounter';
+        state.encounterSubTab = 'route';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('mobTabExcl').addEventListener('click', () => {
+        state.mainTab = 'encounter';
+        state.encounterSubTab = 'exclusives';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('mobTabData').addEventListener('click', () => {
+        document.getElementById('dataModalBtn').click();
+      });
+
+      // Main tabs
+      document.getElementById('tabDexBtn').addEventListener('click', () => {
+        state.mainTab = 'dex';
+        render();
+      });
+      document.getElementById('tabEncounterBtn').addEventListener('click', () => {
+        state.mainTab = 'encounter';
+        render();
+      });
+
+      // Encounter sub-tabs
+      document.getElementById('subTabRouteBtn').addEventListener('click', () => {
+        state.encounterSubTab = 'route';
+        render();
+      });
+      document.getElementById('subTabExclBtn').addEventListener('click', () => {
+        state.encounterSubTab = 'exclusives';
+        render();
+      });
+
+      // Sort & Hide exclusives in dex
+      document.getElementById('dexSortSelect').addEventListener('change', (e) => {
+        state.dexSort = e.target.value;
+        render();
+      });
+      document.getElementById('hideExclToggleBtn').addEventListener('click', () => {
+        state.hideExclusivesInDex = !state.hideExclusivesInDex;
+        render();
+      });
+
+      // Search
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        render();
+      });
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        render();
+      });
+
+      // Type filter
+      typeSelect.addEventListener('change', (e) => {
+        state.typeFilter = e.target.value;
+        render();
+      });
+
+      // Status pills
+      document.querySelectorAll('.status-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.statusFilter = btn.dataset.statusFilter;
+          render();
+        });
+      });
+
+      // View mode
+      document.getElementById('viewGridBtn').addEventListener('click', () => {
+        state.viewMode = 'grid';
+        render();
+      });
+      document.getElementById('viewListBtn').addEventListener('click', () => {
+        state.viewMode = 'list';
+        render();
+      });
+
+      // Reset filters
+      const resetFilters = () => {
+        state.search = '';
+        state.typeFilter = 'all';
+        state.statusFilter = 'all';
+        searchInput.value = '';
+        typeSelect.value = 'all';
+        render();
+      };
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetFilters);
+
+      // Card delegation
+      document.getElementById('dexContainer').addEventListener('click', (e) => {
+        const cycleBtn = e.target.closest('[data-cycle]');
+        if (cycleBtn) {
+          e.stopPropagation();
+          const sdex = Number(cycleBtn.dataset.cycle);
+          const cur = getStatus(sdex);
+          const next = cur === 'unseen' ? 'seen' : cur === 'seen' ? 'caught' : 'unseen';
+          setStatus(sdex, next);
+          render();
+          return;
+        }
+        const shinyBtn = e.target.closest('[data-shiny]');
+        if (shinyBtn) {
+          e.stopPropagation();
+          const sdex = Number(shinyBtn.dataset.shiny);
+          toggleShiny(sdex);
+          render();
+          return;
+        }
+        const card = e.target.closest('[data-sdex]');
+        if (card) {
+          openDetailModal(Number(card.dataset.sdex));
+        }
+      });
+
+      // Munchlax calculator inputs
+      document.getElementById('calcTidInput').addEventListener('input', (e) => {
+        state.tid = e.target.value.trim();
+        saveState();
+        renderMunchlaxCalc();
+        render();
+      });
+      document.getElementById('calcSidInput').addEventListener('input', (e) => {
+        state.sid = e.target.value.trim();
+        saveState();
+        renderMunchlaxCalc();
+      });
+
+      // Detail modal events
+      const detailModal = document.getElementById('detailModal');
+      document.getElementById('closeModalBtn').addEventListener('click', () => {
+        detailModal.classList.add('hidden');
+        state.selectedSdex = null;
+      });
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) {
+          detailModal.classList.add('hidden');
+          state.selectedSdex = null;
+        }
+      });
+      document.getElementById('modalPreviewShinyBtn').addEventListener('click', () => {
+        state.previewShiny = !state.previewShiny;
+        renderModalContent();
+      });
+      document.querySelectorAll('.modal-status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.selectedSdex == null) return;
+          setStatus(state.selectedSdex, btn.dataset.modalStatus);
+          renderModalContent();
+          render();
+        });
+      });
+      document.getElementById('modalShinyToggleBtn').addEventListener('click', () => {
+        if (state.selectedSdex == null) return;
+        toggleShiny(state.selectedSdex);
+        state.previewShiny = isShinyMarked(state.selectedSdex);
+        renderModalContent();
+        render();
+      });
+      document.getElementById('modalPrevBtn').addEventListener('click', () => navigateModal(-1));
+      document.getElementById('modalNextBtn').addEventListener('click', () => navigateModal(1));
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!detailModal.classList.contains('hidden')) {
+            detailModal.classList.add('hidden');
+            state.selectedSdex = null;
+          }
+          if (!document.getElementById('dataModal').classList.contains('hidden')) {
+            document.getElementById('dataModal').classList.add('hidden');
+          }
+        } else if (!detailModal.classList.contains('hidden') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          if (e.key === 'ArrowLeft') navigateModal(-1);
+          if (e.key === 'ArrowRight') navigateModal(1);
+        }
+      });
+
+      // Data modal events
+      const dataModal = document.getElementById('dataModal');
+      document.getElementById('dataModalBtn').addEventListener('click', () => {
+        document.getElementById('resetConfirmBox').classList.add('hidden');
+        document.getElementById('resetConfirmText').textContent = `Clear all Seen, Caught, and Shiny marks for ${GAME_META[state.game].name}?`;
+        dataModal.classList.remove('hidden');
+      });
+      document.getElementById('closeDataModalBtn').addEventListener('click', () => dataModal.classList.add('hidden'));
+      dataModal.addEventListener('click', (e) => {
+        if (e.target === dataModal) dataModal.classList.add('hidden');
+      });
+
+      const getExportPayload = () => JSON.stringify({
+        version: 2,
+        game: state.game,
+        tid: state.tid,
+        sid: state.sid,
+        progressByGame: state.progressByGame,
+      }, null, 2);
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([getExportPayload()], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sinnoh-pokedex-progress.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup downloaded');
+      });
+
+      document.getElementById('copyJsonBtn').addEventListener('click', () => {
+        const text = getExportPayload();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('JSON copied to clipboard')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('JSON copied to clipboard'); }
+        catch (e) { showToast('Could not copy automatically'); }
+        ta.remove();
+      }
+
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        const raw = document.getElementById('importJsonInput').value.trim();
+        if (!raw) return showToast('Paste exported JSON first');
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+          if (parsed.progressByGame && typeof parsed.progressByGame === 'object') {
+            for (const g of ['platinum', 'diamond', 'pearl']) {
+              const pg = parsed.progressByGame[g];
+              if (pg && typeof pg === 'object') {
+                state.progressByGame[g] = {
+                  status: (pg.status && typeof pg.status === 'object') ? pg.status : {},
+                  shiny: (pg.shiny && typeof pg.shiny === 'object') ? pg.shiny : {},
+                };
+              }
+            }
+            if (typeof parsed.tid === 'string') state.tid = parsed.tid;
+            if (typeof parsed.sid === 'string') state.sid = parsed.sid;
+          } else {
+            // Backward compatibility with v1 backup JSON
+            state.progressByGame[state.game] = {
+              status: (parsed.status && typeof parsed.status === 'object') ? parsed.status : {},
+              shiny: (parsed.shiny && typeof parsed.shiny === 'object') ? parsed.shiny : {},
+            };
+          }
+          saveState();
+          updateProgressUI();
+          render();
+          document.getElementById('importJsonInput').value = '';
+          dataModal.classList.add('hidden');
+          showToast('Progress imported');
+        } catch (e) {
+          showToast('Invalid JSON format');
+        }
+      });
+
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        document.getElementById('resetConfirmBox').classList.toggle('hidden');
+      });
+      document.getElementById('confirmResetNoBtn').addEventListener('click', () => {
+        document.getElementById('resetConfirmBox').classList.add('hidden');
+      });
+      document.getElementById('confirmResetYesBtn').addEventListener('click', () => {
+        state.progressByGame[state.game] = { status: {}, shiny: {} };
+        saveState();
+        updateProgressUI();
+        render();
+        document.getElementById('resetConfirmBox').classList.add('hidden');
+        dataModal.classList.add('hidden');
+        showToast(`${GAME_META[state.game].name} progress cleared`);
+      });
+
+      updateProgressUI();
+      render();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -12,7 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23e2e8f0'/%3E%3Cpath d='M13 32h38a19 19 0 0 1-38 0z' fill='%23334155'/%3E%3Crect x='13' y='29' width='38' height='6' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f8fafc'/%3E%3C/svg%3E" />
   <title>Sinnoh Pokédex Companion — Platinum, Diamond &amp; Pearl</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -394,8 +394,29 @@
         </button>
       </div>
       <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-        Progress is saved separately for Platinum, Diamond, and Pearl in your browser. Your optional Trainer ID also resolves Platinum's TID-dependent fossil line and Munchlax trees.
+        Progress is saved separately for Platinum, Diamond, and Pearl in your browser. Enter a private Sync Code once per device to keep them synced automatically.
       </p>
+
+      <div class="space-y-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between gap-2">
+          <label for="syncCodeInput" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+            <span>Cloud Sync</span>
+          </label>
+          <span id="syncStatusBadge" class="text-[11px] font-medium text-slate-400">Local only</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="syncCodeInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. sinnoh-a7k9-m2p4" class="flex-1 min-w-0 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-2 text-base sm:text-xs font-mono text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+          <button id="genSyncCodeBtn" type="button" title="Generate random code" class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0">
+            New
+          </button>
+        </div>
+        <div class="flex gap-2">
+          <button id="saveSyncCodeBtn" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-sky-600 text-white hover:bg-sky-700 transition-colors">Save &amp; Sync</button>
+          <button id="syncNowBtn" type="button" class="hidden py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Sync Now</button>
+          <button id="disconnectSyncBtn" type="button" class="hidden py-2 px-3 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">Off</button>
+        </div>
+      </div>
 
       <div class="grid grid-cols-2 gap-2">
         <button id="exportJsonBtn" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5">
@@ -785,6 +806,8 @@
       theme: 'dark',    // defaults to dark mode!
       tid: '',
       sid: '',
+      syncCode: '',
+      lastSyncedAt: 0,
       progressByGame: {
         platinum: { status: {}, shiny: {} },
         diamond:  { status: {}, shiny: {} },
@@ -813,6 +836,8 @@
             if (parsed.theme === 'light' || parsed.theme === 'dark') state.theme = parsed.theme;
             if (typeof parsed.tid === 'string') state.tid = parsed.tid;
             if (typeof parsed.sid === 'string') state.sid = parsed.sid;
+            if (typeof parsed.syncCode === 'string') state.syncCode = parsed.syncCode;
+            if (typeof parsed.lastSyncedAt === 'number') state.lastSyncedAt = parsed.lastSyncedAt;
             if (parsed.progressByGame && typeof parsed.progressByGame === 'object') {
               for (const g of ['platinum', 'diamond', 'pearl']) {
                 const pg = parsed.progressByGame[g];
@@ -841,16 +866,142 @@
       } catch (e) {}
     }
 
-    function saveState() {
+    let __syncPushTimer = null;
+    let __isApplyingRemote = false;
+    const SYNC_CODE_RE = /^[a-z0-9_-]{4,64}$/;
+
+    function saveState(skipCloudPush = false) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           game: state.game,
           theme: state.theme,
           tid: state.tid,
           sid: state.sid,
+          syncCode: state.syncCode,
+          lastSyncedAt: state.lastSyncedAt,
           progressByGame: state.progressByGame,
         }));
       } catch (e) {}
+      if (!skipCloudPush && !__isApplyingRemote && state.syncCode) {
+        scheduleCloudPush();
+      }
+    }
+
+    function setSyncStatus(text, tone = 'muted') {
+      const el = document.getElementById('syncStatusBadge');
+      if (!el) return;
+      el.textContent = text;
+      const cls = tone === 'ok'
+        ? 'text-[11px] font-medium text-emerald-600 dark:text-emerald-400'
+        : tone === 'warn'
+        ? 'text-[11px] font-medium text-amber-600 dark:text-amber-400'
+        : tone === 'err'
+        ? 'text-[11px] font-medium text-rose-600 dark:text-rose-400'
+        : 'text-[11px] font-medium text-slate-400';
+      el.className = cls;
+    }
+
+    function updateSyncButtons() {
+      const active = !!state.syncCode;
+      const syncNow = document.getElementById('syncNowBtn');
+      const disc = document.getElementById('disconnectSyncBtn');
+      if (syncNow) syncNow.classList.toggle('hidden', !active);
+      if (disc) disc.classList.toggle('hidden', !active);
+    }
+
+    function hasAnyLocalProgress() {
+      for (const g of ['platinum', 'diamond', 'pearl']) {
+        const pg = state.progressByGame[g];
+        if (pg && (Object.keys(pg.status || {}).length > 0 || Object.keys(pg.shiny || {}).length > 0)) {
+          return true;
+        }
+      }
+      return !!(state.tid || state.sid);
+    }
+
+    function scheduleCloudPush() {
+      clearTimeout(__syncPushTimer);
+      setSyncStatus('Saving...', 'warn');
+      __syncPushTimer = setTimeout(() => { pushToCloud(); }, 800);
+    }
+
+    async function pushToCloud(quiet = false) {
+      if (!state.syncCode) return;
+      if (!quiet) setSyncStatus('Syncing...', 'warn');
+      try {
+        const res = await fetch(`/api/sync?code=${encodeURIComponent(state.syncCode)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            version: 2,
+            game: state.game,
+            tid: state.tid,
+            sid: state.sid,
+            progressByGame: state.progressByGame,
+          }),
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && typeof data.updatedAt === 'number') {
+          state.lastSyncedAt = data.updatedAt;
+          saveState(true);
+        }
+        setSyncStatus('Synced just now', 'ok');
+      } catch (e) {
+        setSyncStatus('Offline — saved locally', 'err');
+      }
+    }
+
+    async function pullFromCloud(force = false) {
+      if (!state.syncCode) {
+        setSyncStatus('Local only', 'muted');
+        return;
+      }
+      setSyncStatus('Checking cloud...', 'warn');
+      try {
+        const res = await fetch(`/api/sync?code=${encodeURIComponent(state.syncCode)}`, {
+          cache: 'no-store',
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.empty) {
+          if (hasAnyLocalProgress()) {
+            await pushToCloud(true);
+          } else {
+            setSyncStatus('Connected (empty)', 'ok');
+          }
+          return;
+        }
+        if (data && typeof data.progressByGame === 'object') {
+          const remoteTs = typeof data.updatedAt === 'number' ? data.updatedAt : 0;
+          if (force || remoteTs > (state.lastSyncedAt || 0)) {
+            __isApplyingRemote = true;
+            try {
+              for (const g of ['platinum', 'diamond', 'pearl']) {
+                const pg = data.progressByGame[g];
+                if (pg && typeof pg === 'object') {
+                  state.progressByGame[g] = {
+                    status: (pg.status && typeof pg.status === 'object') ? pg.status : {},
+                    shiny: (pg.shiny && typeof pg.shiny === 'object') ? pg.shiny : {},
+                  };
+                }
+              }
+              if (typeof data.tid === 'string') state.tid = data.tid;
+              if (typeof data.sid === 'string') state.sid = data.sid;
+              state.lastSyncedAt = remoteTs || Date.now();
+              saveState(true);
+              updateProgressUI();
+              render();
+              if (window.lucide) lucide.createIcons();
+            } finally {
+              __isApplyingRemote = false;
+            }
+          }
+          setSyncStatus('Synced', 'ok');
+        }
+      } catch (e) {
+        setSyncStatus('Sync unavailable', 'err');
+      }
     }
 
     function getActiveDex() {
@@ -1790,7 +1941,49 @@
       document.getElementById('dataModalBtn').addEventListener('click', () => {
         document.getElementById('resetConfirmBox').classList.add('hidden');
         document.getElementById('resetConfirmText').textContent = `Clear all Seen, Caught, and Shiny marks for ${GAME_META[state.game].name}?`;
+        const syncInput = document.getElementById('syncCodeInput');
+        if (syncInput) syncInput.value = state.syncCode || '';
+        updateSyncButtons();
+        if (!state.syncCode) setSyncStatus('Local only', 'muted');
         dataModal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('genSyncCodeBtn').addEventListener('click', () => {
+        const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+        const part = (n) => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+        document.getElementById('syncCodeInput').value = `sinnoh-${part(4)}-${part(4)}`;
+      });
+
+      document.getElementById('saveSyncCodeBtn').addEventListener('click', async () => {
+        const raw = document.getElementById('syncCodeInput').value.trim().toLowerCase();
+        if (!SYNC_CODE_RE.test(raw)) {
+          showToast('Use 4–64 letters, numbers, - or _');
+          return;
+        }
+        const changed = raw !== state.syncCode;
+        state.syncCode = raw;
+        if (changed) state.lastSyncedAt = 0;
+        saveState(true);
+        updateSyncButtons();
+        await pullFromCloud(true);
+        showToast('Cloud Sync connected');
+      });
+
+      document.getElementById('syncNowBtn').addEventListener('click', async () => {
+        await pullFromCloud(true);
+        showToast('Synced with cloud');
+      });
+
+      document.getElementById('disconnectSyncBtn').addEventListener('click', () => {
+        clearTimeout(__syncPushTimer);
+        state.syncCode = '';
+        state.lastSyncedAt = 0;
+        saveState(true);
+        document.getElementById('syncCodeInput').value = '';
+        updateSyncButtons();
+        setSyncStatus('Local only', 'muted');
+        showToast('Cloud Sync turned off');
       });
       document.getElementById('closeDataModalBtn').addEventListener('click', () => dataModal.classList.add('hidden'));
       dataModal.addEventListener('click', (e) => {
@@ -1891,10 +2084,20 @@
 
       updateProgressUI();
       render();
+      updateSyncButtons();
+      if (state.syncCode) {
+        pullFromCloud(false);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && state.syncCode) {
+          pullFromCloud(false);
+        }
+      });
       if (window.lucide) lucide.createIcons();
     }
 
     init();
+    window.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
   </script>
 </body>
 </html>

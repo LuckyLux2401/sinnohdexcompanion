@@ -202,6 +202,10 @@
             <option value="name">Name (A–Z)</option>
           </select>
         </label>
+        <button id="natDexToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span>National Dex (493)</span>
+        </button>
         <button id="hideExclToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
           <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
           <span>Hide Exclusives</span>
@@ -216,6 +220,10 @@
         <button id="subTabExclBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
           <span>Version Exclusives</span>
           <span id="exclCountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">15</span>
+        </button>
+        <button id="routeAllLocsBtn" type="button" title="Toggle between earliest location or all locations per route" class="ml-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1 whitespace-nowrap">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          <span>All Locations</span>
         </button>
       </div>
     </section>
@@ -324,6 +332,10 @@
           <div>
             <p id="modalLocation" class="text-sm font-semibold text-slate-900 dark:text-white"></p>
             <p id="modalMethod" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            <div id="modalAllLocsWrap" class="hidden mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">All Known Locations</p>
+              <ul id="modalAllLocsList" class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300"></ul>
+            </div>
           </div>
           <div id="modalNoteWrap" class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             <span id="modalNote"></span>
@@ -566,7 +578,7 @@
       { id: 21, title: 'Routes 216, 217 & Lake Acuity', sub: 'Icicle Badge' },
       { id: 22, title: 'Spear Pillar, Distortion World & Lakes', sub: 'Story climax legendaries' },
       { id: 23, title: 'Route 222 & Sunyshore City', sub: 'Beacon Badge' },
-      { id: 24, title: 'Victory Road & Fishing (Good/Super Rod)', sub: 'Before Pokémon League' },
+      { id: 24, title: 'Victory Road', sub: 'Before Pokémon League' },
       { id: 25, title: 'Evolutions, Breeding & Trade Evos', sub: 'Obtained from earlier lines' },
       { id: 26, title: 'Post-Game · Spear Pillar', sub: 'Requires Adamant / Lustrous Orb' },
     ];
@@ -596,8 +608,8 @@
       { s:20, n:63, name:'Abra', t:['Psychic'], st:3, loc:'Route 203', m:'Wild Grass', note:'Uses Teleport on turn 1; throw a Ball immediately.', base:'pt' },
       { s:21, n:64, name:'Kadabra', t:['Psychic'], st:12, loc:'Route 215', m:'Wild Grass', note:'Also evolves from Abra at Lv. 16.', base:'pt' },
       { s:22, n:65, name:'Alakazam', t:['Psychic'], st:25, loc:'Trade Kadabra', m:'Trade Evo', note:'Evolves when trading Kadabra.', base:'pt' },
-      { s:23, n:129, name:'Magikarp', t:['Water'], st:3, loc:'Route 203 / Twinleaf', m:'Old Rod', note:'Get Old Rod from fisherman in Jubilife City west gate.', base:'pt' },
-      { s:24, n:130, name:'Gyarados', t:['Water','Flying'], st:24, loc:'Mt. Coronet / Twinleaf', m:'Super Rod', note:'Or evolve Magikarp at Lv. 20.', base:'pt' },
+      { s:23, n:129, name:'Magikarp', t:['Water'], st:3, loc:'Route 203 / Twinleaf / Most Waters', m:'Old Rod', note:'Get Old Rod from the fisherman in Jubilife City west gate (right next door).', base:'pt' },
+      { s:24, n:130, name:'Gyarados', t:['Water','Flying'], st:3, loc:'Route 203 / Twinleaf / Mt. Coronet', m:'Super Rod', note:'Or evolve Magikarp at Lv. 20 (much earlier!).', bt:'Requires Super Rod (Fight Area, Post-Game)', base:'pt' },
       { s:25, n:406, name:'Budew', t:['Grass','Poison'], st:5, loc:'Route 204', m:'Wild Grass', note:'Morning and Day in grass.', base:'pt' },
       { s:26, n:315, name:'Roselia', t:['Grass','Poison'], st:10, loc:'Route 208', m:'Wild Grass', note:'Also evolves from Budew via high friendship (Day).', base:'pt' },
       { s:27, n:407, name:'Roserade', t:['Grass','Poison'], st:25, loc:'Evolve Roselia', m:'Evolve', note:'Use Shiny Stone on Roselia.', base:'pt' },
@@ -617,7 +629,7 @@
       { s:41, n:67, name:'Machoke', t:['Fighting'], st:18, loc:'Route 210 (North)', m:'Wild Grass', note:'Or evolve Machop at Lv. 28.', base:'pt' },
       { s:42, n:68, name:'Machamp', t:['Fighting'], st:25, loc:'Trade Machoke', m:'Trade Evo', note:'Evolves when trading Machoke.', base:'pt' },
       { s:43, n:54, name:'Psyduck', t:['Water'], st:4, loc:'Oreburgh Gate', m:'Cave', note:'Found inside Oreburgh Gate and Ravaged Path (Pt).', base:'pt' },
-      { s:44, n:55, name:'Golduck', t:['Water'], st:24, loc:'Surfing (Many Areas)', m:'Surf', note:'Or evolve Psyduck at Lv. 33.', base:'pt' },
+      { s:44, n:55, name:'Golduck', t:['Water'], st:18, loc:'Celestic / Surfing (Many Areas)', m:'Surf', note:'Available as soon as HM03 Surf is unlocked at Celestic Town; or evolve Psyduck at Lv. 33.', base:'pt' },
       { s:45, n:412, name:'Burmy', t:['Bug'], st:5, loc:'Floaroma Meadow', m:'Honey Tree', note:'Slather Honey on yellow trees; wait 6 hours.', base:'pt' },
       { s:46, n:413, name:'Wormadam', t:['Bug','Grass'], st:25, loc:'Evolve Burmy (♀)', m:'Evolve', note:'Female Burmy evolves at Lv. 20 (cloak depends on last battle terrain).', base:'pt' },
       { s:47, n:414, name:'Mothim', t:['Bug','Flying'], st:25, loc:'Evolve Burmy (♂)', m:'Evolve', note:'Male Burmy evolves at Lv. 20.', base:'pt' },
@@ -651,10 +663,10 @@
       { s:75, n:430, name:'Honchkrow', t:['Dark','Flying'], st:25, loc:'Evolve Murkrow', m:'Evolve', note:'Diamond exclusive. Use Dusk Stone on Murkrow.', base:'diamond_only' },
       { s:76, n:431, name:'Glameow', t:['Normal'], st:19, loc:'Route 218', m:'Wild Grass', note:'Pearl exclusive. Missing in Diamond & Platinum.', base:'pearl_only' },
       { s:77, n:432, name:'Purugly', t:['Normal'], st:23, loc:'Route 222', m:'Wild Grass', note:'Pearl exclusive. Evolves from Glameow at Lv. 38.', base:'pearl_only' },
-      { s:78, n:118, name:'Goldeen', t:['Water'], st:24, loc:'Route 203 / Many Ponds', m:'Good Rod', note:'Requires Good Rod from fisherman on Route 209.', base:'pt' },
-      { s:79, n:119, name:'Seaking', t:['Water'], st:24, loc:'Route 203 / Many Ponds', m:'Super Rod', note:'Or evolve Goldeen at Lv. 33.', base:'pt' },
-      { s:80, n:339, name:'Barboach', t:['Water','Ground'], st:24, loc:'Oreburgh Gate / Mt. Coronet', m:'Good Rod', note:'Also found in Great Marsh.', base:'pt' },
-      { s:81, n:340, name:'Whiscash', t:['Water','Ground'], st:24, loc:'Oreburgh Gate / Mt. Coronet', m:'Super Rod', note:'Or evolve Barboach at Lv. 30.', base:'pt' },
+      { s:78, n:118, name:'Goldeen', t:['Water'], st:3, loc:'Route 203 / Route 204 / Ponds', m:'Good Rod', note:'Backtrack after getting Good Rod from the fisherman on Route 209.', bt:'Requires Good Rod (Route 209)', base:'pt' },
+      { s:79, n:119, name:'Seaking', t:['Water'], st:3, loc:'Route 203 / Route 204 / Ponds', m:'Super Rod', note:'Or evolve Goldeen at Lv. 33.', bt:'Requires Super Rod (Fight Area, Post-Game)', base:'pt' },
+      { s:80, n:339, name:'Barboach', t:['Water','Ground'], st:4, loc:'Oreburgh Gate (B1F) / Mt. Coronet', m:'Good Rod', note:'Also found in the Great Marsh once you arrive there.', bt:'Requires Good Rod (Route 209)', base:'pt' },
+      { s:81, n:340, name:'Whiscash', t:['Water','Ground'], st:4, loc:'Oreburgh Gate (B1F) / Mt. Coronet', m:'Super Rod', note:'Or evolve Barboach at Lv. 30.', bt:'Requires Super Rod (Fight Area, Post-Game)', base:'pt' },
       { s:82, n:433, name:'Chingling', t:['Psychic'], st:9, loc:'Mt. Coronet', m:'Cave', note:'Also Route 211 (west/east).', base:'pt' },
       { s:83, n:358, name:'Chimecho', t:['Psychic'], st:9, loc:'Mt. Coronet (Upper)', m:'Cave', note:'Or evolve Chingling via high friendship at Night.', base:'pt' },
       { s:84, n:434, name:'Stunky', t:['Poison','Dark'], st:8, loc:'Route 206', m:'Wild Grass', note:'Diamond exclusive. Missing in Pearl & Platinum.', base:'diamond_only' },
@@ -682,7 +694,7 @@
       { s:106, n:163, name:'Hoothoot', t:['Normal','Flying'], st:16, loc:'Great Marsh', m:'Safari (Night)', note:'Also Route 210 (North) at Night.', base:'pt' },
       { s:107, n:164, name:'Noctowl', t:['Normal','Flying'], st:16, loc:'Great Marsh', m:'Safari (Night)', note:'Or evolve Hoothoot at Lv. 20.', base:'pt' },
       { s:108, n:442, name:'Spiritomb', t:['Ghost','Dark'], st:11, loc:'Route 209 (Hallowed Tower)', m:'Special Puzzle', note:'Place Odd Keystone in tower & talk to 32 players in the Underground.', base:'pt' },
-      { s:109, n:443, name:'Gible', t:['Dragon','Ground'], st:8, loc:'Wayward Cave (Secret)', m:'Cave', note:'Enter hidden cave directly under Cycling Road (needs Strength in DP; open after Badge 2 in Pt).', base:'pt' },
+      { s:109, n:443, name:'Gible', t:['Dragon','Ground'], st:8, loc:'Wayward Cave (Secret)', m:'Cave', note:'Enter hidden cave directly under Cycling Road (open after Badge 2 in Pt; needs HM04 Strength from Iron Island in DP).', btDp:'Requires HM04 Strength (Iron Island, Badge 6)', base:'pt' },
       { s:110, n:444, name:'Gabite', t:['Dragon','Ground'], st:24, loc:'Victory Road', m:'Cave', note:'Or evolve Gible at Lv. 24.', base:'pt' },
       { s:111, n:445, name:'Garchomp', t:['Dragon','Ground'], st:25, loc:'Evolve Gabite', m:'Evolve', note:'Evolves from Gabite at Lv. 48.', base:'pt' },
       { s:112, n:446, name:'Munchlax', t:['Normal'], st:5, loc:'4 Special Honey Trees', m:'Honey Tree (1%)', note:'Only appears on 4 specific trees determined by Trainer ID & Secret ID. Use the calculator below!', base:'pt' },
@@ -706,12 +718,12 @@
       { s:130, n:454, name:'Toxicroak', t:['Poison','Fighting'], st:16, loc:'Great Marsh', m:'Safari', note:'Or evolve Croagunk at Lv. 37.', base:'pt' },
       { s:131, n:455, name:'Carnivine', t:['Grass'], st:16, loc:'Great Marsh', m:'Safari', note:'Daily rotation; check binoculars upstairs.', base:'pt' },
       { s:132, n:223, name:'Remoraid', t:['Water'], st:15, loc:'Route 213', m:'Good Rod', note:'Also Route 222 with Good Rod.', base:'pt' },
-      { s:133, n:224, name:'Octillery', t:['Water'], st:24, loc:'Route 213 / 222', m:'Super Rod', note:'Or evolve Remoraid at Lv. 25.', base:'pt' },
+      { s:133, n:224, name:'Octillery', t:['Water'], st:15, loc:'Route 213 / 222', m:'Super Rod', note:'Or evolve Remoraid at Lv. 25.', bt:'Requires Super Rod (Fight Area, Post-Game)', base:'pt' },
       { s:134, n:456, name:'Finneon', t:['Water'], st:19, loc:'Route 218 / Fuego', m:'Good Rod', note:'Fish on Route 205 (South), 218, or 219.', base:'pt' },
-      { s:135, n:457, name:'Lumineon', t:['Water'], st:24, loc:'Route 218 / 219', m:'Super Rod', note:'Or evolve Finneon at Lv. 31.', base:'pt' },
+      { s:135, n:457, name:'Lumineon', t:['Water'], st:19, loc:'Route 218 / 219', m:'Super Rod', note:'Or evolve Finneon at Lv. 31.', bt:'Requires Super Rod (Fight Area, Post-Game)', base:'pt' },
       { s:136, n:72, name:'Tentacool', t:['Water','Poison'], st:19, loc:'Route 218', m:'Surf', note:'Common while Surfing anywhere in open sea.', base:'pt' },
       { s:137, n:73, name:'Tentacruel', t:['Water','Poison'], st:19, loc:'Route 218 / 220', m:'Surf', note:'Or evolve Tentacool at Lv. 30.', base:'pt' },
-      { s:138, n:349, name:'Feebas', t:['Water'], st:22, loc:'Mt. Coronet (B1F Lake)', m:'Fishing (4 Tiles)', note:'Only appears on 4 daily rotating water tiles in the foggy B1F room.', base:'pt' },
+      { s:138, n:349, name:'Feebas', t:['Water'], st:22, loc:'Mt. Coronet (B1F Lake)', m:'Old/Good/Super Rod (4 Tiles)', note:'Only appears on 4 daily rotating water tiles in the foggy B1F room (Surf + Defog + any Rod).', base:'pt' },
       { s:139, n:350, name:'Milotic', t:['Water'], st:25, loc:'Evolve Feebas', m:'Evolve', note:'Level up Feebas with max Beauty (Dry Poffins).', base:'pt' },
       { s:140, n:458, name:'Mantyke', t:['Water','Flying'], st:23, loc:'Route 223', m:'Surf', note:'Surf south of Sunyshore City toward Victory Road.', base:'pt' },
       { s:141, n:226, name:'Mantine', t:['Water','Flying'], st:25, loc:'Evolve Mantyke', m:'Evolve', note:'Level up Mantyke with a Remoraid in your party.', base:'pt' },
@@ -786,17 +798,569 @@
       { s:210, n:487, name:'Giratina', t:['Ghost','Dragon'], st:22, loc:'Distortion World', m:'Static Legendary', note:'Lv. 47 in Origin Forme during the story climax.', base:'pt' },
     ];
 
-    // Bonus National Dex Sinnoh Legendaries & Mythicals (not required for Sinnoh Dex 210 / 151)
+    // Complete National Dex additions across all 493 Gen 4 Pokémon (284 rows: 242 obtainable + 42 transfer/event-only)
     const BONUS_NAT_DEX = [
-      { key:'b485', n:485, name:'Heatran', t:['Fire','Steel'], loc:'Stark Mountain', m:'Post-Game Static', note:'Lv. 50 in Platinum (Lv. 70 in DP) after completing the Stark Mountain quest with Buck.' },
-      { key:'b486', n:486, name:'Regigigas', t:['Normal'], loc:'Snowpoint Temple', m:'Post-Game Static', note:'Lv. 1 in Platinum (Lv. 70 in DP). Requires Regirock, Regice & Registeel in your party.' },
-      { key:'b487', n:487, name:'Giratina', t:['Ghost','Dragon'], loc:'Turnback Cave', m:'Post-Game Static', note:'Diamond/Pearl post-game (Lv. 70). In Platinum, Giratina is Sinnoh #210 in Distortion World.', dpOnly:true },
-      { key:'b488', n:488, name:'Cresselia', t:['Psychic'], loc:'Fullmoon Island → Roaming', m:'Post-Game Roaming', note:'Interact on Fullmoon Island (via Canalave boat); roams Sinnoh at Lv. 50.' },
-      { key:'b489', n:489, name:'Phione', t:['Water'], loc:'Breed Manaphy', m:'Breeding (Event)', note:'Breed Manaphy with Ditto at the Solaceon Day Care.' },
-      { key:'b491', n:491, name:'Darkrai', t:['Dark'], loc:'Newmoon Island', m:'Event (Member Card)', note:'Lv. 50 via Harbor Inn in Canalave City with the Member Card event item.' },
-      { key:'b492', n:492, name:'Shaymin', t:['Grass'], loc:'Flower Paradise', m:'Event (Oak’s Letter)', note:'Lv. 30 via Route 224 & Seabreak Path with Oak’s Letter event item.' },
-      { key:'b493', n:493, name:'Arceus', t:['Normal'], loc:'Hall of Origin', m:'Event (Azure Flute)', note:'Lv. 80 above Spear Pillar (Azure Flute was never officially distributed in Gen 4).' },
+      { s:'n10', n:10, isNat:true, name:'Caterpie', t:['Bug'], loc:'Route 204 / Eterna Forest', m:'Dual-Slot (FireRed)', note:'Insert FireRed in GBA slot; also evolves into Metapod/Butterfree.' },
+      { s:'n11', n:11, isNat:true, name:'Metapod', t:['Bug'], loc:'Eterna Forest', m:'Dual-Slot (FireRed)', note:'Insert FireRed in GBA slot, or evolve Caterpie (Lv. 7).' },
+      { s:'n12', n:12, isNat:true, name:'Butterfree', t:['Bug','Flying'], loc:'Evolve Metapod', m:'Evolution', note:'Evolve Metapod at Lv. 10.' },
+      { s:'n13', n:13, isNat:true, name:'Weedle', t:['Bug','Poison'], loc:'Route 204 / Eterna Forest', m:'Dual-Slot (LeafGreen)', note:'Insert LeafGreen in GBA slot.' },
+      { s:'n14', n:14, isNat:true, name:'Kakuna', t:['Bug','Poison'], loc:'Eterna Forest', m:'Dual-Slot (LeafGreen)', note:'Insert LeafGreen in GBA slot, or evolve Weedle (Lv. 7).' },
+      { s:'n15', n:15, isNat:true, name:'Beedrill', t:['Bug','Poison'], loc:'Evolve Kakuna', m:'Evolution', note:'Evolve Kakuna at Lv. 10.' },
+      { s:'n16', n:16, isNat:true, name:'Pidgey', t:['Normal','Flying'], loc:'Route 229', m:'Swarm', note:'Daily swarm on Route 229 after National Dex.' },
+      { s:'n17', n:17, isNat:true, name:'Pidgeotto', t:['Normal','Flying'], loc:'Evolve Pidgey', m:'Evolution', note:'Evolve Pidgey at Lv. 18.' },
+      { s:'n18', n:18, isNat:true, name:'Pidgeot', t:['Normal','Flying'], loc:'Evolve Pidgeotto', m:'Evolution', note:'Evolve Pidgeotto at Lv. 36.' },
+      { s:'n19', n:19, isNat:true, name:'Rattata', t:['Normal'], loc:'Routes 225, 226', m:'Wild Grass', note:'Post-game Survival Area routes.' },
+      { s:'n20', n:20, isNat:true, name:'Raticate', t:['Normal'], loc:'Routes 225, 226', m:'Wild Grass', note:'Post-game routes, or evolve Rattata (Lv. 20).' },
+      { s:'n21', n:21, isNat:true, name:'Spearow', t:['Normal','Flying'], loc:'Routes 225, 226', m:'Wild Grass', note:'Post-game Fight/Survival Area routes.' },
+      { s:'n22', n:22, isNat:true, name:'Fearow', t:['Normal','Flying'], loc:'Routes 225, 226, 227', m:'Wild Grass', note:'Post-game routes, or evolve Spearow (Lv. 20).' },
+      { s:'n23', n:23, isNat:true, name:'Ekans', t:['Poison'], loc:'Route 212 (South)', m:'Dual-Slot (FireRed)', note:'Insert FireRed in GBA slot.' },
+      { s:'n24', n:24, isNat:true, name:'Arbok', t:['Poison'], loc:'Great Marsh', m:'Dual-Slot (FireRed)', note:'Insert FireRed in GBA slot, or evolve Ekans (Lv. 22).' },
+      { s:'n27', n:27, isNat:true, name:'Sandshrew', t:['Ground'], loc:'Wayward Cave', m:'Dual-Slot (LeafGreen)', note:'Insert LeafGreen in GBA slot.' },
+      { s:'n28', n:28, isNat:true, name:'Sandslash', t:['Ground'], loc:'Route 228', m:'Dual-Slot (LeafGreen)', note:'Insert LeafGreen in GBA slot, or evolve Sandshrew (Lv. 22).' },
+      { s:'n29', n:29, isNat:true, name:'Nidoran♀', t:['Poison'], loc:'Route 201', m:'Poké Radar', note:'Use Poké Radar in Route 201 grass.' },
+      { s:'n30', n:30, isNat:true, name:'Nidorina', t:['Poison'], loc:'Route 221', m:'Poké Radar', note:'Use Poké Radar on Route 221, or evolve Nidoran♀ (Lv. 16).' },
+      { s:'n31', n:31, isNat:true, name:'Nidoqueen', t:['Poison','Ground'], loc:'Evolve Nidorina', m:'Evolution', note:'Use Moon Stone on Nidorina.' },
+      { s:'n32', n:32, isNat:true, name:'Nidoran♂', t:['Poison'], loc:'Route 201', m:'Poké Radar', note:'Use Poké Radar in Route 201 grass.' },
+      { s:'n33', n:33, isNat:true, name:'Nidorino', t:['Poison'], loc:'Route 221', m:'Poké Radar', note:'Use Poké Radar on Route 221, or evolve Nidoran♂ (Lv. 16).' },
+      { s:'n34', n:34, isNat:true, name:'Nidoking', t:['Poison','Ground'], loc:'Evolve Nidorino', m:'Evolution', note:'Use Moon Stone on Nidorino.' },
+      { s:'n37', n:37, isNat:true, name:'Vulpix', t:['Fire'], loc:'Routes 209, 214', m:'Dual-Slot (LeafGreen)', note:'Insert LeafGreen in GBA slot.' },
+      { s:'n38', n:38, isNat:true, name:'Ninetales', t:['Fire'], loc:'Evolve Vulpix', m:'Evolution', note:'Use Fire Stone on Vulpix.' },
+      { s:'n39', n:39, isNat:true, name:'Jigglypuff', t:['Normal'], loc:'Trophy Garden', m:'Daily Mansion', note:'Mr. Backlot daily rotation (5% grass).' },
+      { s:'n40', n:40, isNat:true, name:'Wigglytuff', t:['Normal'], loc:'Evolve Jigglypuff', m:'Evolution', note:'Use Moon Stone on Jigglypuff.' },
+      { s:'n43', n:43, isNat:true, name:'Oddish', t:['Grass','Poison'], loc:'Routes 224, 229, 230', m:'Wild Grass', note:'Common at night on post-game routes.' },
+      { s:'n44', n:44, isNat:true, name:'Gloom', t:['Grass','Poison'], loc:'Routes 224, 229, 230', m:'Wild Grass', note:'Post-game routes, or evolve Oddish (Lv. 21).' },
+      { s:'n45', n:45, isNat:true, name:'Vileplume', t:['Grass','Poison'], loc:'Evolve Gloom', m:'Evolution', note:'Use Leaf Stone on Gloom.' },
+      { s:'n46', n:46, isNat:true, name:'Paras', t:['Bug','Grass'], loc:'Great Marsh', m:'Great Marsh Daily', note:'Check binocular lookouts after National Dex.' },
+      { s:'n47', n:47, isNat:true, name:'Parasect', t:['Bug','Grass'], loc:'Evolve Paras', m:'Evolution', note:'Evolve Paras at Lv. 24.' },
+      { s:'n48', n:48, isNat:true, name:'Venonat', t:['Bug','Poison'], loc:'Route 229', m:'Poké Radar', note:'Use Poké Radar on Route 229.' },
+      { s:'n49', n:49, isNat:true, name:'Venomoth', t:['Bug','Poison'], loc:'Route 229', m:'Poké Radar', note:'Use Poké Radar on Route 229, or evolve Venonat (Lv. 31).' },
+      { s:'n50', n:50, isNat:true, name:'Diglett', t:['Ground'], loc:'Route 228', m:'Wild Grass', note:'Found in Route 228 sandstorm.' },
+      { s:'n51', n:51, isNat:true, name:'Dugtrio', t:['Ground'], loc:'Route 228', m:'Wild Grass', note:'Route 228, or evolve Diglett (Lv. 26).' },
+      { s:'n52', n:52, isNat:true, name:'Meowth', t:['Normal'], loc:'Trophy Garden', m:'Daily Mansion', note:'Mr. Backlot daily rotation (5% grass).' },
+      { s:'n53', n:53, isNat:true, name:'Persian', t:['Normal'], loc:'Evolve Meowth', m:'Evolution', note:'Evolve Meowth at Lv. 28.' },
+      { s:'n56', n:56, isNat:true, name:'Mankey', t:['Fighting'], loc:'Routes 225, 226', m:'Poké Radar', note:'Use Poké Radar on post-game routes.' },
+      { s:'n57', n:57, isNat:true, name:'Primeape', t:['Fighting'], loc:'Routes 225, 226', m:'Poké Radar', note:'Use Poké Radar, or evolve Mankey (Lv. 28).' },
+      { s:'n58', n:58, isNat:true, name:'Growlithe', t:['Fire'], loc:'Routes 201, 202', m:'Dual-Slot (FireRed)', note:'Insert FireRed in GBA slot.' },
+      { s:'n59', n:59, isNat:true, name:'Arcanine', t:['Fire'], loc:'Evolve Growlithe', m:'Evolution', note:'Use Fire Stone on Growlithe.' },
+      { s:'n60', n:60, isNat:true, name:'Poliwag', t:['Water'], loc:'Routes 225, 227, 228', m:'Fishing (Good/Super Rod)', note:'Fish in post-game ponds/rivers.' },
+      { s:'n61', n:61, isNat:true, name:'Poliwhirl', t:['Water'], loc:'Routes 225, 227, 228', m:'Fishing (Super Rod)', note:'Or evolve Poliwag (Lv. 25).' },
+      { s:'n62', n:62, isNat:true, name:'Poliwrath', t:['Water','Fighting'], loc:'Evolve Poliwhirl', m:'Evolution', note:'Use Water Stone on Poliwhirl.' },
+      { s:'n69', n:69, isNat:true, name:'Bellsprout', t:['Grass','Poison'], loc:'Routes 224, 229, 230', m:'Wild Grass', note:'Post-game routes.' },
+      { s:'n70', n:70, isNat:true, name:'Weepinbell', t:['Grass','Poison'], loc:'Routes 224, 229, 230', m:'Wild Grass', note:'Post-game routes, or evolve Bellsprout (Lv. 21).' },
+      { s:'n71', n:71, isNat:true, name:'Victreebel', t:['Grass','Poison'], loc:'Evolve Weepinbell', m:'Evolution', note:'Use Leaf Stone on Weepinbell.' },
+      { s:'n79', n:79, isNat:true, name:'Slowpoke', t:['Water','Psychic'], loc:'Route 205 (North)', m:'Poké Radar', note:'Pearl exclusive in DP; obtainable in Platinum via Poké Radar.', excl:'p' },
+      { s:'n80', n:80, isNat:true, name:'Slowbro', t:['Water','Psychic'], loc:'Evolve Slowpoke', m:'Evolution', note:'Evolve Slowpoke at Lv. 37.', excl:'p' },
+      { s:'n83', n:83, isNat:true, name:'Farfetch\'d', t:['Normal','Flying'], loc:'Route 221', m:'Swarm', note:'Daily swarm on Route 221 after National Dex.' },
+      { s:'n84', n:84, isNat:true, name:'Doduo', t:['Normal','Flying'], loc:'Route 201', m:'Swarm', note:'Daily swarm on Route 201 after National Dex.' },
+      { s:'n85', n:85, isNat:true, name:'Dodrio', t:['Normal','Flying'], loc:'Evolve Doduo', m:'Evolution', note:'Evolve Doduo at Lv. 31.' },
+      { s:'n86', n:86, isNat:true, name:'Seel', t:['Water'], loc:'Routes 226, 230', m:'Surfing', note:'Diamond exclusive in DP; obtainable in Platinum via surfing.', excl:'d' },
+      { s:'n87', n:87, isNat:true, name:'Dewgong', t:['Water','Ice'], loc:'Routes 226, 230', m:'Surfing', note:'Or evolve Seel (Lv. 34).', excl:'d' },
+      { s:'n88', n:88, isNat:true, name:'Grimer', t:['Poison'], loc:'Route 212 (South)', m:'Poké Radar', note:'Use Poké Radar in Route 212 grass.' },
+      { s:'n89', n:89, isNat:true, name:'Muk', t:['Poison'], loc:'Evolve Grimer', m:'Evolution', note:'Evolve Grimer at Lv. 38.' },
+      { s:'n90', n:90, isNat:true, name:'Shellder', t:['Water'], loc:'Route 205 / Fuego Ironworks', m:'Fishing (Super Rod)', note:'Super Rod after National Dex.' },
+      { s:'n91', n:91, isNat:true, name:'Cloyster', t:['Water','Ice'], loc:'Evolve Shellder', m:'Evolution', note:'Use Water Stone on Shellder.' },
+      { s:'n96', n:96, isNat:true, name:'Drowzee', t:['Psychic'], loc:'Route 215', m:'Swarm', note:'Daily swarm on Route 215 after National Dex.' },
+      { s:'n97', n:97, isNat:true, name:'Hypno', t:['Psychic'], loc:'Evolve Drowzee', m:'Evolution', note:'Evolve Drowzee at Lv. 26.' },
+      { s:'n98', n:98, isNat:true, name:'Krabby', t:['Water'], loc:'Route 226', m:'Swarm', note:'Daily swarm on Route 226 after National Dex.' },
+      { s:'n99', n:99, isNat:true, name:'Kingler', t:['Water'], loc:'Evolve Krabby', m:'Evolution', note:'Evolve Krabby at Lv. 28.' },
+      { s:'n100', n:100, isNat:true, name:'Voltorb', t:['Electric'], loc:'Route 218', m:'Swarm', note:'Daily swarm on Route 218 after National Dex.' },
+      { s:'n101', n:101, isNat:true, name:'Electrode', t:['Electric'], loc:'Evolve Voltorb', m:'Evolution', note:'Evolve Voltorb at Lv. 30.' },
+      { s:'n102', n:102, isNat:true, name:'Exeggcute', t:['Grass','Psychic'], loc:'Great Marsh', m:'Great Marsh Daily', note:'Daily binocular rotation after National Dex.' },
+      { s:'n103', n:103, isNat:true, name:'Exeggutor', t:['Grass','Psychic'], loc:'Evolve Exeggcute', m:'Evolution', note:'Use Leaf Stone on Exeggcute.' },
+      { s:'n104', n:104, isNat:true, name:'Cubone', t:['Ground'], loc:'Route 203', m:'Swarm', note:'Daily swarm on Route 203 after National Dex.' },
+      { s:'n105', n:105, isNat:true, name:'Marowak', t:['Ground'], loc:'Evolve Cubone', m:'Evolution', note:'Evolve Cubone at Lv. 28.' },
+      { s:'n106', n:106, isNat:true, name:'Hitmonlee', t:['Fighting'], loc:'Evolve Tyrogue', m:'Evolution', note:'Lv. 20 with Attack > Defense.' },
+      { s:'n107', n:107, isNat:true, name:'Hitmonchan', t:['Fighting'], loc:'Evolve Tyrogue', m:'Evolution', note:'Lv. 20 with Defense > Attack.' },
+      { s:'n109', n:109, isNat:true, name:'Koffing', t:['Poison'], loc:'Stark Mountain', m:'Wild / Cave', note:'Post-game Stark Mountain interior (DP); also Route 227.' },
+      { s:'n110', n:110, isNat:true, name:'Weezing', t:['Poison'], loc:'Stark Mountain / Route 227', m:'Wild / Cave', note:'Post-game, or evolve Koffing (Lv. 35).' },
+      { s:'n115', n:115, isNat:true, name:'Kangaskhan', t:['Normal'], loc:'Great Marsh', m:'Great Marsh Daily', note:'Daily binocular rotation after National Dex.' },
+      { s:'n116', n:116, isNat:true, name:'Horsea', t:['Water'], loc:'Route 226', m:'Fishing (Good Rod)', note:'Post-game fishing on Route 226.' },
+      { s:'n117', n:117, isNat:true, name:'Seadra', t:['Water'], loc:'Route 226', m:'Fishing (Super Rod)', note:'Or evolve Horsea (Lv. 32).' },
+      { s:'n120', n:120, isNat:true, name:'Staryu', t:['Water'], loc:'Canalave / Sunyshore', m:'Fishing (Super Rod)', note:'Super Rod after National Dex.' },
+      { s:'n121', n:121, isNat:true, name:'Starmie', t:['Water','Psychic'], loc:'Evolve Staryu', m:'Evolution', note:'Use Water Stone on Staryu.' },
+      { s:'n124', n:124, isNat:true, name:'Jynx', t:['Ice','Psychic'], loc:'Evolve Smoochum', m:'Evolution', note:'Evolve Smoochum at Lv. 30.' },
+      { s:'n127', n:127, isNat:true, name:'Pinsir', t:['Bug'], loc:'Route 229', m:'Wild Grass', note:'Pearl exclusive in DP; common on Route 229 in Platinum.', excl:'p' },
+      { s:'n128', n:128, isNat:true, name:'Tauros', t:['Normal'], loc:'Routes 209, 210 (South)', m:'Poké Radar', note:'Use Poké Radar in Route 209/210 grass.' },
+      { s:'n131', n:131, isNat:true, name:'Lapras', t:['Water','Ice'], loc:'Victory Road (B1F)', m:'Surfing', note:'Post-game room unlocked after National Dex.' },
+      { s:'n132', n:132, isNat:true, name:'Ditto', t:['Normal'], loc:'Route 218 / Trophy Garden', m:'Poké Radar / Mansion', note:'Use Poké Radar on Route 218, or Mr. Backlot daily.' },
+      { s:'n138', n:138, isNat:true, name:'Omanyte', t:['Rock','Water'], loc:'Sinnoh Underground', m:'Fossil (Helix)', note:'Revive Helix Fossil in Oreburgh Mining Museum (post-game).' },
+      { s:'n139', n:139, isNat:true, name:'Omastar', t:['Rock','Water'], loc:'Evolve Omanyte', m:'Evolution', note:'Evolve Omanyte at Lv. 40.' },
+      { s:'n140', n:140, isNat:true, name:'Kabuto', t:['Rock','Water'], loc:'Sinnoh Underground', m:'Fossil (Dome)', note:'Revive Dome Fossil in Oreburgh Mining Museum (post-game).' },
+      { s:'n141', n:141, isNat:true, name:'Kabutops', t:['Rock','Water'], loc:'Evolve Kabuto', m:'Evolution', note:'Evolve Kabuto at Lv. 40.' },
+      { s:'n142', n:142, isNat:true, name:'Aerodactyl', t:['Rock','Flying'], loc:'Sinnoh Underground', m:'Fossil (Old Amber)', note:'Revive Old Amber in Oreburgh Mining Museum (post-game).' },
+      { s:'n144', n:144, isNat:true, name:'Articuno', t:['Ice','Flying'], loc:'Roaming Sinnoh', m:'Pt Post-Game Roaming', note:'Talk to Prof. Oak in Eterna City after National Dex (Platinum only).', g:'pt', cat:'leg' },
+      { s:'n145', n:145, isNat:true, name:'Zapdos', t:['Electric','Flying'], loc:'Roaming Sinnoh', m:'Pt Post-Game Roaming', note:'Talk to Prof. Oak in Eterna City after National Dex (Platinum only).', g:'pt', cat:'leg' },
+      { s:'n146', n:146, isNat:true, name:'Moltres', t:['Fire','Flying'], loc:'Roaming Sinnoh', m:'Pt Post-Game Roaming', note:'Talk to Prof. Oak in Eterna City after National Dex (Platinum only).', g:'pt', cat:'leg' },
+      { s:'n147', n:147, isNat:true, name:'Dratini', t:['Dragon'], loc:'Mt. Coronet (4F)', m:'Fishing (Super Rod)', note:'Fish behind the waterfall in Mt. Coronet.' },
+      { s:'n148', n:148, isNat:true, name:'Dragonair', t:['Dragon'], loc:'Mt. Coronet (4F)', m:'Fishing (Super Rod)', note:'Or evolve Dratini (Lv. 30).' },
+      { s:'n149', n:149, isNat:true, name:'Dragonite', t:['Dragon','Flying'], loc:'Evolve Dragonair', m:'Evolution', note:'Evolve Dragonair at Lv. 55.' },
+      { s:'n161', n:161, isNat:true, name:'Sentret', t:['Normal'], loc:'Route 202', m:'Poké Radar', note:'Use Poké Radar on Route 202.' },
+      { s:'n162', n:162, isNat:true, name:'Furret', t:['Normal'], loc:'Evolve Sentret', m:'Evolution', note:'Evolve Sentret at Lv. 15.' },
+      { s:'n165', n:165, isNat:true, name:'Ledyba', t:['Bug','Flying'], loc:'Route 229', m:'Wild Grass (Morning)', note:'Morning only on Route 229.' },
+      { s:'n166', n:166, isNat:true, name:'Ledian', t:['Bug','Flying'], loc:'Route 229', m:'Wild Grass (Morning)', note:'Morning only, or evolve Ledyba (Lv. 18).' },
+      { s:'n167', n:167, isNat:true, name:'Spinarak', t:['Bug','Poison'], loc:'Route 229', m:'Wild Grass (Night)', note:'Night only on Route 229.' },
+      { s:'n168', n:168, isNat:true, name:'Ariados', t:['Bug','Poison'], loc:'Route 229', m:'Wild Grass (Night)', note:'Night only, or evolve Spinarak (Lv. 22).' },
+      { s:'n170', n:170, isNat:true, name:'Chinchou', t:['Water','Electric'], loc:'Route 220', m:'Fishing (Super Rod)', note:'Post-game Super Rod fishing.' },
+      { s:'n171', n:171, isNat:true, name:'Lanturn', t:['Water','Electric'], loc:'Route 220', m:'Fishing (Super Rod)', note:'Or evolve Chinchou (Lv. 27).' },
+      { s:'n174', n:174, isNat:true, name:'Igglybuff', t:['Normal'], loc:'Trophy Garden', m:'Daily Mansion', note:'Mr. Backlot daily rotation (5% grass).' },
+      { s:'n177', n:177, isNat:true, name:'Natu', t:['Psychic','Flying'], loc:'Route 224', m:'Swarm', note:'Daily swarm on Route 224 after National Dex.' },
+      { s:'n178', n:178, isNat:true, name:'Xatu', t:['Psychic','Flying'], loc:'Evolve Natu', m:'Evolution', note:'Evolve Natu at Lv. 25.' },
+      { s:'n179', n:179, isNat:true, name:'Mareep', t:['Electric'], loc:'Valley Windworks', m:'Poké Radar', note:'Use Poké Radar at Valley Windworks.' },
+      { s:'n180', n:180, isNat:true, name:'Flaaffy', t:['Electric'], loc:'Route 222', m:'Poké Radar', note:'Use Poké Radar on Route 222, or evolve Mareep (Lv. 15).' },
+      { s:'n181', n:181, isNat:true, name:'Ampharos', t:['Electric'], loc:'Evolve Flaaffy', m:'Evolution', note:'Evolve Flaaffy at Lv. 30.' },
+      { s:'n182', n:182, isNat:true, name:'Bellossom', t:['Grass'], loc:'Evolve Gloom', m:'Evolution', note:'Use Sun Stone on Gloom.' },
+      { s:'n186', n:186, isNat:true, name:'Politoed', t:['Water'], loc:'Evolve Poliwhirl', m:'Evolution (Trade)', note:'Trade Poliwhirl holding King\'s Rock.' },
+      { s:'n187', n:187, isNat:true, name:'Hoppip', t:['Grass','Flying'], loc:'Route 205 (South)', m:'Poké Radar', note:'Use Poké Radar on Route 205 (South).' },
+      { s:'n188', n:188, isNat:true, name:'Skiploom', t:['Grass','Flying'], loc:'Route 205 (South)', m:'Poké Radar', note:'Or evolve Hoppip (Lv. 18).' },
+      { s:'n189', n:189, isNat:true, name:'Jumpluff', t:['Grass','Flying'], loc:'Evolve Skiploom', m:'Evolution', note:'Evolve Skiploom at Lv. 27.' },
+      { s:'n191', n:191, isNat:true, name:'Sunkern', t:['Grass'], loc:'Route 204 (North)', m:'Poké Radar', note:'Use Poké Radar on Route 204 (North).' },
+      { s:'n192', n:192, isNat:true, name:'Sunflora', t:['Grass'], loc:'Evolve Sunkern', m:'Evolution', note:'Use Sun Stone on Sunkern.' },
+      { s:'n199', n:199, isNat:true, name:'Slowking', t:['Water','Psychic'], loc:'Evolve Slowpoke', m:'Evolution (Trade)', note:'Trade Slowpoke holding King\'s Rock.', excl:'p' },
+      { s:'n202', n:202, isNat:true, name:'Wobbuffet', t:['Psychic'], loc:'Lakes Verity / Valor / Acuity', m:'Poké Radar', note:'Use Poké Radar near the three lakes.' },
+      { s:'n204', n:204, isNat:true, name:'Pineco', t:['Bug'], loc:'Route 203 / Eterna Forest', m:'Dual-Slot (Emerald)', note:'Insert Emerald in GBA slot.' },
+      { s:'n205', n:205, isNat:true, name:'Forretress', t:['Bug','Steel'], loc:'Evolve Pineco', m:'Evolution', note:'Evolve Pineco at Lv. 31.' },
+      { s:'n206', n:206, isNat:true, name:'Dunsparce', t:['Normal'], loc:'Route 208', m:'Swarm', note:'Daily swarm on Route 208 after National Dex.' },
+      { s:'n209', n:209, isNat:true, name:'Snubbull', t:['Normal'], loc:'Route 209', m:'Swarm', note:'Daily swarm on Route 209 after National Dex.' },
+      { s:'n210', n:210, isNat:true, name:'Granbull', t:['Normal'], loc:'Evolve Snubbull', m:'Evolution', note:'Evolve Snubbull at Lv. 23.' },
+      { s:'n211', n:211, isNat:true, name:'Qwilfish', t:['Water','Poison'], loc:'Iron Island', m:'Fishing (Super Rod)', note:'Super Rod after National Dex.' },
+      { s:'n213', n:213, isNat:true, name:'Shuckle', t:['Bug','Rock'], loc:'Route 224', m:'Dual-Slot (Emerald)', note:'Insert Emerald in GBA slot.' },
+      { s:'n216', n:216, isNat:true, name:'Teddiursa', t:['Normal'], loc:'Route 211 / Lake Acuity', m:'Dual-Slot (Emerald)', note:'Insert Emerald in GBA slot.' },
+      { s:'n217', n:217, isNat:true, name:'Ursaring', t:['Normal'], loc:'Routes 216, 217', m:'Dual-Slot (Emerald)', note:'Insert Emerald in GBA slot, or evolve Teddiursa (Lv. 30).' },
+      { s:'n218', n:218, isNat:true, name:'Slugma', t:['Fire'], loc:'Stark Mountain', m:'Wild / Cave', note:'Post-game Stark Mountain interior.' },
+      { s:'n219', n:219, isNat:true, name:'Magcargo', t:['Fire','Rock'], loc:'Stark Mountain', m:'Wild / Cave', note:'Post-game Stark Mountain, or evolve Slugma (Lv. 38).' },
+      { s:'n222', n:222, isNat:true, name:'Corsola', t:['Water','Rock'], loc:'Route 230', m:'Swarm', note:'Daily swarm on Route 230 after National Dex.' },
+      { s:'n225', n:225, isNat:true, name:'Delibird', t:['Ice','Flying'], loc:'Route 216', m:'Swarm', note:'Daily swarm on Route 216 after National Dex.' },
+      { s:'n227', n:227, isNat:true, name:'Skarmory', t:['Steel','Flying'], loc:'Route 227 / Stark Mountain', m:'Wild Grass', note:'Found on Route 227 and Stark Mountain exterior.' },
+      { s:'n230', n:230, isNat:true, name:'Kingdra', t:['Water','Dragon'], loc:'Evolve Seadra', m:'Evolution (Trade)', note:'Trade Seadra holding Dragon Scale.' },
+      { s:'n231', n:231, isNat:true, name:'Phanpy', t:['Ground'], loc:'Route 207', m:'Swarm', note:'Daily swarm on Route 207 after National Dex.' },
+      { s:'n232', n:232, isNat:true, name:'Donphan', t:['Ground'], loc:'Evolve Phanpy', m:'Evolution', note:'Evolve Phanpy at Lv. 25.' },
+      { s:'n234', n:234, isNat:true, name:'Stantler', t:['Normal'], loc:'Route 207', m:'Poké Radar', note:'Pearl exclusive in DP; obtainable in Platinum via Poké Radar.', excl:'p' },
+      { s:'n235', n:235, isNat:true, name:'Smeargle', t:['Normal'], loc:'Routes 208, 212 (North)', m:'Poké Radar', note:'Use Poké Radar in Route 208 or 212.' },
+      { s:'n236', n:236, isNat:true, name:'Tyrogue', t:['Fighting'], loc:'Route 211 (West)', m:'Poké Radar', note:'Use Poké Radar on Route 211 (West).' },
+      { s:'n237', n:237, isNat:true, name:'Hitmontop', t:['Fighting'], loc:'Evolve Tyrogue', m:'Evolution', note:'Lv. 20 with Attack == Defense.' },
+      { s:'n238', n:238, isNat:true, name:'Smoochum', t:['Ice','Psychic'], loc:'Acuity Lakefront', m:'Poké Radar', note:'Use Poké Radar at Acuity Lakefront.' },
+      { s:'n241', n:241, isNat:true, name:'Miltank', t:['Normal'], loc:'Routes 209, 210 (South)', m:'Poké Radar', note:'Use Poké Radar on Routes 209/210.' },
+      { s:'n246', n:246, isNat:true, name:'Larvitar', t:['Rock','Ground'], loc:'Route 207', m:'Poké Radar', note:'Diamond exclusive in DP; obtainable in Platinum via Poké Radar.', excl:'d' },
+      { s:'n247', n:247, isNat:true, name:'Pupitar', t:['Rock','Ground'], loc:'Evolve Larvitar', m:'Evolution', note:'Evolve Larvitar at Lv. 30.', excl:'d' },
+      { s:'n248', n:248, isNat:true, name:'Tyranitar', t:['Rock','Dark'], loc:'Evolve Pupitar', m:'Evolution', note:'Evolve Pupitar at Lv. 55.', excl:'d' },
+      { s:'n261', n:261, isNat:true, name:'Poochyena', t:['Dark'], loc:'Route 214', m:'Poké Radar', note:'Diamond exclusive in DP; obtainable in Platinum via Poké Radar.', excl:'d' },
+      { s:'n262', n:262, isNat:true, name:'Mightyena', t:['Dark'], loc:'Route 215', m:'Poké Radar', note:'Or evolve Poochyena (Lv. 18).', excl:'d' },
+      { s:'n263', n:263, isNat:true, name:'Zigzagoon', t:['Normal'], loc:'Route 202', m:'Swarm', note:'Daily swarm on Route 202 after National Dex.' },
+      { s:'n264', n:264, isNat:true, name:'Linoone', t:['Normal'], loc:'Evolve Zigzagoon', m:'Evolution', note:'Evolve Zigzagoon at Lv. 20.' },
+      { s:'n270', n:270, isNat:true, name:'Lotad', t:['Water','Grass'], loc:'Routes 203–205, 212', m:'Dual-Slot (Sapphire)', note:'Insert Sapphire in GBA slot.' },
+      { s:'n271', n:271, isNat:true, name:'Lombre', t:['Water','Grass'], loc:'Routes 212 (South), 229', m:'Dual-Slot (Sapphire)', note:'Insert Sapphire in GBA slot, or evolve Lotad (Lv. 14).' },
+      { s:'n272', n:272, isNat:true, name:'Ludicolo', t:['Water','Grass'], loc:'Evolve Lombre', m:'Evolution', note:'Use Water Stone on Lombre.' },
+      { s:'n273', n:273, isNat:true, name:'Seedot', t:['Grass'], loc:'Routes 203, 204, 210 / Eterna Forest', m:'Dual-Slot (Ruby)', note:'Insert Ruby in GBA slot.' },
+      { s:'n274', n:274, isNat:true, name:'Nuzleaf', t:['Grass','Dark'], loc:'Routes 210 (South), 229', m:'Dual-Slot (Ruby)', note:'Insert Ruby in GBA slot, or evolve Seedot (Lv. 14).' },
+      { s:'n275', n:275, isNat:true, name:'Shiftry', t:['Grass','Dark'], loc:'Evolve Nuzleaf', m:'Evolution', note:'Use Leaf Stone on Nuzleaf.' },
+      { s:'n276', n:276, isNat:true, name:'Taillow', t:['Normal','Flying'], loc:'Route 213', m:'Poké Radar', note:'Or breed Swellow.' },
+      { s:'n277', n:277, isNat:true, name:'Swellow', t:['Normal','Flying'], loc:'Route 213', m:'Poké Radar', note:'Use Poké Radar on Route 213, or evolve Taillow (Lv. 22).' },
+      { s:'n283', n:283, isNat:true, name:'Surskit', t:['Bug','Water'], loc:'Lake Verity', m:'Swarm', note:'Daily swarm at Lake Verity after National Dex.' },
+      { s:'n284', n:284, isNat:true, name:'Masquerain', t:['Bug','Flying'], loc:'Evolve Surskit', m:'Evolution', note:'Evolve Surskit at Lv. 22.' },
+      { s:'n285', n:285, isNat:true, name:'Shroomish', t:['Grass'], loc:'Great Marsh', m:'Great Marsh Daily', note:'Daily binocular rotation after National Dex.' },
+      { s:'n286', n:286, isNat:true, name:'Breloom', t:['Grass','Fighting'], loc:'Evolve Shroomish', m:'Evolution', note:'Evolve Shroomish at Lv. 23.' },
+      { s:'n287', n:287, isNat:true, name:'Slakoth', t:['Normal'], loc:'Eterna Forest', m:'Swarm', note:'Daily swarm in Eterna Forest after National Dex.' },
+      { s:'n288', n:288, isNat:true, name:'Vigoroth', t:['Normal'], loc:'Evolve Slakoth', m:'Evolution', note:'Evolve Slakoth at Lv. 18.' },
+      { s:'n289', n:289, isNat:true, name:'Slaking', t:['Normal'], loc:'Evolve Vigoroth', m:'Evolution', note:'Evolve Vigoroth at Lv. 36.' },
+      { s:'n290', n:290, isNat:true, name:'Nincada', t:['Bug','Ground'], loc:'Eterna Forest', m:'Poké Radar', note:'Use Poké Radar in Eterna Forest.' },
+      { s:'n291', n:291, isNat:true, name:'Ninjask', t:['Bug','Flying'], loc:'Evolve Nincada', m:'Evolution', note:'Evolve Nincada at Lv. 20.' },
+      { s:'n292', n:292, isNat:true, name:'Shedinja', t:['Bug','Ghost'], loc:'Evolve Nincada', m:'Evolution', note:'Lv. 20 with an empty party slot & Poké Ball.' },
+      { s:'n293', n:293, isNat:true, name:'Whismur', t:['Normal'], loc:'Mt. Coronet', m:'Breed Loudred', note:'Breed Loudred at Solaceon Day Care.' },
+      { s:'n294', n:294, isNat:true, name:'Loudred', t:['Normal'], loc:'Mt. Coronet (Summit)', m:'Poké Radar', note:'Use Poké Radar at Mt. Coronet exterior.' },
+      { s:'n295', n:295, isNat:true, name:'Exploud', t:['Normal'], loc:'Evolve Loudred', m:'Evolution', note:'Evolve Loudred at Lv. 40.' },
+      { s:'n296', n:296, isNat:true, name:'Makuhita', t:['Fighting'], loc:'Route 225', m:'Swarm', note:'Daily swarm on Route 225 after National Dex.' },
+      { s:'n297', n:297, isNat:true, name:'Hariyama', t:['Fighting'], loc:'Evolve Makuhita', m:'Evolution', note:'Evolve Makuhita at Lv. 24.' },
+      { s:'n300', n:300, isNat:true, name:'Skitty', t:['Normal'], loc:'Route 222', m:'Swarm', note:'Daily swarm on Route 222 after National Dex.' },
+      { s:'n301', n:301, isNat:true, name:'Delcatty', t:['Normal'], loc:'Evolve Skitty', m:'Evolution', note:'Use Moon Stone on Skitty.' },
+      { s:'n302', n:302, isNat:true, name:'Sableye', t:['Dark','Ghost'], loc:'Iron Island', m:'Dual-Slot (Sapphire)', note:'Insert Sapphire in GBA slot.' },
+      { s:'n303', n:303, isNat:true, name:'Mawile', t:['Steel'], loc:'Iron Island', m:'Dual-Slot (Ruby)', note:'Insert Ruby in GBA slot.' },
+      { s:'n304', n:304, isNat:true, name:'Aron', t:['Steel','Rock'], loc:'Fuego Ironworks', m:'Poké Radar', note:'Diamond exclusive in DP; obtainable in Platinum via Poké Radar.', excl:'d' },
+      { s:'n305', n:305, isNat:true, name:'Lairon', t:['Steel','Rock'], loc:'Evolve Aron', m:'Evolution', note:'Evolve Aron at Lv. 32.', excl:'d' },
+      { s:'n306', n:306, isNat:true, name:'Aggron', t:['Steel','Rock'], loc:'Evolve Lairon', m:'Evolution', note:'Evolve Lairon at Lv. 42.', excl:'d' },
+      { s:'n309', n:309, isNat:true, name:'Electrike', t:['Electric'], loc:'Valley Windworks', m:'Swarm', note:'Daily swarm at Valley Windworks after National Dex.' },
+      { s:'n310', n:310, isNat:true, name:'Manectric', t:['Electric'], loc:'Evolve Electrike', m:'Evolution', note:'Evolve Electrike at Lv. 26.' },
+      { s:'n311', n:311, isNat:true, name:'Plusle', t:['Electric'], loc:'Trophy Garden', m:'Daily Mansion', note:'Mr. Backlot daily rotation (5% grass).' },
+      { s:'n312', n:312, isNat:true, name:'Minun', t:['Electric'], loc:'Trophy Garden', m:'Daily Mansion', note:'Mr. Backlot daily rotation (5% grass).' },
+      { s:'n313', n:313, isNat:true, name:'Volbeat', t:['Bug'], loc:'Route 229', m:'Wild Grass', note:'Common in Route 229 grass.' },
+      { s:'n314', n:314, isNat:true, name:'Illumise', t:['Bug'], loc:'Route 229', m:'Wild Grass', note:'Common in Route 229 grass.' },
+      { s:'n316', n:316, isNat:true, name:'Gulpin', t:['Poison'], loc:'Great Marsh', m:'Great Marsh Daily', note:'Daily binocular rotation after National Dex.' },
+      { s:'n317', n:317, isNat:true, name:'Swalot', t:['Poison'], loc:'Evolve Gulpin', m:'Evolution', note:'Evolve Gulpin at Lv. 26.' },
+      { s:'n318', n:318, isNat:true, name:'Carvanha', t:['Water','Dark'], loc:'Great Marsh', m:'Fishing (Super Rod)', note:'Super Rod in Great Marsh after National Dex.' },
+      { s:'n319', n:319, isNat:true, name:'Sharpedo', t:['Water','Dark'], loc:'Route 222', m:'Fishing (Super Rod)', note:'Or evolve Carvanha (Lv. 30).' },
+      { s:'n320', n:320, isNat:true, name:'Wailmer', t:['Water'], loc:'Routes 223, 230', m:'Fishing (Super Rod)', note:'Post-game Super Rod fishing.' },
+      { s:'n321', n:321, isNat:true, name:'Wailord', t:['Water'], loc:'Routes 223, 230', m:'Fishing (Super Rod)', note:'Or evolve Wailmer (Lv. 40).' },
+      { s:'n322', n:322, isNat:true, name:'Numel', t:['Fire','Ground'], loc:'Stark Mountain / Route 227', m:'Wild Grass', note:'Found around Stark Mountain and Route 227.' },
+      { s:'n323', n:323, isNat:true, name:'Camerupt', t:['Fire','Ground'], loc:'Stark Mountain / Route 227', m:'Wild Grass', note:'Or evolve Numel (Lv. 33).' },
+      { s:'n324', n:324, isNat:true, name:'Torkoal', t:['Fire'], loc:'Route 227 / Stark Mountain', m:'Poké Radar', note:'Use Poké Radar on Route 227 or Stark Mountain.' },
+      { s:'n325', n:325, isNat:true, name:'Spoink', t:['Psychic'], loc:'Route 214', m:'Swarm', note:'Daily swarm on Route 214 after National Dex.' },
+      { s:'n326', n:326, isNat:true, name:'Grumpig', t:['Psychic'], loc:'Evolve Spoink', m:'Evolution', note:'Evolve Spoink at Lv. 32.' },
+      { s:'n327', n:327, isNat:true, name:'Spinda', t:['Normal'], loc:'Route 227', m:'Swarm', note:'Daily swarm on Route 227 after National Dex.' },
+      { s:'n328', n:328, isNat:true, name:'Trapinch', t:['Ground'], loc:'Route 228', m:'Poké Radar (DP only)', note:'Diamond & Pearl only via Poké Radar (not wild in Platinum).', g:'dp' },
+      { s:'n329', n:329, isNat:true, name:'Vibrava', t:['Ground','Dragon'], loc:'Route 228', m:'Poké Radar (DP only)', note:'Diamond & Pearl only, or evolve Trapinch (Lv. 35).', g:'dp' },
+      { s:'n330', n:330, isNat:true, name:'Flygon', t:['Ground','Dragon'], loc:'Evolve Vibrava', m:'Evolution (DP only)', note:'Evolve Vibrava at Lv. 45 (from DP Trapinch).', g:'dp' },
+      { s:'n331', n:331, isNat:true, name:'Cacnea', t:['Grass'], loc:'Route 228', m:'Wild Grass', note:'Found in Route 228 sandstorm.' },
+      { s:'n332', n:332, isNat:true, name:'Cacturne', t:['Grass','Dark'], loc:'Route 228', m:'Wild Grass', note:'Route 228, or evolve Cacnea (Lv. 32).' },
+      { s:'n335', n:335, isNat:true, name:'Zangoose', t:['Normal'], loc:'Routes 208, 210 (South)', m:'Dual-Slot (Ruby)', note:'Insert Ruby in GBA slot.' },
+      { s:'n336', n:336, isNat:true, name:'Seviper', t:['Poison'], loc:'Routes 208, 210 (South)', m:'Dual-Slot (Sapphire)', note:'Insert Sapphire in GBA slot.' },
+      { s:'n337', n:337, isNat:true, name:'Lunatone', t:['Rock','Psychic'], loc:'Lakes / Mt. Coronet / Turnback', m:'Dual-Slot (Sapphire)', note:'Insert Sapphire in GBA slot.' },
+      { s:'n338', n:338, isNat:true, name:'Solrock', t:['Rock','Psychic'], loc:'Lakes / Mt. Coronet / Turnback', m:'Dual-Slot (Ruby)', note:'Insert Ruby in GBA slot.' },
+      { s:'n341', n:341, isNat:true, name:'Corphish', t:['Water'], loc:'Celestic Town', m:'Fishing (Super Rod)', note:'Super Rod after National Dex.' },
+      { s:'n342', n:342, isNat:true, name:'Crawdaunt', t:['Water','Dark'], loc:'Celestic Town', m:'Fishing (Super Rod)', note:'Or evolve Corphish (Lv. 30).' },
+      { s:'n343', n:343, isNat:true, name:'Baltoy', t:['Ground','Psychic'], loc:'Route 206', m:'Poké Radar', note:'Use Poké Radar under Cycling Road.' },
+      { s:'n344', n:344, isNat:true, name:'Claydol', t:['Ground','Psychic'], loc:'Evolve Baltoy', m:'Evolution', note:'Evolve Baltoy at Lv. 36.' },
+      { s:'n345', n:345, isNat:true, name:'Lileep', t:['Rock','Grass'], loc:'Sinnoh Underground', m:'Fossil (Root)', note:'Revive Root Fossil in Oreburgh Mining Museum (post-game).' },
+      { s:'n346', n:346, isNat:true, name:'Cradily', t:['Rock','Grass'], loc:'Evolve Lileep', m:'Evolution', note:'Evolve Lileep at Lv. 40.' },
+      { s:'n347', n:347, isNat:true, name:'Anorith', t:['Rock','Bug'], loc:'Sinnoh Underground', m:'Fossil (Claw)', note:'Revive Claw Fossil in Oreburgh Mining Museum (post-game).' },
+      { s:'n348', n:348, isNat:true, name:'Armaldo', t:['Rock','Bug'], loc:'Evolve Anorith', m:'Evolution', note:'Evolve Anorith at Lv. 40.' },
+      { s:'n351', n:351, isNat:true, name:'Castform', t:['Normal'], loc:'Trophy Garden', m:'Daily Mansion', note:'Mr. Backlot daily rotation (5% grass).' },
+      { s:'n352', n:352, isNat:true, name:'Kecleon', t:['Normal'], loc:'Route 210 (North)', m:'Poké Radar', note:'Diamond exclusive in DP; obtainable in Platinum via Poké Radar.', excl:'d' },
+      { s:'n353', n:353, isNat:true, name:'Shuppet', t:['Ghost'], loc:'Route 225 / Lost Tower', m:'Wild Grass (Night)', note:'Night only on post-game routes.' },
+      { s:'n354', n:354, isNat:true, name:'Banette', t:['Ghost'], loc:'Route 225 / Stark Mountain', m:'Wild Grass (Night)', note:'Night only, or evolve Shuppet (Lv. 37).' },
+      { s:'n360', n:360, isNat:true, name:'Wynaut', t:['Psychic'], loc:'Breed Wobbuffet', m:'Breeding (Lax Incense)', note:'Breed Wobbuffet holding Lax Incense.' },
+      { s:'n363', n:363, isNat:true, name:'Spheal', t:['Ice','Water'], loc:'Routes 226, 230', m:'Surfing', note:'Pearl exclusive in DP; obtainable in Platinum via surfing.', excl:'p' },
+      { s:'n364', n:364, isNat:true, name:'Sealeo', t:['Ice','Water'], loc:'Routes 226, 230', m:'Surfing', note:'Or evolve Spheal (Lv. 32).', excl:'p' },
+      { s:'n365', n:365, isNat:true, name:'Walrein', t:['Ice','Water'], loc:'Evolve Sealeo', m:'Evolution', note:'Evolve Sealeo at Lv. 44.', excl:'p' },
+      { s:'n366', n:366, isNat:true, name:'Clamperl', t:['Water'], loc:'Routes 219, 221', m:'Fishing (Super Rod, DP)', note:'Diamond & Pearl only via Super Rod (not wild in Platinum).', g:'dp' },
+      { s:'n367', n:367, isNat:true, name:'Huntail', t:['Water'], loc:'Evolve Clamperl', m:'Evolution (Trade, DP)', note:'Trade Clamperl holding DeepSeaTooth.', g:'dp' },
+      { s:'n368', n:368, isNat:true, name:'Gorebyss', t:['Water'], loc:'Evolve Clamperl', m:'Evolution (Trade, DP)', note:'Trade Clamperl holding DeepSeaScale.', g:'dp' },
+      { s:'n369', n:369, isNat:true, name:'Relicanth', t:['Water','Rock'], loc:'Route 226', m:'Fishing (Super Rod)', note:'Rare post-game Super Rod encounter.' },
+      { s:'n370', n:370, isNat:true, name:'Luvdisc', t:['Water'], loc:'Route 224 / Pokémon League', m:'Fishing (Super Rod)', note:'Post-game Super Rod fishing.' },
+      { s:'n371', n:371, isNat:true, name:'Bagon', t:['Dragon'], loc:'Route 210 (North)', m:'Poké Radar', note:'Pearl exclusive in DP; obtainable in Platinum via Poké Radar.', excl:'p' },
+      { s:'n372', n:372, isNat:true, name:'Shelgon', t:['Dragon'], loc:'Evolve Bagon', m:'Evolution', note:'Evolve Bagon at Lv. 30.', excl:'p' },
+      { s:'n373', n:373, isNat:true, name:'Salamence', t:['Dragon','Flying'], loc:'Evolve Shelgon', m:'Evolution', note:'Evolve Shelgon at Lv. 50.', excl:'p' },
+      { s:'n374', n:374, isNat:true, name:'Beldum', t:['Steel','Psychic'], loc:'Route 228', m:'Swarm', note:'Daily swarm on Route 228 after National Dex.' },
+      { s:'n375', n:375, isNat:true, name:'Metang', t:['Steel','Psychic'], loc:'Evolve Beldum', m:'Evolution', note:'Evolve Beldum at Lv. 20.' },
+      { s:'n376', n:376, isNat:true, name:'Metagross', t:['Steel','Psychic'], loc:'Evolve Metang', m:'Evolution', note:'Evolve Metang at Lv. 45.' },
+      { s:'n377', n:377, isNat:true, name:'Regirock', t:['Rock'], loc:'Route 228 (Rock Peak Ruins)', m:'Event (Movie Regigigas)', note:'Platinum only with event Regigigas in party (else Pal Park).', g:'pt', cat:'leg' },
+      { s:'n378', n:378, isNat:true, name:'Regice', t:['Ice'], loc:'Mt. Coronet (Iceberg Ruins)', m:'Event (Movie Regigigas)', note:'Platinum only with event Regigigas in party (else Pal Park).', g:'pt', cat:'leg' },
+      { s:'n379', n:379, isNat:true, name:'Registeel', t:['Steel'], loc:'Iron Island (Iron Ruins)', m:'Event (Movie Regigigas)', note:'Platinum only with event Regigigas in party (else Pal Park).', g:'pt', cat:'leg' },
+      { s:'n485', n:485, isNat:true, name:'Heatran', t:['Fire','Steel'], loc:'Stark Mountain', m:'Post-Game Static', note:'Lv. 50 in Platinum (Lv. 70 in DP) after Buck\'s Stark Mountain quest.', cat:'leg' },
+      { s:'n486', n:486, isNat:true, name:'Regigigas', t:['Normal'], loc:'Snowpoint Temple', m:'Post-Game Static', note:'Lv. 1 in Platinum (Lv. 70 in DP). Requires Regirock, Regice & Registeel in party.', cat:'leg' },
+      { s:'n487', n:487, isNat:true, name:'Giratina', t:['Ghost','Dragon'], loc:'Turnback Cave', m:'Post-Game Static', note:'Diamond/Pearl post-game (Lv. 70). In Platinum, Giratina is Sinnoh #210.', g:'dp', cat:'leg' },
+      { s:'n488', n:488, isNat:true, name:'Cresselia', t:['Psychic'], loc:'Fullmoon Island → Roaming', m:'Post-Game Roaming', note:'Interact on Fullmoon Island (via Canalave boat); roams Sinnoh at Lv. 50.', cat:'leg' },
+      { s:'n489', n:489, isNat:true, name:'Phione', t:['Water'], loc:'Breed Manaphy', m:'Breeding (Event)', note:'Breed Manaphy with Ditto at the Solaceon Day Care.', cat:'leg' },
+      { s:'n491', n:491, isNat:true, name:'Darkrai', t:['Dark'], loc:'Newmoon Island', m:'Event (Member Card)', note:'Lv. 50 via Harbor Inn in Canalave City with the Member Card event item.', cat:'leg' },
+      { s:'n492', n:492, isNat:true, name:'Shaymin', t:['Grass'], loc:'Flower Paradise', m:'Event (Oak\'s Letter)', note:'Lv. 30 via Route 224 & Seabreak Path with Oak\'s Letter event item.', cat:'leg' },
+      { s:'n493', n:493, isNat:true, name:'Arceus', t:['Normal'], loc:'Hall of Origin', m:'Event (Azure Flute)', note:'Lv. 80 above Spear Pillar (Azure Flute was never officially distributed in Gen 4).', cat:'leg' },
+      { s:'n1', n:1, isNat:true, name:'Bulbasaur', t:['Grass','Poison'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from FireRed/LeafGreen via Pal Park, or receive from Prof. Oak in HGSS (after Red).', unobt:true },
+      { s:'n2', n:2, isNat:true, name:'Ivysaur', t:['Grass','Poison'], loc:'Evolve Bulbasaur', m:'Evolution (Transfer)', note:'Evolve transferred Bulbasaur at Lv. 16.', unobt:true },
+      { s:'n3', n:3, isNat:true, name:'Venusaur', t:['Grass','Poison'], loc:'Evolve Ivysaur', m:'Evolution (Transfer)', note:'Evolve transferred Ivysaur at Lv. 32.', unobt:true },
+      { s:'n4', n:4, isNat:true, name:'Charmander', t:['Fire'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from FireRed/LeafGreen via Pal Park, or receive from Prof. Oak in HGSS (after Red).', unobt:true },
+      { s:'n5', n:5, isNat:true, name:'Charmeleon', t:['Fire'], loc:'Evolve Charmander', m:'Evolution (Transfer)', note:'Evolve transferred Charmander at Lv. 16.', unobt:true },
+      { s:'n6', n:6, isNat:true, name:'Charizard', t:['Fire','Flying'], loc:'Evolve Charmeleon', m:'Evolution (Transfer)', note:'Evolve transferred Charmeleon at Lv. 36.', unobt:true },
+      { s:'n7', n:7, isNat:true, name:'Squirtle', t:['Water'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from FireRed/LeafGreen via Pal Park, or receive from Prof. Oak in HGSS (after Red).', unobt:true },
+      { s:'n8', n:8, isNat:true, name:'Wartortle', t:['Water'], loc:'Evolve Squirtle', m:'Evolution (Transfer)', note:'Evolve transferred Squirtle at Lv. 16.', unobt:true },
+      { s:'n9', n:9, isNat:true, name:'Blastoise', t:['Water'], loc:'Evolve Wartortle', m:'Evolution (Transfer)', note:'Evolve transferred Wartortle at Lv. 36.', unobt:true },
+      { s:'n150', n:150, isNat:true, name:'Mewtwo', t:['Psychic'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from FireRed/LeafGreen (Cerulean Cave) or trade from HGSS.', cat:'leg', unobt:true },
+      { s:'n151', n:151, isNat:true, name:'Mew', t:['Psychic'], loc:'Event / My Pokémon Ranch', m:'Event Only', note:'Historical Mystery Gift event, Faraway Island (JP Emerald), or My Pokémon Ranch (999 deposits).', cat:'leg', unobt:true },
+      { s:'n152', n:152, isNat:true, name:'Chikorita', t:['Grass'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Emerald (after Hoenn Dex) or trade starter from HGSS.', unobt:true },
+      { s:'n153', n:153, isNat:true, name:'Bayleef', t:['Grass'], loc:'Evolve Chikorita', m:'Evolution (Transfer)', note:'Evolve transferred Chikorita at Lv. 16.', unobt:true },
+      { s:'n154', n:154, isNat:true, name:'Meganium', t:['Grass'], loc:'Evolve Bayleef', m:'Evolution (Transfer)', note:'Evolve transferred Bayleef at Lv. 32.', unobt:true },
+      { s:'n155', n:155, isNat:true, name:'Cyndaquil', t:['Fire'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Emerald (after Hoenn Dex) or trade starter from HGSS.', unobt:true },
+      { s:'n156', n:156, isNat:true, name:'Quilava', t:['Fire'], loc:'Evolve Cyndaquil', m:'Evolution (Transfer)', note:'Evolve transferred Cyndaquil at Lv. 14.', unobt:true },
+      { s:'n157', n:157, isNat:true, name:'Typhlosion', t:['Fire'], loc:'Evolve Quilava', m:'Evolution (Transfer)', note:'Evolve transferred Quilava at Lv. 36.', unobt:true },
+      { s:'n158', n:158, isNat:true, name:'Totodile', t:['Water'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Emerald (after Hoenn Dex) or trade starter from HGSS.', unobt:true },
+      { s:'n159', n:159, isNat:true, name:'Croconaw', t:['Water'], loc:'Evolve Totodile', m:'Evolution (Transfer)', note:'Evolve transferred Totodile at Lv. 18.', unobt:true },
+      { s:'n160', n:160, isNat:true, name:'Feraligatr', t:['Water'], loc:'Evolve Croconaw', m:'Evolution (Transfer)', note:'Evolve transferred Croconaw at Lv. 30.', unobt:true },
+      { s:'n243', n:243, isNat:true, name:'Raikou', t:['Electric'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from FireRed/LeafGreen roaming, or trade from HGSS.', cat:'leg', unobt:true },
+      { s:'n244', n:244, isNat:true, name:'Entei', t:['Fire'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from FireRed/LeafGreen roaming, or trade from HGSS.', cat:'leg', unobt:true },
+      { s:'n245', n:245, isNat:true, name:'Suicune', t:['Water'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from FireRed/LeafGreen roaming, or trade from HGSS (Route 25).', cat:'leg', unobt:true },
+      { s:'n249', n:249, isNat:true, name:'Lugia', t:['Psychic','Flying'], loc:'Trade (HGSS) / Pal Park', m:'Transfer Only', note:'Catch in HGSS (Whirl Islands) and trade, or migrate via Pal Park (Navel Rock event).', cat:'leg', unobt:true },
+      { s:'n250', n:250, isNat:true, name:'Ho-Oh', t:['Fire','Flying'], loc:'Trade (HGSS) / Pal Park', m:'Transfer Only', note:'Catch in HGSS (Bell Tower) and trade, or migrate via Pal Park (Navel Rock event).', cat:'leg', unobt:true },
+      { s:'n251', n:251, isNat:true, name:'Celebi', t:['Psychic','Grass'], loc:'Event Only', m:'Event Only', note:'Historical Mystery Gift distribution or JP Colosseum Bonus Disc.', cat:'leg', unobt:true },
+      { s:'n252', n:252, isNat:true, name:'Treecko', t:['Grass'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Ruby/Sapphire/Emerald, or receive from Steven Stone in HGSS.', unobt:true },
+      { s:'n253', n:253, isNat:true, name:'Grovyle', t:['Grass'], loc:'Evolve Treecko', m:'Evolution (Transfer)', note:'Evolve transferred Treecko at Lv. 16.', unobt:true },
+      { s:'n254', n:254, isNat:true, name:'Sceptile', t:['Grass'], loc:'Evolve Grovyle', m:'Evolution (Transfer)', note:'Evolve transferred Grovyle at Lv. 36.', unobt:true },
+      { s:'n255', n:255, isNat:true, name:'Torchic', t:['Fire'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Ruby/Sapphire/Emerald, or receive from Steven Stone in HGSS.', unobt:true },
+      { s:'n256', n:256, isNat:true, name:'Combusken', t:['Fire','Fighting'], loc:'Evolve Torchic', m:'Evolution (Transfer)', note:'Evolve transferred Torchic at Lv. 16.', unobt:true },
+      { s:'n257', n:257, isNat:true, name:'Blaziken', t:['Fire','Fighting'], loc:'Evolve Combusken', m:'Evolution (Transfer)', note:'Evolve transferred Combusken at Lv. 36.', unobt:true },
+      { s:'n258', n:258, isNat:true, name:'Mudkip', t:['Water'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Ruby/Sapphire/Emerald, or receive from Steven Stone in HGSS.', unobt:true },
+      { s:'n259', n:259, isNat:true, name:'Marshtomp', t:['Water','Ground'], loc:'Evolve Mudkip', m:'Evolution (Transfer)', note:'Evolve transferred Mudkip at Lv. 16.', unobt:true },
+      { s:'n260', n:260, isNat:true, name:'Swampert', t:['Water','Ground'], loc:'Evolve Marshtomp', m:'Evolution (Transfer)', note:'Evolve transferred Marshtomp at Lv. 36.', unobt:true },
+      { s:'n380', n:380, isNat:true, name:'Latias', t:['Dragon','Psychic'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Sapphire/Emerald, or trade from SoulSilver (roaming).', cat:'leg', unobt:true },
+      { s:'n381', n:381, isNat:true, name:'Latios', t:['Dragon','Psychic'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Ruby/Emerald, or trade from HeartGold (roaming).', cat:'leg', unobt:true },
+      { s:'n382', n:382, isNat:true, name:'Kyogre', t:['Water'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Sapphire/Emerald, or trade from HeartGold (Embedded Tower).', cat:'leg', unobt:true },
+      { s:'n383', n:383, isNat:true, name:'Groudon', t:['Ground'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Ruby/Emerald, or trade from SoulSilver (Embedded Tower).', cat:'leg', unobt:true },
+      { s:'n384', n:384, isNat:true, name:'Rayquaza', t:['Dragon','Flying'], loc:'Pal Park / Trade', m:'Transfer Only', note:'Migrate from Ruby/Sapphire/Emerald (Sky Pillar), or trade from HGSS (Embedded Tower).', cat:'leg', unobt:true },
+      { s:'n385', n:385, isNat:true, name:'Jirachi', t:['Steel','Psychic'], loc:'Event Only', m:'Event Only', note:'US Colosseum Bonus Disc, EU Pokémon Channel, or historical Mystery Gift.', cat:'leg', unobt:true },
+      { s:'n386', n:386, isNat:true, name:'Deoxys', t:['Psychic'], loc:'Event Only', m:'Event Only', note:'Historical Mystery Gift event or Birth Island (FRLG/Emerald AuroraTicket).', cat:'leg', unobt:true },
     ];
+
+
+    // Verified additional encounter locations across Sinnoh routes (used in All Locations mode & Detail Modal)
+    // Format: sdex: [{ st: stageId, loc: 'Area', m: 'Method', bt?: 'Backtrack req' }, ...]
+    const EXTRA_LOCS = {
+      // Starly / Staravia
+      10: [
+        { st: 2, loc: 'Route 202', m: 'Wild Grass' },
+        { st: 3, loc: 'Route 203', m: 'Wild Grass' },
+        { st: 5, loc: 'Route 204', m: 'Wild Grass' },
+      ],
+      11: [
+        { st: 11, loc: 'Route 209', m: 'Wild Grass' },
+        { st: 12, loc: 'Route 210 (South) / Route 215', m: 'Wild Grass' },
+        { st: 17, loc: 'Route 212 / Trophy Garden', m: 'Wild Grass' },
+        { st: 14, loc: 'Valor Lakefront', m: 'Wild Grass' },
+      ],
+      // Bidoof / Bibarel
+      13: [
+        { st: 2, loc: 'Route 202', m: 'Wild Grass' },
+        { st: 3, loc: 'Route 203', m: 'Wild Grass' },
+        { st: 5, loc: 'Route 204', m: 'Wild Grass' },
+        { st: 6, loc: 'Route 205 (West)', m: 'Wild Grass' },
+        { st: 16, loc: 'Great Marsh', m: 'Safari' },
+      ],
+      14: [
+        { st: 11, loc: 'Route 209', m: 'Wild Grass' },
+        { st: 12, loc: 'Route 210 (South)', m: 'Wild Grass' },
+        { st: 16, loc: 'Great Marsh', m: 'Safari' },
+        { st: 17, loc: 'Route 212', m: 'Wild Grass' },
+        { st: 18, loc: 'Route 210 (North) / Celestic Town', m: 'Wild Grass / Surf' },
+      ],
+      // Kricketot / Kricketune
+      15: [
+        { st: 3, loc: 'Route 203', m: 'Wild Grass (Morn/Night)' },
+        { st: 5, loc: 'Route 204', m: 'Wild Grass (Morn/Night)' },
+        { st: 7, loc: 'Eterna Forest', m: 'Wild Grass (Morn/Night)' },
+      ],
+      16: [
+        { st: 10, loc: 'Route 208', m: 'Wild Grass (Morn/Night)' },
+        { st: 12, loc: 'Route 210 (South) / Route 215', m: 'Wild Grass (Morn/Night)' },
+        { st: 14, loc: 'Route 214', m: 'Wild Grass (Morn/Night)' },
+        { st: 17, loc: 'Route 212 / Trophy Garden', m: 'Wild Grass (Morn/Night)' },
+      ],
+      // Shinx / Luxio
+      17: [
+        { st: 3, loc: 'Route 203', m: 'Wild Grass' },
+        { st: 5, loc: 'Route 204', m: 'Wild Grass' },
+        { st: 6, loc: 'Valley Windworks', m: 'Wild Grass' },
+      ],
+      18: [
+        { st: 23, loc: 'Route 222', m: 'Wild Grass' },
+      ],
+      // Abra
+      20: [
+        { st: 12, loc: 'Route 215', m: 'Wild Grass' },
+      ],
+      // Magikarp / Gyarados
+      23: [
+        { st: 1, loc: 'Twinleaf Town / Lake Verity', m: 'Old Rod', bt: 'Requires Old Rod (Jubilife west gate)' },
+        { st: 4, loc: 'Oreburgh Gate (B1F)', m: 'Old Rod' },
+        { st: 5, loc: 'Route 204', m: 'Old Rod' },
+        { st: 6, loc: 'Route 205 / Valley Windworks', m: 'Old Rod' },
+        { st: 10, loc: 'Route 208', m: 'Old Rod' },
+        { st: 11, loc: 'Route 209', m: 'Old Rod' },
+        { st: 14, loc: 'Route 214 / Valor Lakefront', m: 'Old Rod' },
+        { st: 15, loc: 'Route 213 / Pastoria City', m: 'Old Rod' },
+        { st: 16, loc: 'Great Marsh', m: 'Old Rod' },
+        { st: 18, loc: 'Celestic Town', m: 'Old Rod' },
+        { st: 19, loc: 'Route 218 / Fuego Ironworks', m: 'Old Rod' },
+        { st: 20, loc: 'Canalave City / Iron Island', m: 'Old Rod' },
+        { st: 23, loc: 'Route 222 / Sunyshore City', m: 'Old Rod' },
+        { st: 24, loc: 'Victory Road', m: 'Old Rod' },
+      ],
+      24: [
+        { st: 1, loc: 'Twinleaf Town / Lake Verity', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 4, loc: 'Oreburgh Gate (B1F)', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 9, loc: 'Mt. Coronet', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 11, loc: 'Route 209', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 15, loc: 'Route 213', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 18, loc: 'Celestic Town', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 23, loc: 'Route 222 / Sunyshore City', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 24, loc: 'Victory Road', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+      ],
+      // Budew / Roselia
+      25: [
+        { st: 6, loc: 'Route 205 (West)', m: 'Wild Grass' },
+        { st: 7, loc: 'Eterna Forest', m: 'Wild Grass' },
+        { st: 10, loc: 'Route 208', m: 'Wild Grass' },
+        { st: 17, loc: 'Route 212 (North)', m: 'Wild Grass' },
+      ],
+      26: [
+        { st: 10, loc: 'Route 208', m: 'Wild Grass' },
+        { st: 11, loc: 'Route 209', m: 'Wild Grass' },
+        { st: 12, loc: 'Route 210 (South)', m: 'Wild Grass' },
+        { st: 17, loc: 'Route 212 / Trophy Garden', m: 'Wild Grass' },
+      ],
+      // Zubat / Golbat
+      28: [
+        { st: 4, loc: 'Oreburgh Gate / Oreburgh Mine', m: 'Cave' },
+        { st: 5, loc: 'Ravaged Path', m: 'Cave' },
+        { st: 8, loc: 'Wayward Cave', m: 'Cave' },
+        { st: 9, loc: 'Mt. Coronet', m: 'Cave' },
+        { st: 11, loc: 'Lost Tower', m: 'Tower' },
+        { st: 20, loc: 'Iron Island', m: 'Cave' },
+      ],
+      29: [
+        { st: 5, loc: 'Ravaged Path', m: 'Cave (Surf)', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 8, loc: 'Wayward Cave (B1F)', m: 'Cave' },
+        { st: 9, loc: 'Mt. Coronet', m: 'Cave' },
+        { st: 11, loc: 'Lost Tower (4F–5F)', m: 'Tower' },
+        { st: 20, loc: 'Iron Island', m: 'Cave' },
+        { st: 24, loc: 'Victory Road', m: 'Cave' },
+      ],
+      // Geodude / Graveler
+      31: [
+        { st: 4, loc: 'Oreburgh Mine', m: 'Cave' },
+        { st: 5, loc: 'Ravaged Path', m: 'Cave' },
+        { st: 8, loc: 'Wayward Cave', m: 'Cave' },
+        { st: 9, loc: 'Route 207 / Mt. Coronet', m: 'Wild Grass / Cave' },
+        { st: 14, loc: 'Route 214', m: 'Wild Grass' },
+        { st: 20, loc: 'Iron Island', m: 'Cave' },
+      ],
+      32: [
+        { st: 9, loc: 'Mt. Coronet', m: 'Cave' },
+        { st: 14, loc: 'Route 214', m: 'Wild Grass' },
+        { st: 20, loc: 'Iron Island', m: 'Cave' },
+        { st: 24, loc: 'Victory Road', m: 'Cave' },
+      ],
+      // Onix
+      34: [
+        { st: 8, loc: 'Wayward Cave', m: 'Cave' },
+        { st: 20, loc: 'Iron Island', m: 'Cave' },
+        { st: 24, loc: 'Victory Road', m: 'Cave' },
+      ],
+      // Machop / Machoke
+      40: [
+        { st: 9, loc: 'Mt. Coronet (1F)', m: 'Cave' },
+        { st: 10, loc: 'Route 208', m: 'Wild Grass' },
+        { st: 12, loc: 'Route 210 (South)', m: 'Wild Grass' },
+      ],
+      41: [
+        { st: 12, loc: 'Route 210 (North)', m: 'Wild Grass' },
+        { st: 18, loc: 'Route 210 (North) / Route 211', m: 'Wild Grass' },
+        { st: 21, loc: 'Route 216 / 217 / Acuity Lakefront', m: 'Wild Grass' },
+        { st: 24, loc: 'Victory Road', m: 'Cave' },
+      ],
+      // Psyduck / Golduck
+      43: [
+        { st: 3, loc: 'Route 203', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 4, loc: 'Oreburgh Gate (B1F)', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 5, loc: 'Route 204', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 6, loc: 'Route 205 (South)', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 11, loc: 'Route 209', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 16, loc: 'Great Marsh', m: 'Safari / Surfing' },
+        { st: 18, loc: 'Celestic Town / Route 210 (N)', m: 'Surfing' },
+        { st: 21, loc: 'Lake Acuity', m: 'Wild Grass / Surfing' },
+      ],
+      44: [
+        { st: 1, loc: 'Lake Verity', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 3, loc: 'Route 203 (Pond — NOT Route 202!)', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 4, loc: 'Oreburgh Gate (B1F)', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 5, loc: 'Route 204 / Ravaged Path', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 14, loc: 'Lake Valor', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 17, loc: 'Route 212', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 21, loc: 'Lake Acuity', m: 'Surfing' },
+      ],
+      // Buizel / Floatzel
+      56: [
+        { st: 15, loc: 'Route 213', m: 'Wild Grass' },
+        { st: 17, loc: 'Route 212 (South)', m: 'Wild Grass' },
+      ],
+      57: [
+        { st: 19, loc: 'Route 218', m: 'Wild Grass / Surfing' },
+        { st: 23, loc: 'Route 222', m: 'Wild Grass' },
+        { st: 24, loc: 'Victory Road', m: 'Surfing' },
+      ],
+      // Shellos / Gastrodon
+      60: [
+        { st: 15, loc: 'Route 213 (East Sea)', m: 'Wild Grass' },
+        { st: 19, loc: 'Fuego Ironworks / Route 218', m: 'Wild Grass' },
+      ],
+      61: [
+        { st: 19, loc: 'Route 218 (West Sea)', m: 'Wild Grass / Surfing' },
+        { st: 23, loc: 'Route 222 (East Sea)', m: 'Wild Grass / Surfing' },
+      ],
+      // Gastly / Haunter
+      69: [
+        { st: 11, loc: 'Lost Tower', m: 'Tower' },
+      ],
+      70: [
+        { st: 7, loc: 'Old Chateau (GBA slot)', m: 'Dual-Slot (Any GBA game)' },
+        { st: 11, loc: 'Lost Tower (5F)', m: 'Tower' },
+      ],
+      // Goldeen / Seaking
+      78: [
+        { st: 1, loc: 'Twinleaf Town / Lake Verity', m: 'Good Rod', bt: 'Requires Good Rod (Route 209)' },
+        { st: 5, loc: 'Route 204', m: 'Good Rod', bt: 'Requires Good Rod (Route 209)' },
+        { st: 10, loc: 'Route 208', m: 'Good Rod', bt: 'Requires Good Rod (Route 209)' },
+        { st: 11, loc: 'Route 209', m: 'Good Rod' },
+        { st: 14, loc: 'Route 214', m: 'Good Rod' },
+        { st: 18, loc: 'Celestic Town', m: 'Good Rod' },
+      ],
+      79: [
+        { st: 5, loc: 'Route 204', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 11, loc: 'Route 209', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 14, loc: 'Route 214', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 18, loc: 'Celestic Town', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+      ],
+      // Barboach / Whiscash
+      80: [
+        { st: 6, loc: 'Route 205 (South)', m: 'Good Rod', bt: 'Requires Good Rod (Route 209)' },
+        { st: 9, loc: 'Mt. Coronet', m: 'Good Rod', bt: 'Requires Good Rod (Route 209)' },
+        { st: 16, loc: 'Great Marsh', m: 'Good Rod' },
+        { st: 17, loc: 'Route 212', m: 'Good Rod' },
+      ],
+      81: [
+        { st: 9, loc: 'Mt. Coronet', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 16, loc: 'Great Marsh', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+      ],
+      // Bronzor / Bronzong
+      88: [
+        { st: 9, loc: 'Mt. Coronet', m: 'Cave' },
+      ],
+      89: [
+        { st: 22, loc: 'Mt. Coronet (Upper Floors)', m: 'Cave' },
+      ],
+      // Meditite / Medicham
+      86: [
+        { st: 9, loc: 'Mt. Coronet (1F)', m: 'Cave' },
+        { st: 10, loc: 'Route 208', m: 'Wild Grass' },
+        { st: 12, loc: 'Route 210 (South)', m: 'Wild Grass' },
+        { st: 21, loc: 'Route 216 / 217', m: 'Wild Grass' },
+      ],
+      87: [
+        { st: 18, loc: 'Route 211 (East) / Mt. Coronet', m: 'Wild Grass / Cave' },
+        { st: 21, loc: 'Route 216 / 217 / Acuity Lakefront', m: 'Wild Grass' },
+        { st: 24, loc: 'Victory Road', m: 'Cave' },
+      ],
+      // Wingull / Pelipper
+      119: [
+        { st: 19, loc: 'Route 218', m: 'Surfing' },
+        { st: 20, loc: 'Canalave City / Iron Island', m: 'Surfing' },
+        { st: 23, loc: 'Route 222 / Sunyshore City', m: 'Surfing' },
+      ],
+      120: [
+        { st: 20, loc: 'Canalave City / Iron Island', m: 'Surfing' },
+        { st: 23, loc: 'Route 222 / 223 / Sunyshore', m: 'Surfing' },
+      ],
+      // Remoraid / Octillery
+      132: [
+        { st: 23, loc: 'Route 222 / 223 / Sunyshore', m: 'Good Rod' },
+      ],
+      133: [
+        { st: 23, loc: 'Route 222 / 223 / Sunyshore', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+      ],
+      // Finneon / Lumineon
+      134: [
+        { st: 6, loc: 'Route 205 (South)', m: 'Good Rod', bt: 'Requires Good Rod (Route 209)' },
+        { st: 20, loc: 'Canalave City / Iron Island', m: 'Good Rod' },
+      ],
+      135: [
+        { st: 6, loc: 'Route 205 (South)', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+        { st: 20, loc: 'Canalave City / Iron Island', m: 'Super Rod', bt: 'Requires Super Rod (Fight Area, Post-Game)' },
+      ],
+      // Tentacool / Tentacruel
+      136: [
+        { st: 6, loc: 'Route 205 (North) / Fuego', m: 'Surfing', bt: 'Requires HM03 Surf (Celestic Town)' },
+        { st: 20, loc: 'Canalave City / Iron Island', m: 'Surfing' },
+        { st: 23, loc: 'Route 222 / 223 / Sunyshore', m: 'Surfing' },
+      ],
+      137: [
+        { st: 20, loc: 'Canalave City / Iron Island', m: 'Surfing' },
+        { st: 23, loc: 'Route 222 / 223 / Sunyshore', m: 'Surfing' },
+      ],
+    };
 
     const STORAGE_KEY = 'sinnoh_dex_companion_v2';
     const LEGACY_KEY = 'platinum_dex_progress_v1';
@@ -817,6 +1381,8 @@
       encounterSubTab: 'route', // 'route' | 'exclusives'
       dexSort: 'sdex',          // 'sdex' | 'ndex' | 'name'
       hideExclusivesInDex: false,
+      showNationalDex: false,
+      routeShowAllLocs: false,
       search: '',
       typeFilter: 'all',
       statusFilter: 'all',
@@ -1007,6 +1573,48 @@
     function getActiveDex() {
       const max = GAME_META[state.game].maxDex;
       return POKEDEX.filter(p => p.s <= max);
+    }
+
+    function getActiveNatDex() {
+      const max = GAME_META[state.game].maxDex;
+      const dpExtras = state.game === 'platinum'
+        ? []
+        : POKEDEX.filter(p => p.s > max && p.n !== 487).map(p => ({ ...p, isNat: true, natFromPt: true }));
+      const bonus = BONUS_NAT_DEX.filter(b => {
+        if (b.g === 'dp' && b.n === 487 && state.game === 'platinum') return false;
+        return true;
+      });
+      return [...dpExtras, ...bonus];
+    }
+
+    function parseItemKey(raw) {
+      if (raw == null) return null;
+      const s = String(raw);
+      return s.startsWith('n') ? s : Number(s);
+    }
+
+    function getPokemonByKey(key) {
+      if (typeof key === 'string' && key.startsWith('n')) {
+        return BONUS_NAT_DEX.find(x => x.s === key) || null;
+      }
+      return POKEDEX.find(x => x.s === key) || null;
+    }
+
+    function getNatBadgeMeta(p) {
+      if (p.unobt) return { label: 'Unobtainable · ' + (p.m.includes('Event') ? 'Event' : 'Transfer'), cls: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200' };
+      if (p.g === 'pt') return { label: 'Pt Only', cls: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' };
+      if (p.g === 'dp') return { label: 'DP Only', cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200' };
+      if (p.natFromPt) return { label: 'Pt Sinnoh / DP Nat', cls: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300' };
+      if (p.excl === 'd' && state.game === 'pearl') return { label: 'Diamond Excl. (DP)', cls: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200' };
+      if (p.excl === 'p' && state.game === 'diamond') return { label: 'Pearl Excl. (DP)', cls: 'bg-pink-100 text-pink-800 dark:bg-pink-900/50 dark:text-pink-200' };
+      if (p.cat === 'leg') return { label: 'National Dex · Legendary', cls: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300' };
+      return null;
+    }
+
+    function getBacktrackReason(p) {
+      if (p.bt) return p.bt;
+      if (p.btDp && state.game !== 'platinum') return p.btDp;
+      return null;
     }
 
     function getCurProgress() {
@@ -1284,13 +1892,18 @@
 
       if (state.search.trim()) {
         const q = state.search.trim().toLowerCase();
+        const sStr = typeof p.s === 'number' ? pad3(p.s) : '';
         const sMatch = p.name.toLowerCase().includes(q)
-          || pad3(p.s).includes(q)
-          || String(p.s) === q
-          || ('#' + pad3(p.s)).includes(q)
+          || (sStr && (sStr.includes(q) || String(p.s) === q || ('#' + sStr).includes(q)))
           || pad3(p.n).includes(q)
+          || String(p.n) === q
+          || ('#' + pad3(p.n)).includes(q)
+          || ('nat #' + pad3(p.n)).includes(q)
+          || (p.isNat && 'national'.includes(q))
+          || (p.unobt && ('unobtainable'.includes(q) || 'transfer'.includes(q) || 'pal park'.includes(q)))
           || p.loc.toLowerCase().includes(q)
           || p.m.toLowerCase().includes(q)
+          || (p.note && p.note.toLowerCase().includes(q))
           || p.t.some(tp => tp.toLowerCase().includes(q));
         if (!sMatch) return false;
       }
@@ -1300,8 +1913,13 @@
     function renderCard(p, showLocation) {
       const st = getStatus(p.s);
       const isShiny = isShinyMarked(p.s);
-      const availStatus = getAvailStatus(p);
-      const avail = getAvailMeta(availStatus);
+      const isNat = Boolean(p.isNat);
+      const availStatus = isNat ? 'avail' : getAvailStatus(p);
+      const avail = isNat ? null : getAvailMeta(availStatus);
+      const natMeta = isNat ? getNatBadgeMeta(p) : null;
+      const numBadgeHtml = isNat
+        ? `<span class="text-[10px] font-bold text-violet-600 dark:text-violet-400 tabular-nums">Nat #${pad3(p.n)}</span>`
+        : `<span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 tabular-nums">#${pad3(p.s)}</span>`;
       const borderCls = st === 'caught'
         ? 'border-emerald-300/90 dark:border-emerald-800/80 ring-1 ring-emerald-500/10'
         : st === 'seen'
@@ -1321,9 +1939,13 @@
         : ``;
 
       const typeBadges = p.t.map(tp => `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${TYPE_COLORS[tp]}">${tp}</span>`).join('');
-      const exclBadge = availStatus !== 'avail'
-        ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-semibold ${avail.cls}">${avail.label}</span>`
-        : '';
+      const exclBadge = isNat
+        ? (natMeta ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-semibold ${natMeta.cls}">${natMeta.label}</span>` : `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-semibold bg-violet-100/80 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">National Dex</span>`)
+        : (availStatus !== 'avail'
+          ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-semibold ${avail.cls}">${avail.label}</span>`
+          : (showLocation && getBacktrackReason(p)
+            ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300" title="${getBacktrackReason(p)}">Backtrack</span>`
+            : ''));
 
       if (state.viewMode === 'list') {
         return `
@@ -1334,7 +1956,7 @@
             <img src="${getSpriteUrl(p.n, isShiny)}" alt="${p.name}" loading="lazy" onerror="window.__imgFallback(this)" class="w-11 h-11 object-contain sprite-pixel shrink-0" />
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 tabular-nums">#${pad3(p.s)}</span>
+                ${numBadgeHtml}
                 <span class="text-sm font-semibold text-slate-900 dark:text-white">${p.name}</span>
                 ${exclBadge}
               </div>
@@ -1351,7 +1973,7 @@
       return `
         <div data-sdex="${p.s}" class="dex-card card-hover group relative flex flex-col p-3 bg-white dark:bg-slate-900 rounded-2xl border ${borderCls} shadow-sm hover:shadow-md cursor-pointer">
           <div class="flex items-center justify-between gap-1 mb-1">
-            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 tabular-nums">#${pad3(p.s)}</span>
+            ${numBadgeHtml}
             <div class="flex items-center gap-1">
               <button type="button" data-shiny="${p.s}" title="Toggle shiny" class="p-1 rounded-md transition-colors ${isShiny ? 'text-amber-500' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400'}">
                 <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="${isShiny ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1419,6 +2041,24 @@
       document.getElementById('subTabExclBtn').className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${state.encounterSubTab === 'exclusives' ? activeSub : inactiveSub}`;
 
       // Hide exclusives button
+      const natBtn = document.getElementById('natDexToggleBtn');
+      if (natBtn) {
+        if (state.showNationalDex) {
+          natBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-violet-300 dark:border-violet-700 bg-violet-50 dark:bg-violet-900/40 text-violet-800 dark:text-violet-200 transition-colors';
+        } else {
+          natBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors';
+        }
+      }
+      const allLocsBtn = document.getElementById('routeAllLocsBtn');
+      if (allLocsBtn) {
+        allLocsBtn.classList.toggle('hidden', !(state.mainTab === 'encounter' && state.encounterSubTab === 'route'));
+        if (state.routeShowAllLocs) {
+          allLocsBtn.className = 'ml-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-300 dark:border-sky-700 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 transition-colors flex items-center gap-1 whitespace-nowrap';
+        } else {
+          allLocsBtn.className = 'ml-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1 whitespace-nowrap';
+        }
+        allLocsBtn.querySelector('span').textContent = state.routeShowAllLocs ? 'All Locations: ON' : 'Earliest Only';
+      }
       const hideBtn = document.getElementById('hideExclToggleBtn');
       if (state.hideExclusivesInDex) {
         hideBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-500 bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 transition-colors';
@@ -1479,18 +2119,78 @@
         else if (state.dexSort === 'ndex') list.sort((a, b) => a.n - b.n || a.s - b.s);
         else if (state.dexSort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
 
-        orderedSdex = list.map(p => p.s);
-        html = list.length ? renderGridOrList(list, false) : '';
-        document.getElementById('resultsCountLabel').textContent = `Showing ${list.length} ${gName} Pokémon${state.hideExclusivesInDex ? ' (obtainable only)' : ''}`;
+        const hasSearch = state.search.trim().length > 0;
+        const showNatHere = state.showNationalDex || hasSearch;
+        const rawNat = showNatHere ? getActiveNatDex().filter(b => {
+          if (state.hideExclusivesInDex && b.unobt) return false;
+          return matchesFilters(b);
+        }).sort((a, b) => a.n - b.n) : [];
+
+        if (state.showNationalDex && state.dexSort === 'ndex') {
+          // Full unified National Dex order #001 -> #493
+          const unified = [...list, ...rawNat].sort((a, b) => a.n - b.n);
+          orderedSdex = unified.map(x => x.s);
+          html = unified.length ? renderGridOrList(unified, true) : '';
+          document.getElementById('resultsCountLabel').textContent = `Showing ${unified.length} Pokémon in National Dex order (493 total)`;
+        } else {
+          orderedSdex = list.map(p => p.s);
+          let dexHtml = list.length ? renderGridOrList(list, false) : '';
+          if (rawNat.length) {
+            orderedSdex.push(...rawNat.map(b => b.s));
+            const caughtNat = rawNat.filter(b => getStatus(b.s) === 'caught').length;
+            const unobtCount = rawNat.filter(b => b.unobt).length;
+            dexHtml += `
+              <section class="mt-9 mb-4 pt-5 border-t border-dashed border-slate-300 dark:border-slate-700/80">
+                <div class="flex items-baseline justify-between gap-2 mb-3 flex-wrap">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300">National Dex</span>
+                      <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Outside Sinnoh Dex (Ordered by National #)</h2>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Separate from the ${GAME_META[state.game].maxDex} Sinnoh Dex count.${unobtCount ? ` ${unobtCount} marked Unobtainable require Pal Park, HGSS trade, or past events.` : ''}</p>
+                  </div>
+                  <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">${caughtNat}/${rawNat.length} caught</span>
+                </div>
+                ${renderGridOrList(rawNat, true)}
+              </section>
+            `;
+          }
+          html = dexHtml;
+          document.getElementById('resultsCountLabel').textContent = `Showing ${list.length} Sinnoh Dex${rawNat.length ? ` + ${rawNat.length} National Dex` : ''} Pokémon`;
+        }
       } else if (state.encounterSubTab === 'route') {
         const routeList = dex.filter(p => getAvailStatus(p) === 'avail' && matchesFilters(p));
         let sections = [];
         for (const stage of STAGES) {
           const getEffectiveStage = (p) => (state.game === 'platinum' && (p.base === 'dialga' || p.base === 'palkia')) ? 26 : p.st;
-          const group = routeList.filter(p => getEffectiveStage(p) === stage.id).sort((a, b) => a.s - b.s);
+          let group = routeList.filter(p => getEffectiveStage(p) === stage.id);
+          if (state.routeShowAllLocs) {
+            for (const p of routeList) {
+              if (getEffectiveStage(p) === stage.id) continue;
+              const extras = EXTRA_LOCS[p.s];
+              if (!extras) continue;
+              const match = extras.find(ex => ex.st === stage.id);
+              if (match) {
+                group.push({ ...p, loc: match.loc, m: match.m, bt: match.bt || null, _isExtraLoc: true });
+              }
+            }
+          }
+          group.sort((a, b) => a.s - b.s);
           if (!group.length) continue;
-          orderedSdex.push(...group.map(p => p.s));
+          const immediate = group.filter(p => !getBacktrackReason(p));
+          const later = group.filter(p => Boolean(getBacktrackReason(p)));
+          orderedSdex.push(...immediate.map(p => p.s), ...later.map(p => p.s));
           const caughtInStage = group.filter(p => getStatus(p.s) === 'caught').length;
+          const laterReasons = [...new Set(later.map(p => getBacktrackReason(p)))].join(' · ');
+          const laterHtml = later.length ? `
+            <div class="mt-4 pt-3 border-t border-dashed border-amber-300/70 dark:border-amber-800/70">
+              <div class="flex items-center gap-2 flex-wrap mb-2.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Later / Backtrack</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">${laterReasons}</span>
+              </div>
+              ${renderGridOrList(later, true)}
+            </div>
+          ` : '';
           sections.push(`
             <section class="mb-7">
               <div class="flex items-baseline justify-between gap-2 pb-2 mb-3 border-b border-slate-200 dark:border-slate-800">
@@ -1501,56 +2201,36 @@
                 </div>
                 <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">${caughtInStage}/${group.length} caught</span>
               </div>
-              ${renderGridOrList(group, true)}
+              ${immediate.length ? renderGridOrList(immediate, true) : ''}
+              ${laterHtml}
             </section>
           `);
         }
-        // Append Bonus National Dex Post-Game & Mythicals section (separate from Sinnoh 210/151 count)
-        const bonusList = BONUS_NAT_DEX.filter(b => {
-          if (b.dpOnly && state.game === 'platinum') return false;
-          if (state.typeFilter !== 'all' && !b.t.includes(state.typeFilter)) return false;
-          if (state.search.trim()) {
-            const q = state.search.trim().toLowerCase();
-            return b.name.toLowerCase().includes(q) || pad3(b.n).includes(q) || b.loc.toLowerCase().includes(q) || b.m.toLowerCase().includes(q) || b.t.some(tp => tp.toLowerCase().includes(q));
-          }
-          return true;
-        });
-        if (bonusList.length && state.statusFilter === 'all') {
-          const bonusCards = bonusList.map(b => {
-            const types = b.t.map(tp => `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${TYPE_COLORS[tp]}">${tp}</span>`).join('');
-            return `
-              <div class="p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm flex flex-col">
-                <div class="flex items-center justify-between gap-1 mb-1">
-                  <span class="text-[10px] font-semibold text-violet-600 dark:text-violet-400 tabular-nums">Nat #${pad3(b.n)}</span>
-                  <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${b.m}</span>
-                </div>
-                <div class="flex items-center justify-center h-20 my-0.5 rounded-xl bg-slate-50/80 dark:bg-slate-950/60">
-                  <img src="${getSpriteUrl(b.n, false)}" alt="${b.name}" loading="lazy" onerror="window.__imgFallback(this)" class="w-16 h-16 object-contain sprite-pixel" />
-                </div>
-                <div class="mt-2 min-w-0">
-                  <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${b.name}</h3>
-                  <div class="flex flex-wrap items-center gap-1 mt-1">${types}</div>
-                  <p class="text-[11px] font-medium text-slate-600 dark:text-slate-300 mt-1.5 truncate" title="${b.loc}">${b.loc}</p>
-                  <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 leading-snug">${b.note}</p>
-                </div>
-              </div>
-            `;
-          }).join('');
+        // Append Bonus National Dex Post-Game, Swarms & Mythicals section (unified & searchable)
+        const natRouteList = getActiveNatDex()
+          .filter(b => (state.search.trim() ? true : !b.unobt) && matchesFilters(b))
+          .sort((a, b) => ((a.cat === 'leg' ? 0 : 1) - (b.cat === 'leg' ? 0 : 1)) || (a.n - b.n));
+        if (natRouteList.length) {
+          orderedSdex.push(...natRouteList.map(b => b.s));
+          const caughtNat = natRouteList.filter(b => getStatus(b.s) === 'caught').length;
           sections.push(`
             <section class="mt-9 mb-4 pt-5 border-t border-dashed border-slate-300 dark:border-slate-700/80">
-              <div class="mb-3">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300">Bonus · National Dex</span>
-                  <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Post-Game Legendaries &amp; Mythicals</h2>
+              <div class="flex items-baseline justify-between gap-2 mb-3 flex-wrap">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300">Bonus · National Dex</span>
+                    <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Post-Game, Swarms, Dual-Slot &amp; Mythicals</h2>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">All obtainable National Dex Pokémon across Diamond, Pearl &amp; Platinum (Legendaries &amp; Mythicals first). Unobtainable transfer-only species are in Pokédex Order → National Dex.</p>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Not part of the Sinnoh Pokédex (${GAME_META[state.game].maxDex} entries) and not required to unlock the National Dex.</p>
+                <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">${caughtNat}/${natRouteList.length} caught</span>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">${bonusCards}</div>
+              ${renderGridOrList(natRouteList, true)}
             </section>
           `);
         }
         html = sections.join('');
-        document.getElementById('resultsCountLabel').textContent = `Showing ${orderedSdex.length} ${gName}-obtainable Pokémon in route order`;
+        document.getElementById('resultsCountLabel').textContent = `Showing ${orderedSdex.length} ${gName} entries (Sinnoh route + National Dex)`;
       } else {
         const exclList = dex.filter(p => getAvailStatus(p) !== 'avail' && matchesFilters(p));
         const groups = getExclGroupsForGame();
@@ -1588,7 +2268,7 @@
     }
 
     function openDetailModal(sdex) {
-      const p = getActiveDex().find(x => x.s === sdex);
+      const p = getPokemonByKey(sdex);
       if (!p) return;
       state.selectedSdex = sdex;
       state.previewShiny = isShinyMarked(sdex);
@@ -1598,14 +2278,17 @@
     }
 
     function renderModalContent() {
-      const p = getActiveDex().find(x => x.s === state.selectedSdex);
+      const p = getPokemonByKey(state.selectedSdex);
       if (!p) return;
+      const isNat = Boolean(p.isNat);
       const st = getStatus(p.s);
       const isShiny = isShinyMarked(p.s);
-      const availStatus = getAvailStatus(p);
-      const avail = getAvailMeta(availStatus);
+      const natMeta = isNat ? getNatBadgeMeta(p) : null;
+      const avail = isNat
+        ? (natMeta || { label: 'National Dex', cls: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300' })
+        : getAvailMeta(getAvailStatus(p));
 
-      document.getElementById('modalSdex').textContent = `#${pad3(p.s)}`;
+      document.getElementById('modalSdex').textContent = isNat ? 'National Dex' : `#${pad3(p.s)}`;
       document.getElementById('modalNdex').textContent = `Nat #${pad3(p.n)}`;
       document.getElementById('modalTitle').textContent = p.name;
 
@@ -1628,9 +2311,29 @@
       availBadge.className = `text-[10px] font-semibold px-2 py-0.5 rounded-full ${avail.cls}`;
 
       document.getElementById('modalLocation').textContent = p.loc;
-      document.getElementById('modalMethod').textContent = `Method: ${p.m}`;
+      const btText = getBacktrackReason(p);
+      document.getElementById('modalMethod').textContent = btText ? `Method: ${p.m} · ${btText}` : `Method: ${p.m}`;
       document.getElementById('modalNote').textContent = p.note || '';
       document.getElementById('modalNoteWrap').classList.toggle('hidden', !p.note);
+
+      const allLocsWrap = document.getElementById('modalAllLocsWrap');
+      const allLocsList = document.getElementById('modalAllLocsList');
+      const extras = (!p.isNat && EXTRA_LOCS[p.s]) ? EXTRA_LOCS[p.s] : [];
+      if (allLocsWrap && allLocsList && extras.length) {
+        const items = [
+          { loc: p.loc, m: p.m, bt: getBacktrackReason(p), primary: true },
+          ...extras.map(ex => ({ loc: ex.loc, m: ex.m, bt: ex.bt || null, primary: false })),
+        ];
+        allLocsList.innerHTML = items.map(it => `
+          <li class="flex items-start justify-between gap-2">
+            <span><strong class="${it.primary ? 'text-sky-600 dark:text-sky-400' : 'text-slate-700 dark:text-slate-200'}">${it.loc}</strong> · ${it.m}</span>
+            ${it.bt ? `<span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 shrink-0">${it.bt}</span>` : (it.primary ? `<span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300 shrink-0">Earliest</span>` : '')}
+          </li>
+        `).join('');
+        allLocsWrap.classList.remove('hidden');
+      } else if (allLocsWrap) {
+        allLocsWrap.classList.add('hidden');
+      }
 
       // Show Munchlax Honey Tree Calculator only for #112 Munchlax
       const calcBox = document.getElementById('munchlaxCalcBox');
@@ -1670,7 +2373,7 @@
       const prevBtn = document.getElementById('modalPrevBtn');
       const nextBtn = document.getElementById('modalNextBtn');
       if (idx > 0) {
-        const prevP = POKEDEX.find(x => x.s === order[idx - 1]);
+        const prevP = getPokemonByKey(order[idx - 1]);
         prevBtn.disabled = false;
         prevBtn.classList.remove('opacity-40', 'pointer-events-none');
         document.getElementById('modalPrevLabel').textContent = prevP ? prevP.name : 'Prev';
@@ -1680,7 +2383,7 @@
         document.getElementById('modalPrevLabel').textContent = 'Prev';
       }
       if (idx !== -1 && idx < order.length - 1) {
-        const nextP = POKEDEX.find(x => x.s === order[idx + 1]);
+        const nextP = getPokemonByKey(order[idx + 1]);
         nextBtn.disabled = false;
         nextBtn.classList.remove('opacity-40', 'pointer-events-none');
         document.getElementById('modalNextLabel').textContent = nextP ? nextP.name : 'Next';
@@ -1794,6 +2497,17 @@
         state.dexSort = e.target.value;
         render();
       });
+      document.getElementById('natDexToggleBtn').addEventListener('click', () => {
+        state.showNationalDex = !state.showNationalDex;
+        state.dexSort = state.showNationalDex ? 'ndex' : 'sdex';
+        const sortEl = document.getElementById('dexSortSelect');
+        if (sortEl) sortEl.value = state.dexSort;
+        render();
+      });
+      document.getElementById('routeAllLocsBtn').addEventListener('click', () => {
+        state.routeShowAllLocs = !state.routeShowAllLocs;
+        render();
+      });
       document.getElementById('hideExclToggleBtn').addEventListener('click', () => {
         state.hideExclusivesInDex = !state.hideExclusivesInDex;
         render();
@@ -1852,7 +2566,7 @@
         const cycleBtn = e.target.closest('[data-cycle]');
         if (cycleBtn) {
           e.stopPropagation();
-          const sdex = Number(cycleBtn.dataset.cycle);
+          const sdex = parseItemKey(cycleBtn.dataset.cycle);
           const cur = getStatus(sdex);
           const next = cur === 'unseen' ? 'seen' : cur === 'seen' ? 'caught' : 'unseen';
           setStatus(sdex, next);
@@ -1862,14 +2576,14 @@
         const shinyBtn = e.target.closest('[data-shiny]');
         if (shinyBtn) {
           e.stopPropagation();
-          const sdex = Number(shinyBtn.dataset.shiny);
+          const sdex = parseItemKey(shinyBtn.dataset.shiny);
           toggleShiny(sdex);
           render();
           return;
         }
         const card = e.target.closest('[data-sdex]');
         if (card) {
-          openDetailModal(Number(card.dataset.sdex));
+          openDetailModal(parseItemKey(card.dataset.sdex));
         }
       });
 

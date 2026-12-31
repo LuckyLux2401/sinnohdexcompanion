@@ -284,20 +284,22 @@
         </button>
       </div>
 
-      <div id="encounterSubControls" class="hidden inline-flex p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
-        <button id="subTabRouteBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
-          <span>Route Order</span>
-          <span id="routeCountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">195</span>
-        </button>
-        <button id="subTabExclBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
-          <span>Version Exclusives</span>
-          <span id="exclCountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">15</span>
-        </button>
-        <button id="subTabEventBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
-          <span>Mystery Gift</span>
-          <span id="eventCountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-300">0</span>
-        </button>
-        <button id="routeAllLocsBtn" type="button" title="Toggle between earliest location or all locations per route" class="ml-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1 whitespace-nowrap">
+      <div id="encounterSubControls" class="hidden flex flex-wrap items-center gap-2 self-start">
+        <div class="hidden sm:inline-flex p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <button id="subTabRouteBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span>Route Order</span>
+            <span id="routeCountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">195</span>
+          </button>
+          <button id="subTabExclBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span>Version Exclusives</span>
+            <span id="exclCountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">15</span>
+          </button>
+          <button id="subTabEventBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span>Mystery Gift</span>
+            <span id="eventCountBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-300">0</span>
+          </button>
+        </div>
+        <button id="routeAllLocsBtn" type="button" title="Toggle between earliest location or all locations per route" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
           <span>All Locations</span>
         </button>
@@ -319,7 +321,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <!-- Type Filter -->
           <select id="typeFilterSelect" aria-label="Filter by type" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-base sm:text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/40">
-            <option value="all">All Types (Gen 4)</option>
+            <option value="all">All Types</option>
           </select>
 
           <!-- Status Pills -->
@@ -397,11 +399,12 @@
           <div class="mt-3 flex flex-col items-center">
             <div id="modalSpriteFrame" class="relative w-32 h-32 rounded-2xl bg-white/55 dark:bg-slate-950/55 border border-white/70 dark:border-slate-700/70 flex items-center justify-center shadow-xl">
               <img id="modalSprite" src="" alt="" class="w-24 h-24 object-contain sprite-pixel sprite-float" style="filter: drop-shadow(0 3px 8px rgba(0,0,0,0.55));" />
-              <button id="modalPreviewShinyBtn" type="button" title="Preview shiny sprite" class="absolute top-2 right-2 p-1.5 rounded-lg text-xs font-semibold transition-colors bg-slate-100/90 dark:bg-slate-800/90 text-slate-400 hover:text-amber-500">
+              <button id="modalPreviewShinyBtn" type="button" title="Preview shiny sprite" aria-label="Preview shiny sprite" class="absolute -top-3 -left-3 p-1.5 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white/90 border border-white/40 shadow-md transition-colors">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
               </button>
             </div>
             <div id="modalTypes" class="flex items-center gap-1.5 mt-3"></div>
+            <div id="modalFormPicker" class="hidden flex flex-wrap items-center justify-center gap-1.5 mt-2.5"></div>
           </div>
         </div>
       </div>
@@ -439,8 +442,9 @@
               <ul id="modalAllLocsList" class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300"></ul>
             </div>
           </div>
-          <div id="modalNoteWrap" class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            <span id="modalNote"></span>
+          <div id="modalNoteWrap" class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-1.5">
+            <span id="modalNote" class="block"></span>
+            <p id="modalFormChangeNote" class="hidden text-[11px] font-medium text-sky-700 dark:text-sky-300 pt-1.5 border-t border-slate-200/60 dark:border-slate-800/80"></p>
           </div>
         </div>
 
@@ -3081,6 +3085,8 @@
       // Update sort dropdown first option label (Kanto # vs Sinnoh #)
       const sortSel = document.getElementById('dexSortSelect');
       if (sortSel && sortSel.options[0]) sortSel.options[0].textContent = GAME_META[state.game].dexLabel;
+      const typeSel = document.getElementById('typeFilterSelect');
+      if (typeSel && typeSel.options[0]) typeSel.options[0].textContent = 'All Types';
     }
 
     function switchGame(g) {
@@ -3299,7 +3305,16 @@
       document.getElementById('tabEncounterBtn').className = `px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${state.mainTab === 'encounter' ? activeMain : inactiveMain}`;
 
       document.getElementById('dexSubControls').classList.toggle('hidden', state.mainTab !== 'dex');
-      document.getElementById('encounterSubControls').classList.toggle('hidden', state.mainTab !== 'encounter');
+      const encSubEl = document.getElementById('encounterSubControls');
+      if (encSubEl) {
+        if (state.mainTab !== 'encounter') {
+          encSubEl.className = 'hidden';
+        } else if (state.encounterSubTab === 'route') {
+          encSubEl.className = 'flex flex-wrap items-center gap-2 self-start';
+        } else {
+          encSubEl.className = 'hidden sm:flex flex-wrap items-center gap-2 self-start';
+        }
+      }
 
       // Encounter sub-tabs
       const activeSub = 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm';
@@ -3327,9 +3342,9 @@
       if (allLocsBtn) {
         allLocsBtn.classList.toggle('hidden', !(state.mainTab === 'encounter' && state.encounterSubTab === 'route'));
         if (state.routeShowAllLocs) {
-          allLocsBtn.className = 'ml-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-300 dark:border-sky-700 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 transition-colors flex items-center gap-1 whitespace-nowrap';
+          allLocsBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-300 dark:border-sky-700 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 transition-colors flex items-center gap-1 whitespace-nowrap';
         } else {
-          allLocsBtn.className = 'ml-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1 whitespace-nowrap';
+          allLocsBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1 whitespace-nowrap';
         }
         allLocsBtn.querySelector('span').textContent = state.routeShowAllLocs ? 'All Locations: ON' : 'Earliest Only';
       }
@@ -3607,6 +3622,8 @@
       state.selectedLocIdx = 0;
       state.modalShowAllLocs = false;
       state.modalShowDualSlot = false;
+      const defForm = getDefaultFormForPokemon(p.n, state.game);
+      state.selectedForm = defForm ? defForm.id : null;
       renderModalContent();
       document.getElementById('detailModal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
@@ -3652,6 +3669,128 @@
     };
     // National Dex IDs whose official artwork faces left (toward the centered sprite box) -> mirrored to face right like Piplup
     const FLIP_ART_IDS = new Set([5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,29,30,31,32,33,34,37,38,41,42,43,45,46,47,48,49,51,53,54,55,56,57,58,59,60,61,63,64,66,69,70,71,72,73,74,75,76,77,78,79,80,81,83,84,85,86,87,88,90,91,93,94,95,96,97,104,105,106,107,108,109,110,111,112,113,115,116,117,118,119,121,122,123,127,128,129,130,131,133,134,135,136,137,142,144,145,146,147,148,149,151,152,153,154,156,157,158,159,160,161,162,164,165,166,167,168,170,171,172,173,175,176,177,178,179,180,181,182,184,185,186,189,191,192,193,194,195,196,197,198,199,200,202,203,206,207,208,210,211,212,214,215,216,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,239,240,241,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,282,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,301,302,303,304,305,306,309,310,311,312,313,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,333,334,335,336,339,340,341,346,347,348,349,350,351,352,353,354,355,356,357,359,363,365,367,368,369,370,371,372,373,374,375,377,380,381,382,383,384,387,388,389,390,392,395,396,397,398,399,400,401,404,405,407,408,410,411,414,417,418,419,420,421,422,423,425,426,427,428,429,430,431,432,433,434,435,438,439,441,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,458,459,461,463,464,465,468,469,470,471,472,473,474,475,476,478,480,482,483,484,485,487,488,489,490,491,492,493]);
+    // Verified alternate forms for Gen 3 & Gen 4 Pokémon (all PokéAPI sprite & official-artwork URLs verified 200 OK)
+    const POKEMON_FORMS = {
+      351: [
+        { id: '351',   label: 'Normal', t: ['Normal'] },
+        { id: '10013', label: 'Sunny',  t: ['Fire'],  flip: false },
+        { id: '10014', label: 'Rainy',  t: ['Water'], flip: false },
+        { id: '10015', label: 'Snowy',  t: ['Ice'],   flip: true },
+      ],
+      386: [
+        { id: '386',   label: 'Normal',  t: ['Psychic'] },
+        { id: '10001', label: 'Attack',  t: ['Psychic'], flip: true, defaultIn: ['firered'] },
+        { id: '10002', label: 'Defense', t: ['Psychic'], flip: false, defaultIn: ['leafgreen'] },
+        { id: '10003', label: 'Speed',   t: ['Psychic'], flip: true },
+      ],
+      412: [
+        { id: '412',       label: 'Plant', t: ['Bug'] },
+        { id: '412-sandy', label: 'Sandy', t: ['Bug'], flip: true },
+        { id: '412-trash', label: 'Trash', t: ['Bug'], flip: true },
+      ],
+      413: [
+        { id: '413',   label: 'Plant', t: ['Bug', 'Grass'] },
+        { id: '10004', label: 'Sandy', t: ['Bug', 'Ground'], flip: true },
+        { id: '10005', label: 'Trash', t: ['Bug', 'Steel'],  flip: true },
+      ],
+      421: [
+        { id: '421',          label: 'Overcast', t: ['Grass'] },
+        { id: '421-sunshine', label: 'Sunshine', t: ['Grass'], flip: true },
+      ],
+      422: [
+        { id: '422',      label: 'West Sea', t: ['Water'] },
+        { id: '422-east', label: 'East Sea', t: ['Water'], flip: true },
+      ],
+      423: [
+        { id: '423',      label: 'West Sea', t: ['Water', 'Ground'] },
+        { id: '423-east', label: 'East Sea', t: ['Water', 'Ground'], flip: true },
+      ],
+      479: [
+        { id: '479',   label: 'Normal', t: ['Electric', 'Ghost'] },
+        { id: '10008', label: 'Heat',   t: ['Electric', 'Ghost'], flip: true },
+        { id: '10009', label: 'Wash',   t: ['Electric', 'Ghost'], flip: true },
+        { id: '10010', label: 'Frost',  t: ['Electric', 'Ghost'], flip: false },
+        { id: '10011', label: 'Fan',    t: ['Electric', 'Ghost'], flip: true },
+        { id: '10012', label: 'Mow',    t: ['Electric', 'Ghost'], flip: false },
+      ],
+      487: [
+        { id: '487',   label: 'Altered', t: ['Ghost', 'Dragon'] },
+        { id: '10007', label: 'Origin',  t: ['Ghost', 'Dragon'], flip: true },
+      ],
+      492: [
+        { id: '492',   label: 'Land', t: ['Grass'] },
+        { id: '10006', label: 'Sky',  t: ['Grass', 'Flying'], flip: true },
+      ],
+      493: [
+        { id: '493',          label: 'Normal',   t: ['Normal'] },
+        { id: '493-bug',      label: 'Bug',      t: ['Bug'] },
+        { id: '493-dark',     label: 'Dark',     t: ['Dark'] },
+        { id: '493-dragon',   label: 'Dragon',   t: ['Dragon'] },
+        { id: '493-electric', label: 'Electric', t: ['Electric'] },
+        { id: '493-fighting', label: 'Fighting', t: ['Fighting'] },
+        { id: '493-fire',     label: 'Fire',     t: ['Fire'] },
+        { id: '493-flying',   label: 'Flying',   t: ['Flying'] },
+        { id: '493-ghost',    label: 'Ghost',    t: ['Ghost'] },
+        { id: '493-grass',    label: 'Grass',    t: ['Grass'] },
+        { id: '493-ground',   label: 'Ground',   t: ['Ground'] },
+        { id: '493-ice',      label: 'Ice',      t: ['Ice'] },
+        { id: '493-poison',   label: 'Poison',   t: ['Poison'] },
+        { id: '493-psychic',  label: 'Psychic',  t: ['Psychic'] },
+        { id: '493-rock',     label: 'Rock',     t: ['Rock'] },
+        { id: '493-steel',    label: 'Steel',    t: ['Steel'] },
+        { id: '493-water',    label: 'Water',    t: ['Water'] },
+      ],
+    };
+    // Out-of-battle / permanent form-change instructions ONLY (excludes battle-only & unchangeable forms)
+    const FORM_CHANGE_BLURBS = {
+      386: {
+        gen3: 'Game-locked forms: Normal (Ruby/Sapphire), Attack (FireRed), Defense (LeafGreen), Speed (Emerald).',
+        gen4: 'All 4 forms available in Diamond, Pearl & Platinum. Touch the four meteorites in Veilstone City to switch forms out of battle.',
+      },
+      412: {
+        gen4: 'All 3 cloaks available in D/P/Pt. Changes after battle based on terrain — tall grass/field (Plant), cave/sand/beach (Sandy), or building (Trash).',
+      },
+      479: {
+        platinum: 'All 6 forms available in Platinum only (Heat, Wash, Frost, Fan, Mow). Use the Secret Key (Mystery Gift) in Team Galactic Eterna Building and inspect the 5 appliances.',
+        gen4: 'Normal Form only in Diamond & Pearl. Heat, Wash, Frost, Fan, and Mow Forms require Platinum (Secret Key event).',
+      },
+      487: {
+        platinum: 'Both forms available in Platinum. Give Giratina the Griseous Orb (Distortion World) to switch to Origin Forme out of battle.',
+        gen4: 'Altered Forme only in Diamond & Pearl. Origin Forme requires Platinum (Griseous Orb).',
+      },
+      492: {
+        platinum: 'Both forms available in Platinum. Use the Gracidea flower (Floaroma Town NPC with fateful-encounter Shaymin) during the daytime; reverts at night or in a PC box.',
+        gen4: 'Land Forme only in Diamond & Pearl. Sky Forme requires Platinum (Gracidea flower).',
+      },
+      493: {
+        gen4: 'All 17 forms available in D/P/Pt. Hold any of the 16 Plates (Flame, Splash, Zap, Meadow, Icicle, Fist, Toxic, Earth, Sky, Mind, Insect, Stone, Spooky, Draco, Dread, or Iron Plate) to change type out of battle.',
+      },
+    };
+    function getFormChangeBlurb(natId, game) {
+      const entry = FORM_CHANGE_BLURBS[natId];
+      if (!entry) return null;
+      const g = game || state.game;
+      if (Object.prototype.hasOwnProperty.call(entry, g)) return entry[g];
+      if (g === 'firered' || g === 'leafgreen') return entry.gen3 || null;
+      return entry.gen4 || null;
+    }
+    function getDefaultFormForPokemon(natId, game) {
+      const forms = POKEMON_FORMS[natId];
+      if (!forms || !forms.length) return null;
+      const g = game || state.game;
+      const gameDefault = forms.find(f => Array.isArray(f.defaultIn) && f.defaultIn.includes(g));
+      return gameDefault || forms[0];
+    }
+    function getFormSpriteUrl(formId, shiny) {
+      const base = GAME_META[state.game].spriteBase;
+      return shiny ? `${base}/shiny/${formId}.png` : `${base}/${formId}.png`;
+    }
+    function getFormArtUrl(formId, shiny) {
+      return shiny
+        ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/${formId}.png`
+        : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${formId}.png`;
+    }
+
     function getFossilInfoForGame(natId, game) {
       const f = FOSSIL_INFO[natId];
       if (!f) return null;
@@ -3675,19 +3814,31 @@
       document.getElementById('modalNdex').textContent = `Nat #${pad3(p.n)}`;
       document.getElementById('modalTitle').textContent = p.name;
 
-      const spriteSrc = getSpriteUrl(p.n, state.previewShiny);
+      const availForms = POKEMON_FORMS[p.n] || null;
+      const activeForm = availForms
+        ? (availForms.find(f => f.id === state.selectedForm) || getDefaultFormForPokemon(p.n, state.game))
+        : null;
+      const displayTypes = (activeForm && Array.isArray(activeForm.t) && activeForm.t.length) ? activeForm.t : p.t;
+      const displayId = activeForm ? activeForm.id : String(p.n);
+      const shouldFlipArt = activeForm && typeof activeForm.flip === 'boolean'
+        ? activeForm.flip
+        : FLIP_ART_IDS.has(p.n);
+
+      const spriteSrc = activeForm ? getFormSpriteUrl(displayId, state.previewShiny) : getSpriteUrl(p.n, state.previewShiny);
+      const ptFallbackSprite = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/platinum/${state.previewShiny ? 'shiny/' : ''}${displayId}.png`;
       const spriteEl = document.getElementById('modalSprite');
       spriteEl.src = spriteSrc;
-      spriteEl.alt = p.name;
-      spriteEl.onerror = () => { spriteEl.onerror = null; spriteEl.src = FALLBACK_SVG; };
+      spriteEl.alt = activeForm ? `${p.name} (${activeForm.label})` : p.name;
+      spriteEl.onerror = () => {
+        spriteEl.onerror = () => { spriteEl.onerror = null; spriteEl.src = FALLBACK_SVG; };
+        spriteEl.src = ptFallbackSprite;
+      };
 
-      // High-res translucent Pokémon official-artwork backdrop (switches to shiny cleanly)
+      // High-res translucent Pokémon official-artwork backdrop (switches to shiny & form cleanly)
       const bgSprite = document.getElementById('modalBackdropSprite');
       if (bgSprite) {
-        bgSprite.style.transform = FLIP_ART_IDS.has(p.n) ? 'scaleX(-1) translateZ(0)' : 'translateZ(0)';
-        const artUrl = state.previewShiny
-          ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/${p.n}.png`
-          : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.n}.png`;
+        bgSprite.style.transform = shouldFlipArt ? 'scaleX(-1) translateZ(0)' : 'translateZ(0)';
+        const artUrl = getFormArtUrl(displayId, state.previewShiny);
         bgSprite.style.opacity = '';
         bgSprite.onerror = () => {
           bgSprite.onerror = () => { bgSprite.style.opacity = '0'; };
@@ -3695,8 +3846,8 @@
         };
         bgSprite.src = artUrl;
       }
-      const primaryRgb = TYPE_GLOW_RGB[p.t[0]] || '148, 163, 184';
-      const secondaryRgb = TYPE_GLOW_RGB[p.t[1]] || primaryRgb;
+      const primaryRgb = TYPE_GLOW_RGB[displayTypes[0]] || '148, 163, 184';
+      const secondaryRgb = TYPE_GLOW_RGB[displayTypes[1]] || primaryRgb;
       const heroAura = document.getElementById('modalHeroAura');
       if (heroAura) {
         heroAura.style.background = `radial-gradient(ellipse 88% 92% at 14% 12%, rgba(${primaryRgb}, 0.80) 0%, rgba(${primaryRgb}, 0.56) 48%, rgba(${secondaryRgb}, 0.48) 100%), linear-gradient(135deg, rgba(${primaryRgb}, 0.72) 0%, rgba(${secondaryRgb}, 0.58) 100%)`;
@@ -3713,12 +3864,65 @@
 
       const prevShinyBtn = document.getElementById('modalPreviewShinyBtn');
       prevShinyBtn.className = state.previewShiny
-        ? 'absolute top-2 right-2 p-1.5 rounded-lg text-xs font-semibold transition-colors bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300'
-        : 'absolute top-2 right-2 p-1.5 rounded-lg text-xs font-semibold transition-colors bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-amber-500';
+        ? 'absolute -top-3 -left-3 p-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 border border-white/70 shadow-md transition-colors'
+        : 'absolute -top-3 -left-3 p-1.5 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white/90 border border-white/40 shadow-md transition-colors';
 
-      document.getElementById('modalTypes').innerHTML = p.t.map(tp =>
+      document.getElementById('modalTypes').innerHTML = displayTypes.map(tp =>
         `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${TYPE_COLORS[tp]}">${tp}</span>`
       ).join('');
+
+      const formPicker = document.getElementById('modalFormPicker');
+      if (formPicker) {
+        if (availForms && availForms.length > 6) {
+          formPicker.classList.remove('hidden');
+          const opts = availForms.map(f => {
+            const sel = activeForm && f.id === activeForm.id ? ' selected' : '';
+            return `<option value="${f.id}"${sel} class="bg-slate-900 text-white">${f.label} Form</option>`;
+          }).join('');
+          formPicker.innerHTML = `
+            <select id="modalFormSelect" aria-label="Select form" class="px-3 py-1.5 rounded-full text-xs font-bold bg-black/35 text-white border border-white/40 focus:outline-none focus:ring-2 focus:ring-white/60 shadow-sm cursor-pointer">
+              ${opts}
+            </select>`;
+          const selEl = document.getElementById('modalFormSelect');
+          if (selEl) {
+            selEl.addEventListener('change', (e) => {
+              state.selectedForm = e.target.value;
+              renderModalContent();
+            });
+          }
+        } else if (availForms && availForms.length > 1) {
+          formPicker.classList.remove('hidden');
+          formPicker.innerHTML = availForms.map(f => {
+            const isAct = activeForm && f.id === activeForm.id;
+            const cls = isAct
+              ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-slate-900 shadow-sm transition-all'
+              : 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/25 text-white/90 hover:bg-black/40 transition-all';
+            return `<button type="button" data-form-id="${f.id}" class="${cls}">${f.label}</button>`;
+          }).join('');
+          formPicker.querySelectorAll('[data-form-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.selectedForm = btn.dataset.formId;
+              renderModalContent();
+            });
+          });
+        } else {
+          formPicker.classList.add('hidden');
+          formPicker.innerHTML = '';
+        }
+      }
+
+      const formChangeNoteEl = document.getElementById('modalFormChangeNote');
+      if (formChangeNoteEl) {
+        const blurb = getFormChangeBlurb(p.n, state.game);
+        if (blurb) {
+          formChangeNoteEl.textContent = blurb;
+          formChangeNoteEl.classList.remove('hidden');
+          document.getElementById('modalNoteWrap')?.classList.remove('hidden');
+        } else {
+          formChangeNoteEl.textContent = '';
+          formChangeNoteEl.classList.add('hidden');
+        }
+      }
 
       const availBadge = document.getElementById('modalAvailBadge');
       availBadge.textContent = avail.label;

@@ -764,23 +764,23 @@
       },
     ];
     const GAME_META = {
-      firered:   { name: 'FireRed',   gen: 'gen3', maxDex: 151, dexLabel: 'Kanto #',  subtitle: 'Kanto Regional Companion · 151 Entries',  spriteBase: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/firered-leafgreen',
+      firered:   { name: 'FireRed',   gen: 'gen3', regionLabel: 'Kanto',  maxDex: 151, natMax: 386, dexLabel: 'Kanto #',  subtitle: 'Kanto Regional Companion · 151 Entries',  spriteBase: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/firered-leafgreen',
                    activeCls: 'bg-red-600 text-white shadow-sm ring-1 ring-red-400/60',
                    inactiveCls: 'text-red-700/85 dark:text-red-400/85 hover:bg-red-500/15 hover:text-red-800 dark:hover:text-red-300',
                    dotCls: 'bg-red-500', activeDotCls: 'bg-white', ballColor: '#ef4444', ballRing: '#fca5a5' },
-      leafgreen: { name: 'LeafGreen', gen: 'gen3', maxDex: 151, dexLabel: 'Kanto #',  subtitle: 'Kanto Regional Companion · 151 Entries',  spriteBase: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/firered-leafgreen',
+      leafgreen: { name: 'LeafGreen', gen: 'gen3', regionLabel: 'Kanto',  maxDex: 151, natMax: 386, dexLabel: 'Kanto #',  subtitle: 'Kanto Regional Companion · 151 Entries',  spriteBase: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/firered-leafgreen',
                    activeCls: 'bg-emerald-600 text-white shadow-sm ring-1 ring-emerald-400/60',
                    inactiveCls: 'text-emerald-700/85 dark:text-emerald-400/85 hover:bg-emerald-500/15 hover:text-emerald-800 dark:hover:text-emerald-300',
                    dotCls: 'bg-emerald-500', activeDotCls: 'bg-white', ballColor: '#10b981', ballRing: '#6ee7b7' },
-      platinum:  { name: 'Platinum',  gen: 'gen4', maxDex: 210, dexLabel: 'Sinnoh #', subtitle: 'Sinnoh Regional Companion · 210 Entries', spriteBase: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/platinum',
+      platinum:  { name: 'Platinum',  gen: 'gen4', regionLabel: 'Sinnoh', maxDex: 210, natMax: 493, dexLabel: 'Sinnoh #', subtitle: 'Sinnoh Regional Companion · 210 Entries', spriteBase: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/platinum',
                    activeCls: 'bg-slate-600 text-white dark:bg-slate-200 dark:text-slate-900 shadow-sm ring-1 ring-slate-400/60 dark:ring-white/60',
                    inactiveCls: 'text-slate-600 dark:text-slate-300/85 hover:bg-slate-500/15 hover:text-slate-900 dark:hover:text-white',
                    dotCls: 'bg-slate-400 dark:bg-slate-300', activeDotCls: 'bg-white dark:bg-slate-900', ballColor: '#cbd5e1', ballRing: '#94a3b8' },
-      diamond:   { name: 'Diamond',   gen: 'gen4', maxDex: 151, dexLabel: 'Sinnoh #', subtitle: 'Sinnoh Regional Companion · 151 Entries', spriteBase: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/diamond-pearl',
+      diamond:   { name: 'Diamond',   gen: 'gen4', regionLabel: 'Sinnoh', maxDex: 151, natMax: 493, dexLabel: 'Sinnoh #', subtitle: 'Sinnoh Regional Companion · 151 Entries', spriteBase: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/diamond-pearl',
                    activeCls: 'bg-sky-600 text-white shadow-sm ring-1 ring-sky-400/60',
                    inactiveCls: 'text-sky-700/85 dark:text-sky-400/85 hover:bg-sky-500/15 hover:text-sky-800 dark:hover:text-sky-300',
                    dotCls: 'bg-sky-500', activeDotCls: 'bg-white', ballColor: '#0ea5e9', ballRing: '#7dd3fc' },
-      pearl:     { name: 'Pearl',     gen: 'gen4', maxDex: 151, dexLabel: 'Sinnoh #', subtitle: 'Sinnoh Regional Companion · 151 Entries', spriteBase: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/diamond-pearl',
+      pearl:     { name: 'Pearl',     gen: 'gen4', regionLabel: 'Sinnoh', maxDex: 151, natMax: 493, dexLabel: 'Sinnoh #', subtitle: 'Sinnoh Regional Companion · 151 Entries', spriteBase: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/diamond-pearl',
                    activeCls: 'bg-pink-600 text-white shadow-sm ring-1 ring-pink-400/60',
                    inactiveCls: 'text-pink-700/85 dark:text-pink-400/85 hover:bg-pink-500/15 hover:text-pink-800 dark:hover:text-pink-300',
                    dotCls: 'bg-pink-500', activeDotCls: 'bg-white', ballColor: '#ec4899', ballRing: '#f9a8d4' },
@@ -2025,13 +2025,75 @@
       return POKEDEX.filter(p => p.s <= max);
     }
 
+    let _speciesCatalogCache = null;
+    function getSpeciesCatalog() {
+      if (_speciesCatalogCache) return _speciesCatalogCache;
+      const map = new Map();
+      for (const p of [...FRLG_DEX, ...POKEDEX, ...BONUS_NAT_DEX]) {
+        if (p && p.n != null && !map.has(p.n)) {
+          map.set(p.n, p);
+        }
+      }
+      _speciesCatalogCache = map;
+      return map;
+    }
+
     function getActiveNatDex() {
-      if (isGen3()) return [];
-      const max = GAME_META[state.game].maxDex;
+      const meta = GAME_META[state.game];
+      const max = meta.maxDex;
+      const natMax = meta.natMax || 493;
+      const regionalNatSet = new Set(getActiveDex().map(p => p.n));
+
+      if (meta.gen === 'gen3') {
+        const catalog = getSpeciesCatalog();
+        const eventMap = new Map(getMysteryGiftEvents().map(ev => [ev.n, ev]));
+        const out = [];
+        for (let n = 1; n <= natMax; n++) {
+          if (regionalNatSet.has(n)) continue;
+          const base = catalog.get(n);
+          if (!base) continue;
+          const ev = eventMap.get(n);
+          const rows = (typeof getRealEncounters === 'function') ? getRealEncounters(n, state.game) : [];
+          let loc = `Trade / Transfer (R/S/E)`;
+          let m = 'Transfer Only';
+          let note = `Not wild in ${meta.name}. Trade from Ruby, Sapphire, Emerald, or the opposite version.`;
+          let unobt = true;
+          let cat = (n === 249 || n === 250 || n === 251 || n >= 377 || (n >= 243 && n <= 245)) ? 'leg' : undefined;
+          if (ev) {
+            loc = ev.title || 'Mystery Gift Event';
+            m = 'Event Only';
+            note = ev.desc || '';
+            unobt = true;
+            cat = 'leg';
+          } else if (rows.length > 0) {
+            loc = rows[0].loc || 'Sevii Islands';
+            m = rows[0].m || 'Wild Grass';
+            const uniqLocs = [...new Set(rows.map(r => r.loc).filter(Boolean))];
+            note = `Obtainable in ${meta.name}: ${uniqLocs.slice(0, 4).join(', ')}${uniqLocs.length > 4 ? ` (+${uniqLocs.length - 4} more)` : ''}.`;
+            unobt = false;
+          }
+          out.push({
+            s: 'n' + n,
+            n,
+            isNat: true,
+            name: base.name,
+            t: Array.isArray(base.t) ? base.t : [],
+            loc,
+            m,
+            note,
+            unobt,
+            cat,
+          });
+        }
+        return out;
+      }
+
       const dpExtras = state.game === 'platinum'
         ? []
-        : POKEDEX.filter(p => p.s > max && p.n !== 487).map(p => ({ ...p, isNat: true, natFromPt: true }));
+        : POKEDEX.filter(p => p.s > max && p.n !== 487 && !regionalNatSet.has(p.n)).map(p => ({ ...p, isNat: true, natFromPt: true }));
       const bonus = BONUS_NAT_DEX.filter(b => {
+        if (b.n > natMax) return false;
+        if (regionalNatSet.has(b.n)) return false;
         if (b.g === 'dp' && b.n === 487 && state.game === 'platinum') return false;
         return true;
       });
@@ -2045,15 +2107,33 @@
     }
 
     function getPokemonByKey(key) {
-      if (isGen3()) return FRLG_DEX.find(x => x.s === key) || null;
+      if (key == null) return null;
+      const dexMatch = getActiveDex().find(x => x.s === key);
+      if (dexMatch) return dexMatch;
+      const natMatch = getActiveNatDex().find(x => x.s === key);
+      if (natMatch) return natMatch;
       if (typeof key === 'string' && key.startsWith('n')) {
-        return BONUS_NAT_DEX.find(x => x.s === key) || null;
+        const b = BONUS_NAT_DEX.find(x => x.s === key);
+        if (b) return b;
+        const nid = Number(key.slice(1));
+        const base = Number.isFinite(nid) ? getSpeciesCatalog().get(nid) : null;
+        if (base) return { ...base, s: key, isNat: true };
       }
-      return POKEDEX.find(x => x.s === key) || null;
+      return POKEDEX.find(x => x.s === key) || FRLG_DEX.find(x => x.s === key) || null;
+    }
+
+    function getPokemonByNatId(natId) {
+      const n = Number(natId);
+      if (!Number.isFinite(n)) return null;
+      return getActiveDex().find(x => x.n === n)
+        || getActiveNatDex().find(x => x.n === n)
+        || getSpeciesCatalog().get(n)
+        || null;
     }
 
     function getNatBadgeMeta(p) {
-      if (p.unobt) return { label: 'Unobtainable · ' + (p.m.includes('Event') ? 'Event' : 'Transfer'), cls: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200' };
+      const mStr = String(p.m || '');
+      if (p.unobt) return { label: 'Unobtainable · ' + (mStr.includes('Event') ? 'Event' : 'Transfer'), cls: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200' };
       if (p.g === 'pt') return { label: 'Pt Only', cls: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' };
       if (p.g === 'dp') return { label: 'DP Only', cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200' };
       if (p.natFromPt) return { label: 'Pt Sinnoh / DP Nat', cls: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300' };
@@ -3007,12 +3087,6 @@
       if (!GAME_META[g]) return;
       state.game = g;
       state.lastGameByGen[GAME_META[g].gen] = g;
-      if (isGen3()) {
-        state.showNationalDex = false;
-        state.dexSort = 'sdex';
-        const sortEl = document.getElementById('dexSortSelect');
-        if (sortEl) sortEl.value = 'sdex';
-      }
       saveState();
       renderGameSwitcher();
       updateProgressUI();
@@ -3021,8 +3095,9 @@
     }
 
     function updateProgressUI() {
+      const meta = GAME_META[state.game];
       const dex = getActiveDex();
-      const useNat = !isGen3() && Boolean(state.showNationalDex);
+      const useNat = Boolean(state.showNationalDex) && (meta.natMax > meta.maxDex);
       const pool = useNat ? [...dex, ...getActiveNatDex()] : dex;
       const seenNat = new Set();
       let total = 0, caught = 0, seen = 0;
@@ -3052,31 +3127,54 @@
       document.getElementById('mobileProgressText').textContent = `${caught} caught · ${seen}/${total} seen`;
     }
 
-    function matchesFilters(p) {
-      if (state.typeFilter !== 'all' && !p.t.includes(state.typeFilter)) return false;
+    function matchesFilters(p, extraText = '') {
+      if (!p) return false;
+      const types = Array.isArray(p.t) ? p.t : [];
+      if (state.typeFilter !== 'all' && !types.includes(state.typeFilter)) return false;
 
-      const st = getStatus(p.s);
+      const key = p.s;
+      const st = key != null ? getStatus(key) : 'unseen';
       if (state.statusFilter === 'unseen' && st !== 'unseen') return false;
       if (state.statusFilter === 'seen' && st !== 'seen') return false;
       if (state.statusFilter === 'caught' && st !== 'caught') return false;
-      if (state.statusFilter === 'shiny' && !isShinyMarked(p.s)) return false;
+      if (state.statusFilter === 'shiny' && !(key != null && isShinyMarked(key))) return false;
 
-      if (state.search.trim()) {
-        const q = state.search.trim().toLowerCase();
+      const rawQ = (state.search || '').trim().toLowerCase();
+      if (rawQ) {
         const sStr = typeof p.s === 'number' ? pad3(p.s) : '';
-        const sMatch = p.name.toLowerCase().includes(q)
-          || (sStr && (sStr.includes(q) || String(p.s) === q || ('#' + sStr).includes(q)))
-          || pad3(p.n).includes(q)
-          || String(p.n) === q
-          || ('#' + pad3(p.n)).includes(q)
-          || ('nat #' + pad3(p.n)).includes(q)
-          || (p.isNat && 'national'.includes(q))
-          || (p.unobt && ('unobtainable'.includes(q) || 'transfer'.includes(q) || 'pal park'.includes(q)))
-          || p.loc.toLowerCase().includes(q)
-          || p.m.toLowerCase().includes(q)
-          || (p.note && p.note.toLowerCase().includes(q))
-          || p.t.some(tp => tp.toLowerCase().includes(q));
-        if (!sMatch) return false;
+        const nNum = p.n != null ? String(p.n) : '';
+        const nPad = p.n != null ? pad3(p.n) : '';
+        const haystack = [
+          String(p.name || ''),
+          sStr,
+          typeof p.s === 'number' ? '#' + sStr : '',
+          typeof p.s === 'number' ? '#' + String(p.s) : '',
+          nNum,
+          nPad,
+          nPad ? '#' + nPad : '',
+          nNum ? '#' + nNum : '',
+          nPad ? 'nat#' + nPad : '',
+          nPad ? 'nat #' + nPad : '',
+          p.isNat ? 'national nat' : '',
+          p.unobt ? 'unobtainable transfer pal park event' : '',
+          String(p.loc || ''),
+          String(p.m || ''),
+          String(p.note || ''),
+          types.join(' '),
+          String(extraText || ''),
+        ].join(' ').toLowerCase();
+
+        const tokens = rawQ.split(/\s+/).filter(Boolean);
+        const allMatch = tokens.every(tok => {
+          const clean = tok.replace(/^#/, '');
+          if (clean && /^\d+$/.test(clean)) {
+            const numVal = String(parseInt(clean, 10));
+            return (sStr && (sStr.includes(clean) || String(p.s) === numVal))
+              || (nPad && (nPad.includes(clean) || nNum === numVal));
+          }
+          return haystack.includes(tok);
+        });
+        if (!allMatch) return false;
       }
       return true;
     }
@@ -3211,10 +3309,14 @@
       const evSubBtn = document.getElementById('subTabEventBtn');
       if (evSubBtn) evSubBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${state.encounterSubTab === 'events' ? activeSub : inactiveSub}`;
 
-      // Hide exclusives button
+      // National Dex toggle (global for every game with NatDex > Regional Dex)
       const natBtn = document.getElementById('natDexToggleBtn');
       if (natBtn) {
-        natBtn.classList.toggle('hidden', isGen3());
+        const metaCur = GAME_META[state.game];
+        const hasNatDex = metaCur.natMax > metaCur.maxDex;
+        natBtn.classList.toggle('hidden', !hasNatDex);
+        const natSpan = natBtn.querySelector('span');
+        if (natSpan) natSpan.textContent = `National Dex (${metaCur.natMax})`;
         if (state.showNationalDex) {
           natBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-violet-300 dark:border-violet-700 bg-violet-50 dark:bg-violet-900/40 text-violet-800 dark:text-violet-200 transition-colors';
         } else {
@@ -3305,12 +3407,13 @@
           return matchesFilters(b);
         }).sort((a, b) => a.n - b.n) : [];
 
+        const metaDex = GAME_META[state.game];
         if (state.showNationalDex && state.dexSort === 'ndex') {
-          // Full unified National Dex order #001 -> #493
+          // Full unified National Dex order #001 -> natMax
           const unified = [...list, ...rawNat].sort((a, b) => a.n - b.n);
           orderedSdex = unified.map(x => x.s);
           html = unified.length ? renderGridOrList(unified, true) : '';
-          document.getElementById('resultsCountLabel').textContent = `Showing ${unified.length} Pokémon in National Dex order (493 total)`;
+          document.getElementById('resultsCountLabel').textContent = `Showing ${unified.length} Pokémon in National Dex order (${metaDex.natMax} total)`;
         } else {
           orderedSdex = list.map(p => p.s);
           let dexHtml = list.length ? renderGridOrList(list, false) : '';
@@ -3318,15 +3421,18 @@
             orderedSdex.push(...rawNat.map(b => b.s));
             const caughtNat = rawNat.filter(b => getStatus(b.s) === 'caught').length;
             const unobtCount = rawNat.filter(b => b.unobt).length;
+            const transferHint = metaDex.gen === 'gen3'
+              ? 'require trade/transfer from Ruby, Sapphire, Emerald, or past events.'
+              : 'require Pal Park, HGSS trade, or past events.';
             dexHtml += `
               <section class="mt-9 mb-4 pt-5 border-t border-dashed border-slate-300 dark:border-slate-700/80">
                 <div class="flex items-baseline justify-between gap-2 mb-3 flex-wrap">
                   <div>
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300">National Dex</span>
-                      <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Outside Sinnoh Dex (Ordered by National #)</h2>
+                      <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Outside ${metaDex.regionLabel} Dex (Ordered by National #)</h2>
                     </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Separate from the ${GAME_META[state.game].maxDex} Sinnoh Dex count.${unobtCount ? ` ${unobtCount} marked Unobtainable require Pal Park, HGSS trade, or past events.` : ''}</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Separate from the ${metaDex.maxDex} ${metaDex.regionLabel} Dex count.${unobtCount ? ` ${unobtCount} marked Unobtainable ${transferHint}` : ''}</p>
                   </div>
                   <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">${caughtNat}/${rawNat.length} caught</span>
                 </div>
@@ -3335,7 +3441,7 @@
             `;
           }
           html = dexHtml;
-          document.getElementById('resultsCountLabel').textContent = `Showing ${list.length} Sinnoh Dex${rawNat.length ? ` + ${rawNat.length} National Dex` : ''} Pokémon`;
+          document.getElementById('resultsCountLabel').textContent = `Showing ${list.length} ${metaDex.regionLabel} Dex${rawNat.length ? ` + ${rawNat.length} National Dex` : ''} Pokémon`;
         }
       } else if (state.encounterSubTab === 'route') {
         const routeList = dex.filter(p => getAvailStatus(p) === 'avail' && matchesFilters(p));
@@ -3400,7 +3506,7 @@
                     <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300">Bonus · National Dex</span>
                     <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Post-Game, Swarms, Dual-Slot &amp; Mythicals</h2>
                   </div>
-                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">All obtainable National Dex Pokémon across Diamond, Pearl &amp; Platinum (Legendaries &amp; Mythicals first). Unobtainable transfer-only species are in Pokédex Order → National Dex.</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${GAME_META[state.game].gen === 'gen3' ? 'Obtainable post-game National Dex Pokémon in ' + gName + ' (Sevii Islands & Legendaries).' : 'All obtainable National Dex Pokémon across Diamond, Pearl &amp; Platinum (Legendaries &amp; Mythicals first).'} Unobtainable transfer-only species are in Pokédex Order → National Dex.</p>
                 </div>
                 <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">${caughtNat}/${natRouteList.length} caught</span>
               </div>
@@ -3409,19 +3515,24 @@
           `);
         }
         html = sections.join('');
-        document.getElementById('resultsCountLabel').textContent = `Showing ${orderedSdex.length} ${gName} entries (Sinnoh route + National Dex)`;
+        document.getElementById('resultsCountLabel').textContent = `Showing ${orderedSdex.length} ${gName} entries (${GAME_META[state.game].regionLabel} route + National Dex)`;
       } else if (state.encounterSubTab === 'events') {
         const events = getMysteryGiftEvents();
-        const q = state.search.trim().toLowerCase();
-        const filtered = events.filter(ev => !q || ev.name.toLowerCase().includes(q) || ev.title.toLowerCase().includes(q) || ev.desc.toLowerCase().includes(q) || ev.badge.toLowerCase().includes(q));
+        const filtered = events
+          .map(ev => ({ ev, dexMatch: getPokemonByNatId(ev.n) }))
+          .filter(({ ev, dexMatch }) => {
+            const pObj = dexMatch || { s: 'n' + ev.n, n: ev.n, name: ev.name, t: [], loc: ev.title, m: ev.method, note: ev.desc, isNat: true };
+            const extra = [ev.title, ev.method, ev.badge, ev.desc, ev.shiny ? 'shiny' : '', 'mystery gift event'].join(' ');
+            return matchesFilters(pObj, extra);
+          });
         const unlockTip = isGen3()
           ? 'In FireRed/LeafGreen, Mystery Gift is unlocked via the questionnaire in any Poké Mart (LINK TOGETHER WITH ALL).'
           : 'In Diamond/Pearl/Platinum, unlock Mystery Gift on the 3rd floor of Jubilife TV (talk to the producer: EVERYONE HAPPY / WI-FI CONNECTION).';
-        const cards = filtered.map(ev => {
+        const cards = filtered.map(({ ev, dexMatch }) => {
           const spriteUrl = getSpriteUrl(ev.n, Boolean(ev.shiny));
-          const dexMatch = dex.find(x => x.n === ev.n) || getActiveNatDex().find(x => x.n === ev.n);
-          const sdexAttr = dexMatch ? `data-sdex="${dexMatch.s}"` : '';
-          const clickCls = dexMatch ? 'cursor-pointer hover:border-violet-400/60 dark:hover:border-violet-500/60 hover:shadow-md' : '';
+          const modalKey = dexMatch ? dexMatch.s : ('n' + ev.n);
+          const sdexAttr = `data-sdex="${modalKey}"`;
+          const clickCls = 'cursor-pointer hover:border-violet-400/60 dark:hover:border-violet-500/60 hover:shadow-md';
           return `
             <div ${sdexAttr} class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm transition-all ${clickCls}">
               <div class="w-16 h-16 rounded-xl bg-violet-500/10 dark:bg-violet-500/15 border border-violet-500/20 flex items-center justify-center shrink-0">
@@ -3450,10 +3561,7 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${cards}</div>
           </section>`;
-        orderedSdex = filtered.map(ev => {
-          const dm = dex.find(x => x.n === ev.n) || getActiveNatDex().find(x => x.n === ev.n);
-          return dm ? dm.s : null;
-        }).filter(v => v !== null);
+        orderedSdex = filtered.map(({ ev, dexMatch }) => dexMatch ? dexMatch.s : ('n' + ev.n));
         document.getElementById('resultsCountLabel').textContent = `Showing ${filtered.length} historical ${gName} event Pokémon`;
       } else {
         const exclList = dex.filter(p => { const av = getAvailStatus(p); return av !== 'avail' && av !== 'event' && matchesFilters(p); });

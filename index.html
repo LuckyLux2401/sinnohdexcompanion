@@ -455,7 +455,7 @@
         <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
           Scans your Gen 3 (<code class="text-[10px]">.sav</code>) or Gen 4 (<code class="text-[10px]">.sav</code> / <code class="text-[10px]">.dsv</code>) save directly in your browser and imports Caught &amp; Seen progress.
         </p>
-        <input id="saveFileInput" type="file" accept=".sav,.dsv,.srm,.bin" class="hidden" />
+        <input id="saveFileInput" type="file" class="hidden" />
         <button id="triggerSaveImportBtn" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors flex items-center justify-center gap-1.5">
           <i data-lucide="upload" class="w-3.5 h-3.5"></i>
           <span>Choose Save File (.sav / .dsv)</span>
@@ -2046,6 +2046,144 @@
       return c;
     }
 
+    // Growth block position in the 4 shuffled substructures for a given perm index (0..23)
+    // Order: GAEM=0, GAME=1, GEAM=2, GEMA=3, GMAE=4, GMEA=5, AGEM=6, AGME=7, AEGM=8, AEMG=9, AMGE=10, AMEG=11,
+    //        EGAM=12, EGMA=13, EAGM=14, EAMG=15, EMGA=16, EMAG=17, MGAE=18, MGEA=19, MAGE=20, MAEG=21, MEGA=22, MEAG=23
+    const GROWTH_BLOCK_POS = [0,0,0,0,0,0, 1,1,2,3,2,3, 1,1,2,3,2,3, 1,1,2,3,2,3];
+
+    function isShinyPid(pid, otTid, otSid) {
+      return (((otTid ^ otSid ^ (pid & 0xFFFF) ^ (pid >>> 16)) & 0xFFFF) < 8);
+    }
+
+    function checkGen3PkmShiny(buf, off) {
+      if (off + 80 > buf.length) return 0;
+      const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+      const pid = dv.getUint32(off + 0x00, true);
+      const otid = dv.getUint32(off + 0x04, true);
+      const storedChk = dv.getUint16(off + 0x1C, true);
+      if (pid === 0 && otid === 0) return 0;
+      const key = (pid ^ otid) >>> 0;
+      // Decrypt 12 u32 words (48 bytes) starting at +0x20
+      const dec = new Uint8Array(48);
+      const decDv = new DataView(dec.buffer);
+      let sum = 0;
+      for (let i = 0; i < 12; i++) {
+        const w = (dv.getUint32(off + 0x20 + i * 4, true) ^ key) >>> 0;
+        decDv.setUint32(i * 4, w, true);
+        sum = (sum + (w & 0xFFFF) + (w >>> 16)) & 0xFFFF;
+      }
+      if (sum !== storedChk) return 0;
+      const gPos = GROWTH_BLOCK_POS[pid % 24];
+      const species = decDv.getUint16(gPos * 12, true);
+      if (species < 1 || species > 151) return 0;
+      const otTid = otid & 0xFFFF;
+      const otSid = otid >>> 16;
+      return isShinyPid(pid, otTid, otSid) ? species : 0;
+    }
+
+    function scanGen3Shinies(buf, sections) {
+      const shinies = new Set();
+      // Party (Section 1)
+      if (sections[1] !== undefined) {
+        const sec1 = sections[1];
+        const count = Math.min(6, buf[sec1 + 0x0034]);
+        for (let i = 0; i < count; i++) {
+          const sp = checkGen3PkmShiny(buf, sec1 + 0x0038 + i * 100);
+          if (sp) shinies.add(sp);
+        }
+      }
+      // PC Boxes (Sections 5..13 concatenated)
+      let hasAllPc = true;
+      for (let id = 5; id <= 13; id++) {
+        if (sections[id] === undefined) { hasAllPc = false; break; }
+      }
+      if (hasAllPc) {
+        const pcBuf = new Uint8Array(33744);
+        let pos = 0;
+        for (let id = 5; id <= 13; id++) {
+          const len = (id === 13) ? 2000 : 3968;
+          pcBuf.set(buf.subarray(sections[id], sections[id] + len), pos);
+          pos += len;
+        }
+        for (let i = 0; i < 420; i++) {
+          const sp = checkGen3PkmShiny(pcBuf, 0x0004 + i * 80);
+          if (sp) shinies.add(sp);
+        }
+      }
+      return shinies;
+    }
+
+    function gen4PrngDecrypt(encBytes, seedStart) {
+      let seed = seedStart >>> 0;
+      const out = new Uint8Array(encBytes.length);
+      for (let i = 0; i < encBytes.length; i += 2) {
+        seed = (Math.imul(seed, 0x41C64E6D) + 0x6073) >>> 0;
+        const k = (seed >>> 16) & 0xFFFF;
+        const w = (encBytes[i] | (encBytes[i + 1] << 8)) ^ k;
+        out[i] = w & 0xFF;
+        out[i + 1] = (w >>> 8) & 0xFF;
+      }
+      return out;
+    }
+
+    function checkGen4PkmShiny(buf, off) {
+      if (off + 136 > buf.length) return 0;
+      const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+      const pid = dv.getUint32(off + 0x00, true);
+      const chk = dv.getUint16(off + 0x06, true);
+      if (pid === 0 && chk === 0) return 0;
+      const dec = gen4PrngDecrypt(buf.subarray(off + 0x08, off + 0x88), chk);
+      let sum = 0;
+      for (let i = 0; i < 128; i += 2) {
+        sum = (sum + (dec[i] | (dec[i + 1] << 8))) & 0xFFFF;
+      }
+      if (sum !== chk) return 0;
+      const pv = ((pid >>> 0x0D) & 0x1F) % 24;
+      const gPos = GROWTH_BLOCK_POS[pv];
+      const decDv = new DataView(dec.buffer);
+      const blockOff = gPos * 32;
+      const species = decDv.getUint16(blockOff + 0x00, true);
+      if (species < 1 || species > 493) return 0;
+      const otTid = decDv.getUint16(blockOff + 0x04, true);
+      const otSid = decDv.getUint16(blockOff + 0x06, true);
+      return isShinyPid(pid, otTid, otSid) ? species : 0;
+    }
+
+    function scanGen4Shinies(buf, smallBase, cfg) {
+      const shinies = new Set();
+      const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+      // 1. Party Pokémon (small block +0x9C count, +0xA0 array of 236-byte structs)
+      const partyCount = Math.min(6, buf[smallBase + 0x9C]);
+      for (let i = 0; i < partyCount; i++) {
+        const sp = checkGen4PkmShiny(buf, smallBase + 0xA0 + i * 236);
+        if (sp) shinies.add(sp);
+      }
+      // 2. Find matching active Big (Storage) block
+      const smallFooter = smallBase + cfg.blockSize - 0x14;
+      const linkVal = dv.getUint32(smallFooter + 0x00, true);
+      const MAGIC_K = 0x20060623;
+      const bigSize = 0x121E0;
+      let bestBig = null;
+      for (const bigBase of [cfg.blockSize, 0x40000 + cfg.blockSize]) {
+        if (bigBase + bigSize > buf.length) continue;
+        const bf = bigBase + bigSize - 0x14;
+        if (dv.getUint32(bf + 0x08, true) !== bigSize || dv.getUint32(bf + 0x0C, true) !== MAGIC_K) continue;
+        const calcCrc = crc16Ccitt(buf, bigBase, bigSize - 0x14);
+        if (dv.getUint16(bf + 0x12, true) !== calcCrc) continue;
+        const bLink = dv.getUint32(bf + 0x00, true);
+        const bCount = dv.getUint32(bf + 0x04, true);
+        if (bLink === linkVal) { bestBig = { bigBase, bCount }; break; }
+        if (!bestBig || bCount > bestBig.bCount) bestBig = { bigBase, bCount };
+      }
+      if (bestBig) {
+        for (let i = 0; i < 540; i++) {
+          const sp = checkGen4PkmShiny(buf, bestBig.bigBase + 0x04 + i * 136);
+          if (sp) shinies.add(sp);
+        }
+      }
+      return shinies;
+    }
+
     function parseGen3Save(buf) {
       const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
       const SIG = 0x08012025;
@@ -2110,6 +2248,7 @@
         badge: 'Verified Sections',
         tid, sid, hours, mins, badges: null,
         caught, seen,
+        shinies: scanGen3Shinies(buf, active.sections),
       };
     }
 
@@ -2182,6 +2321,7 @@
         badge: 'CRC-16 Verified',
         tid, sid, hours, mins, badges,
         caught, seen,
+        shinies: scanGen4Shinies(buf, base, cfg),
       };
     }
 
@@ -2203,8 +2343,11 @@
       if (GAME_META[game].gen === 'gen3') {
         FRLG_DEX.forEach(p => { map[p.n] = p.s; });
       } else {
-        DEX.forEach(p => {
-          if (game === 'platinum' || p.sdexDp) {
+        const maxDex = GAME_META[game].maxDex;
+        POKEDEX.forEach(p => {
+          if (p.s <= maxDex) {
+            map[p.n] = p.s;
+          } else if (game !== 'platinum' && p.n !== 487) {
             map[p.n] = p.s;
           }
         });
@@ -2257,15 +2400,35 @@
         }
       });
 
+      const nextShiny = { ...prog.shiny };
+      let importedShinies = 0;
+      if (pendingSaveImport.shinies && pendingSaveImport.shinies.size > 0) {
+        pendingSaveImport.shinies.forEach(ndex => {
+          const key = map[ndex];
+          if (!key) return;
+          nextShiny[key] = true;
+          nextStatus[key] = 'caught';
+          importedShinies++;
+        });
+      }
+
       prog.status = nextStatus;
+      prog.shiny = nextShiny;
+      let tidMsg = '';
+      if (pendingSaveImport.gen === 'gen4') {
+        state.tid = String(pendingSaveImport.tid);
+        state.sid = String(pendingSaveImport.sid);
+        tidMsg = ' · TID/SID set';
+      }
       pendingSaveImport = null;
       document.getElementById('saveImportPreview').classList.add('hidden');
       document.getElementById('saveImportError').classList.add('hidden');
       document.getElementById('saveFileInput').value = '';
 
       switchGame(target);
-      closeModal('dataModal');
-      showToast(`Imported ${importedCaught} caught, ${importedSeen} seen → ${GAME_META[target].name}`);
+      const dm = document.getElementById('dataModal'); if (dm) dm.classList.add('hidden');
+      const shinyPart = importedShinies > 0 ? `, ${importedShinies} shiny` : '';
+      showToast(`Imported ${importedCaught} caught, ${importedSeen} seen${shinyPart}${tidMsg} → ${GAME_META[target].name}`);
     }
 
     function getBacktrackReason(p) {
@@ -3719,10 +3882,15 @@
             document.getElementById('savePreviewTitle').textContent = parsed.label;
             document.getElementById('savePreviewBadge').textContent = parsed.badge;
             const badgeStr = parsed.badges !== null ? `<span>Badges: <strong>${parsed.badges}/8</strong></span>` : '';
+            const sidStr = parsed.gen === 'gen4' ? `<span>SID: <strong>${String(parsed.sid).padStart(5, '0')}</strong></span>` : '';
+            const shinyCount = parsed.shinies ? parsed.shinies.size : 0;
+            const shinyStr = shinyCount > 0 ? `<span class="text-amber-600 dark:text-amber-400">Shinies: <strong>${shinyCount}</strong></span>` : '';
             document.getElementById('savePreviewStats').innerHTML = `
               <span>Caught: <strong>${parsed.caught.size}</strong></span>
               <span>Seen: <strong>${parsed.seen.size}</strong></span>
+              ${shinyStr}
               <span>TID: <strong>${String(parsed.tid).padStart(5, '0')}</strong></span>
+              ${sidStr}
               <span>Time: <strong>${parsed.hours}h ${String(parsed.mins).padStart(2, '0')}m</strong></span>
               ${badgeStr}
             `;

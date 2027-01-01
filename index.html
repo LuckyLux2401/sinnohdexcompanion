@@ -303,6 +303,10 @@
           <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
           <span>All Locations</span>
         </button>
+        <button id="routeDualSwarmBtn" type="button" title="Include GBA Dual-Slot and post-game Swarm encounters inside each route stage" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1 whitespace-nowrap">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Dual-Slot &amp; Swarms</span>
+        </button>
       </div>
     </section>
 
@@ -932,7 +936,7 @@
       { s:93, n:185, name:'Sudowoodo', t:['Rock'], st:25, loc:'Evolve Bonsly', m:'Evolve', note:'Level up Bonsly knowing Mimic (Lv. 17).', base:'pt' },
       { s:94, n:439, name:'Mime Jr.', t:['Psychic'], st:11, loc:'Route 209', m:'Wild Grass', note:'Found in grass on Route 209 & 210.', base:'pt' },
       { s:95, n:122, name:'Mr. Mime', t:['Psychic'], st:25, loc:'Evolve Mime Jr.', m:'Evolve', note:'Level up Mime Jr. knowing Mimic (Lv. 18).', base:'pt' },
-      { s:96, n:440, name:'Happiny', t:['Normal'], st:10, loc:'Hearthome City', m:'Gift Egg', note:'Hiker near southeast gate gives you a Happiny Egg.', base:'pt' },
+      { s:96, n:440, name:'Happiny', t:['Normal'], st:10, loc:'Hearthome City (DP) / Breed Chansey (Pt)', m:'Egg / Breed', note:'Diamond & Pearl: Hiker near Hearthome City’s southeast gate gives you a Happiny Egg. Platinum: The Hiker does NOT give this Egg — breed Chansey/Blissey holding a Luck Incense (or catch in Trophy Garden post-National Dex).', base:'pt' },
       { s:97, n:113, name:'Chansey', t:['Normal'], st:11, loc:'Route 209', m:'Wild Grass', note:'Or evolve Happiny holding Oval Stone (Day).', base:'pt' },
       { s:98, n:242, name:'Blissey', t:['Normal'], st:25, loc:'Evolve Chansey', m:'Evolve', note:'Level up Chansey with high friendship.', base:'pt' },
       { s:99, n:173, name:'Cleffa', t:['Normal'], st:9, loc:'Mt. Coronet', m:'Cave', note:'Pure Normal type in Gen 4 (no Fairy yet).', base:'pt' },
@@ -999,7 +1003,7 @@
       { s:160, n:475, name:'Gallade', t:['Psychic','Fighting'], st:25, loc:'Evolve Kirlia (♂)', m:'Evolve', note:'Use Dawn Stone on a male Kirlia (Dawn Stone on Route 212 South).', base:'pt' },
       { s:161, n:108, name:'Lickitung', t:['Normal'], st:12, loc:'Route 215', m:'Wild Grass', note:'Platinum addition on rainy Route 215.', base:'pt' },
       { s:162, n:463, name:'Lickilicky', t:['Normal'], st:25, loc:'Evolve Lickitung', m:'Evolve', note:'Level up Lickitung knowing Rollout (Lv. 33).', base:'pt' },
-      { s:163, n:133, name:'Eevee', t:['Normal'], st:10, loc:'Hearthome City', m:'Gift', note:'Talk to Bebe in the house next to the Pokémon Center (Lv. 20).', base:'pt' },
+      { s:163, n:133, name:'Eevee', t:['Normal'], st:10, loc:'Hearthome City', m:'Gift', note:'Talk to Bebe in the house next to the Pokémon Center (Platinum: Lv. 20 during main story; Diamond & Pearl: Lv. 5 after obtaining the National Dex).', base:'pt' },
       { s:164, n:134, name:'Vaporeon', t:['Water'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Use Water Stone on Eevee.', base:'pt' },
       { s:165, n:135, name:'Jolteon', t:['Electric'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Use Thunder Stone on Eevee.', base:'pt' },
       { s:166, n:136, name:'Flareon', t:['Fire'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Use Fire Stone on Eevee.', base:'pt' },
@@ -1009,7 +1013,7 @@
       { s:170, n:471, name:'Glaceon', t:['Ice'], st:25, loc:'Evolve Eevee', m:'Evolve', note:'Level up Eevee near the Ice Rock on Route 217.', base:'pt' },
       { s:171, n:333, name:'Swablu', t:['Normal','Flying'], st:18, loc:'Route 210 (North)', m:'Wild Grass', note:'Platinum addition in the foggy upper section.', base:'pt' },
       { s:172, n:334, name:'Altaria', t:['Dragon','Flying'], st:25, loc:'Evolve Swablu', m:'Evolve', note:'Evolves from Swablu at Lv. 35.', base:'pt' },
-      { s:173, n:175, name:'Togepi', t:['Normal'], st:7, loc:'Eterna City', m:'Gift Egg', note:'Cynthia gives you the Togepi Egg after Team Galactic Eterna Building.', base:'pt' },
+      { s:173, n:175, name:'Togepi', t:['Normal'], st:7, loc:'Eterna City (Pt) / Route 230 (DP)', m:'Gift Egg (Pt)', note:'Platinum: Cynthia gives you the Togepi Egg in Eterna City after Team Galactic Eterna Building. Diamond & Pearl: Not in Sinnoh Dex — catch via Poké Radar on Route 230 post-game.', base:'pt' },
       { s:174, n:176, name:'Togetic', t:['Normal','Flying'], st:25, loc:'Evolve Togepi', m:'Evolve', note:'Level up Togepi with high friendship.', base:'pt' },
       { s:175, n:468, name:'Togekiss', t:['Normal','Flying'], st:25, loc:'Evolve Togetic', m:'Evolve', note:'Use Shiny Stone on Togetic.', base:'pt' },
       { s:176, n:228, name:'Houndour', t:['Dark','Fire'], st:14, loc:'Route 214', m:'Wild Grass', note:'Platinum addition! Great Fire/Dark option south of Veilstone.', base:'pt' },
@@ -1028,17 +1032,17 @@
       { s:189, n:355, name:'Duskull', t:['Ghost'], st:11, loc:'Route 209 / Lost Tower', m:'Wild Grass', note:'Night only on Route 209; any time inside Lost Tower.', base:'pt' },
       { s:190, n:356, name:'Dusclops', t:['Ghost'], st:25, loc:'Evolve Duskull', m:'Evolve', note:'Evolves from Duskull at Lv. 37.', base:'pt' },
       { s:191, n:477, name:'Dusknoir', t:['Ghost'], st:25, loc:'Trade Dusclops', m:'Trade Evo', note:'Trade Dusclops holding Reaper Cloth.', base:'pt' },
-      { s:192, n:137, name:'Porygon', t:['Normal'], st:13, loc:'Veilstone City', m:'Gift', note:'Talk to the man in the house just west of the Poké Mart (Lv. 25).', base:'pt' },
+      { s:192, n:137, name:'Porygon', t:['Normal'], st:13, loc:'Veilstone City (Pt) / Trophy Garden (DP)', m:'Gift (Pt)', note:'Platinum: Talk to the man in the house just west of the Poké Mart (Lv. 25). Diamond & Pearl: Trophy Garden daily rotation post-National Dex.', base:'pt' },
       { s:193, n:233, name:'Porygon2', t:['Normal'], st:25, loc:'Trade Porygon', m:'Trade Evo', note:'Trade Porygon holding Up-Grade.', base:'pt' },
       { s:194, n:474, name:'Porygon-Z', t:['Normal'], st:25, loc:'Trade Porygon2', m:'Trade Evo', note:'Trade Porygon2 holding Dubious Disc (Galactic HQ).', base:'pt' },
       { s:195, n:123, name:'Scyther', t:['Bug','Flying'], st:12, loc:'Route 210 (South)', m:'Wild Grass', note:'Platinum addition in grass north of Solaceon.', base:'pt' },
       { s:196, n:212, name:'Scizor', t:['Bug','Steel'], st:25, loc:'Trade Scyther', m:'Trade Evo', note:'Trade Scyther holding Metal Coat (Iron Island).', base:'pt' },
       { s:197, n:239, name:'Elekid', t:['Electric'], st:25, loc:'Breed Electabuzz', m:'Breed', note:'Platinum Sinnoh Dex entry; breed Electabuzz (or FireRed dual-slot).', base:'pt' },
       { s:198, n:125, name:'Electabuzz', t:['Electric'], st:23, loc:'Route 222', m:'Wild Grass', note:'Platinum addition on the way to Sunyshore City.', base:'pt' },
-      { s:199, n:466, name:'Electivire', t:['Electric'], st:25, loc:'Trade Electabuzz', m:'Trade Evo', note:'Trade Electabuzz holding Electirizer (Valley Windworks with Surf).', base:'pt' },
+      { s:199, n:466, name:'Electivire', t:['Electric'], st:25, loc:'Trade Electabuzz', m:'Trade Evo', note:'Trade Electabuzz holding Electirizer (Platinum: Valley Windworks with Surf; D/P: held by wild Elekid via FireRed dual-slot).', base:'pt' },
       { s:200, n:240, name:'Magby', t:['Fire'], st:25, loc:'Breed Magmar', m:'Breed', note:'Platinum Sinnoh Dex entry; breed Magmar (or LeafGreen dual-slot).', base:'pt' },
       { s:201, n:126, name:'Magmar', t:['Fire'], st:19, loc:'Fuego Ironworks', m:'Wild Grass', note:'Platinum addition outside Fuego Ironworks.', base:'pt' },
-      { s:202, n:467, name:'Magmortar', t:['Fire'], st:25, loc:'Trade Magmar', m:'Trade Evo', note:'Trade Magmar holding Magmarizer (Route 214 with Surf).', base:'pt' },
+      { s:202, n:467, name:'Magmortar', t:['Fire'], st:25, loc:'Trade Magmar', m:'Trade Evo', note:'Trade Magmar holding Magmarizer (Platinum: Route 214 with Surf; D/P: held by wild Magby via LeafGreen dual-slot).', base:'pt' },
       { s:203, n:220, name:'Swinub', t:['Ice','Ground'], st:21, loc:'Route 217 / Lake Acuity', m:'Wild Grass', note:'Platinum addition in snowy northern routes.', base:'pt' },
       { s:204, n:221, name:'Piloswine', t:['Ice','Ground'], st:21, loc:'Route 217', m:'Wild Grass', note:'Or evolve Swinub at Lv. 33.', base:'pt' },
       { s:205, n:473, name:'Mamoswine', t:['Ice','Ground'], st:25, loc:'Evolve Piloswine', m:'Evolve', note:'Level up Piloswine knowing AncientPower (Move Relearner in Pastoria).', base:'pt' },
@@ -1829,6 +1833,7 @@
       hideExclusivesInDex: false,
       showNationalDex: false,
       routeShowAllLocs: false,
+      routeShowDualSwarm: false,
       search: '',
       typeFilter: 'all',
       statusFilter: 'all',
@@ -3431,6 +3436,17 @@
         }
         allLocsBtn.querySelector('span').textContent = state.routeShowAllLocs ? 'All Locations: ON' : 'Earliest Only';
       }
+      const dsBtn = document.getElementById('routeDualSwarmBtn');
+      if (dsBtn) {
+        const showDsBtn = state.mainTab === 'encounter' && state.encounterSubTab === 'route' && GAME_META[state.game].gen === 'gen4';
+        dsBtn.classList.toggle('hidden', !showDsBtn);
+        if (state.routeShowDualSwarm) {
+          dsBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 transition-colors flex items-center gap-1 whitespace-nowrap' + (showDsBtn ? '' : ' hidden');
+        } else {
+          dsBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1 whitespace-nowrap' + (showDsBtn ? '' : ' hidden');
+        }
+        dsBtn.querySelector('span').textContent = state.routeShowDualSwarm ? 'Swarms & Dual-Slot: ON' : 'Swarms & Dual-Slot';
+      }
       const hideBtn = document.getElementById('hideExclToggleBtn');
       if (state.hideExclusivesInDex) {
         hideBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-500 bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 transition-colors';
@@ -3559,7 +3575,7 @@
                 continue;
               }
               if (typeof getRealEncounters === 'function' && typeof getStageIdForLocation === 'function') {
-                const rows = getRealEncounters(p.n, state.game);
+                const rows = getRealEncounters(p.n, state.game).filter(r => !/dual-slot/i.test(r.m || ''));
                 const rMatch = rows.find(r => getStageIdForLocation(r.loc, state.game) === stage.id);
                 if (rMatch) {
                   group.push({ ...p, loc: rMatch.loc, m: rMatch.m, bt: null, _isExtraLoc: true });
@@ -3568,7 +3584,32 @@
               }
             }
           }
-          group.sort((a, b) => a.s - b.s);
+          if (state.routeShowDualSwarm && GAME_META[state.game].gen === 'gen4' && typeof getRealEncounters === 'function' && typeof getStageIdForLocation === 'function') {
+            const seenDs = new Set(group.map(p => p.s));
+            const pool = [...routeList, ...getActiveNatDex().filter(b => !b.unobt && matchesFilters(b))];
+            for (const p of pool) {
+              if (seenDs.has(p.s)) continue;
+              const rows = getRealEncounters(p.n, state.game);
+              const dsMatch = rows.find(r => /dual-slot|swarm/i.test(r.m || '') && getStageIdForLocation(r.loc, state.game) === stage.id);
+              if (dsMatch) {
+                const isDual = /dual-slot/i.test(dsMatch.m || '');
+                group.push({
+                  ...p,
+                  loc: dsMatch.loc,
+                  m: dsMatch.m,
+                  bt: isDual ? 'Dual-Slot (GBA)' : 'Post-Game Swarm',
+                  _isExtraLoc: true
+                });
+                seenDs.add(p.s);
+              }
+            }
+          }
+          group.sort((a, b) => {
+            const aNum = typeof a.s === 'number' ? 0 : 1;
+            const bNum = typeof b.s === 'number' ? 0 : 1;
+            if (aNum !== bNum) return aNum - bNum;
+            return aNum === 0 ? (a.s - b.s) : (a.n - b.n);
+          });
           if (!group.length) continue;
           const immediate = group.filter(p => !getBacktrackReason(p));
           const later = group.filter(p => Boolean(getBacktrackReason(p)));
@@ -4089,9 +4130,29 @@
           ...extras.map(ex => ({ loc: ex.loc, m: ex.m, bt: ex.bt || null, rate: getRateForLocation(p, ex, false), tod: getTimeOfDayDetail(p, ex), primary: false })),
         ];
       }
+      const getMethodTier = (it) => {
+        if (!it) return 3;
+        const ml = (it.m || '').toLowerCase();
+        if (ml.includes('dual-slot')) return 3;
+        if (ml.includes('poké radar') || ml.includes('poke radar') || ml.includes('swarm')) return 2;
+        if (!isGen3() && ml.includes('super rod')) return 2;
+        return 0;
+      };
       const isDualSlotItem = (it) => (it && it.m || '').toLowerCase().includes('dual-slot');
       const regularLocs = allLocItems.filter(it => !isDualSlotItem(it));
       const dualSlotLocs = allLocItems.filter(it => isDualSlotItem(it));
+      regularLocs.sort((a, b) => {
+        const ta = getMethodTier(a);
+        const tb = getMethodTier(b);
+        if (ta !== tb) return ta - tb;
+        const sa = (typeof getStageIdForLocation === 'function' ? getStageIdForLocation(a.loc, state.game) : null) || 99;
+        const sb = (typeof getStageIdForLocation === 'function' ? getStageIdForLocation(b.loc, state.game) : null) || 99;
+        if (sa !== sb) return sa - sb;
+        return 0;
+      });
+      if (regularLocs.length > 0) {
+        regularLocs.forEach((it, idx) => { it.primary = (idx === 0); });
+      }
       allLocItems = [...regularLocs, ...dualSlotLocs];
       const selIdx = (typeof state.selectedLocIdx === 'number' && state.selectedLocIdx >= 0 && state.selectedLocIdx < allLocItems.length) ? state.selectedLocIdx : 0;
       const activeLoc = allLocItems[selIdx];
@@ -4396,6 +4457,10 @@
       });
       document.getElementById('routeAllLocsBtn').addEventListener('click', () => {
         state.routeShowAllLocs = !state.routeShowAllLocs;
+        render();
+      });
+      document.getElementById('routeDualSwarmBtn').addEventListener('click', () => {
+        state.routeShowDualSwarm = !state.routeShowDualSwarm;
         render();
       });
       document.getElementById('hideExclToggleBtn').addEventListener('click', () => {
